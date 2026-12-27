@@ -190,210 +190,168 @@
 </aside>
 
 <main>
-  <span class="page-eyebrow">פרק 5 · רגרסיה לינארית</span>
-  <h1 class="page-title">לחזות ערכים רציפים</h1>
-  <p class="page-subtitle">המודל הבסיסי והנפוץ ביותר. גם אם תלמד מודלים מתוחכמים יותר — תמיד נחזור אליו.</p>
+<span class="page-eyebrow">פרק 5 · רגרסיה לינארית</span>
+<h1 class="page-title">רגרסיה לינארית: המודל, האימון וקריאת הפלט</h1>
+<p class="hook">איך מנבאים מספר אחד מתוך מספרים אחרים, ואיך קוראים את התוצאה.</p><p class="klead"><strong>רגרסיה לינארית</strong> מתאימה קו ישר לנתונים. כל <strong>מקדם</strong> אומר בכמה משתנה התחזית כשהמשתנה שלו עולה ב-1. בוחרים את הקו עם <strong>הטעות הריבועית הממוצעת</strong> (<bdi dir="ltr">MSE</bdi>) הקטנה ביותר, ו-<strong><bdi dir="ltr">R²</bdi></strong> אומר איזה חלק מהשונות המודל מסביר.</p>
 
-  <p class="lead">
-    רגרסיה לינארית עונה על השאלה: <strong>איך משתנה אחד (או יותר) משפיע על משתנה אחר?</strong>
-    אחרי שתבין את הפרק הזה, תוכל לקרוא כל פלט של <span class="term">statsmodels</span>, להבין מה אומרים המקדמים,
-    מה זה $R^2$, ואיך לבחור משתנים נכון.
-  </p>
-
-  <!-- 1. THE MODEL -->
-  <h2>המודל הלינארי</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הבחנה חשובה: מודל אוכלוסייה vs משוואת רגרסיה</div>
-    <div class="box-body">
-      <p>בהרצאה מבחינים בין שני דברים שנראים דומים:</p>
-
-      <h4>1. מודל לינארי של האוכלוסייה (פרמטרים אמיתיים, נעלמים)</h4>
+<!-- 1. THE MODEL -->
+<h2>המודל הלינארי</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הבחנה חשובה: מודל אוכלוסייה vs משוואת רגרסיה</span></div>
+<div class="kbox-b">
+<p>מבחינים בין שני דברים שנראים דומים:</p>
+<h4>1. מודל לינארי של האוכלוסייה (פרמטרים אמיתיים, נעלמים)</h4>
       $$Y = \beta_0 + \beta_1 x + \varepsilon$$
       <p>הפרמטרים $\beta_0, \beta_1$ הם תכונות של האוכלוסייה כולה — לא ידועים לנו. $\varepsilon$ הוא שגיאה אקראית.</p>
-
-      <h4>2. משוואת רגרסיה (אומדנים מהמדגם)</h4>
+<h4>2. משוואת רגרסיה (אומדנים מהמדגם)</h4>
       $$y = b_0 + b_1 x$$
       <p>$b_0, b_1$ הם אומדנים שחישבנו מהמדגם שלנו. הם מנסים להתקרב ל־$\beta_0, \beta_1$ האמיתיים.</p>
-
-      <div class="keypoint">
-        <strong>פירוש המקדמים:</strong> $b_0$ זה ה־<strong>intercept</strong> — ערך $y$ הצפוי כש־$x=0$.
+<div class="keypoint">
+<strong>פירוש המקדמים:</strong> $b_0$ זה ה־<strong>intercept</strong> — ערך $y$ הצפוי כש־$x=0$.
         $b_1$ זה ה־<strong>slope</strong> — כמה $y$ משתנה כש־$x$ עולה ביחידה אחת.
       </div>
-    </div>
-  </div>
-
-  <!-- 2. OLS -->
-  <h2>איך מתאמנים? מינימום MSE</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>פונקציית האופטימיזציה: MSE</div>
-    <div class="box-body">
-      <p>אנחנו מחפשים את ה־$b_0, b_1$ שמקטינים את <strong>ממוצע ריבועי השגיאות</strong>:</p>
+</div>
+</div>
+<!-- 2. OLS -->
+<h2>איך מתאמנים? מינימום MSE</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>פונקציית האופטימיזציה: MSE</span></div>
+<div class="kbox-b">
+<p>אנחנו מחפשים את ה־$b_0, b_1$ שמקטינים את <strong>ממוצע ריבועי השגיאות</strong>:</p>
 
       $$\text{MSE} = \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2$$
 
       <p>כאשר $\hat{y}_i$ הוא הערך שהמודל ניבא עבור נקודה $i$.</p>
-
-      <p><strong>למה ריבוע ולא ערך מוחלט?</strong></p>
-      <ul>
-        <li>הריבוע מעניש שגיאות גדולות יותר מאשר שגיאות קטנות (קליבריה לערכי קצה).</li>
-        <li>הריבוע גוזיר וחלק &larr; אפשר לפתור אנליטית או בגרדיאנט.</li>
-        <li>זה מה שמוביל לפתרון יחיד וברור (least squares).</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="figure">
-    <svg viewBox="0 0 780 320" xmlns="http://www.w3.org/2000/svg">
-      <!-- LEFT: Data + best-fit line + residuals -->
-      <g transform="translate(20, 20)">
-        <text x="180" y="0" text-anchor="middle" font-family="Assistant" font-size="14" font-weight="700" fill="#1c1917">קו התאמה + שיירים (residuals)</text>
-
-        <!-- Axes -->
-        <line x1="30" y1="240" x2="340" y2="240" stroke="#1c1917" stroke-width="1.5"/>
-        <line x1="30" y1="30" x2="30" y2="240" stroke="#1c1917" stroke-width="1.5"/>
-        <text x="20" y="130" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c" transform="rotate(-90, 20, 130)">y</text>
-        <text x="180" y="265" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c">x</text>
-
-        <!-- Best-fit line: from (30, 200) to (340, 60) approximately -->
-        <line x1="30" y1="215" x2="340" y2="55" stroke="#4f46e5" stroke-width="2.5"/>
-        <text x="290" y="45" font-family="Assistant" font-size="11" font-weight="700" fill="#4f46e5">ŷ = b₀ + b₁x</text>
-
-        <!-- Data points with dashed lines to the line (residuals) -->
-        <!-- Point 1: above line -->
-        <line x1="60" y1="170" x2="60" y2="200" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
-        <circle cx="60" cy="170" r="4" fill="#1c1917"/>
-
-        <!-- Point 2: below line -->
-        <line x1="90" y1="215" x2="90" y2="190" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
-        <circle cx="90" cy="215" r="4" fill="#1c1917"/>
-
-        <!-- Point 3: above line -->
-        <line x1="130" y1="150" x2="130" y2="175" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
-        <circle cx="130" cy="150" r="4" fill="#1c1917"/>
-
-        <!-- Point 4: on the line almost -->
-        <circle cx="170" cy="160" r="4" fill="#1c1917"/>
-
-        <!-- Point 5: below line -->
-        <line x1="210" y1="165" x2="210" y2="140" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
-        <circle cx="210" cy="165" r="4" fill="#1c1917"/>
-
-        <!-- Point 6: above line -->
-        <line x1="240" y1="95" x2="240" y2="125" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
-        <circle cx="240" cy="95" r="4" fill="#1c1917"/>
-
-        <!-- Point 7: below line -->
-        <line x1="270" y1="135" x2="270" y2="110" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
-        <circle cx="270" cy="135" r="4" fill="#1c1917"/>
-
-        <!-- Point 8: on line -->
-        <circle cx="310" cy="80" r="4" fill="#1c1917"/>
-
-        <!-- Annotation -->
-        <line x1="60" y1="185" x2="380" y2="185" stroke="none"/>
-        <text x="55" y="290" text-anchor="start" font-family="Assistant" font-size="12" fill="#dc2626">קווים אדומים = שיירים (yᵢ − ŷᵢ)</text>
-        <text x="55" y="308" text-anchor="start" font-family="Assistant" font-size="12" fill="#4f46e5">הקו מזעם את סכום הריבועים של השיירים</text>
-      </g>
-
-      <!-- RIGHT: R² illustration - variance decomposition -->
-      <g transform="translate(410, 20)">
-        <text x="180" y="0" text-anchor="middle" font-family="Assistant" font-size="14" font-weight="700" fill="#1c1917">R² — פירוק שונות</text>
-
-        <!-- Draw a horizontal reference line (mean) -->
-        <line x1="30" y1="140" x2="340" y2="140" stroke="#78716c" stroke-width="1" stroke-dasharray="4,3"/>
-        <text x="345" y="143" font-family="Assistant" font-size="11" fill="#78716c">ȳ</text>
-
-        <!-- Axes -->
-        <line x1="30" y1="240" x2="340" y2="240" stroke="#1c1917" stroke-width="1.5"/>
-        <line x1="30" y1="30" x2="30" y2="240" stroke="#1c1917" stroke-width="1.5"/>
-        <text x="20" y="130" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c" transform="rotate(-90, 20, 130)">y</text>
-        <text x="180" y="265" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c">x</text>
-
-        <!-- Regression line -->
-        <line x1="30" y1="215" x2="340" y2="55" stroke="#4f46e5" stroke-width="2.5"/>
-
-        <!-- Sample point far above regression -->
-        <circle cx="240" cy="65" r="5" fill="#1c1917"/>
-
-        <!-- SST: from ȳ to actual y -->
-        <line x1="220" y1="140" x2="220" y2="65" stroke="#7c3aed" stroke-width="4"/>
-        <text x="197" y="105" text-anchor="middle" font-family="Assistant" font-size="11" font-weight="700" fill="#7c3aed">SST</text>
-        <text x="197" y="120" text-anchor="middle" font-family="Assistant" font-size="10" fill="#7c3aed">yᵢ - ȳ</text>
-
-        <!-- SSR: from ȳ to predicted -->
-        <line x1="240" y1="140" x2="240" y2="80" stroke="#059669" stroke-width="4"/>
-        <text x="270" y="105" text-anchor="middle" font-family="Assistant" font-size="11" font-weight="700" fill="#059669">SSR</text>
-        <text x="270" y="120" text-anchor="middle" font-family="Assistant" font-size="10" fill="#059669">ŷᵢ - ȳ</text>
-
-        <!-- SSE: from predicted to actual -->
-        <line x1="260" y1="80" x2="260" y2="65" stroke="#dc2626" stroke-width="4"/>
-        <text x="295" y="72" text-anchor="middle" font-family="Assistant" font-size="11" font-weight="700" fill="#dc2626">SSE</text>
-        <text x="295" y="86" text-anchor="middle" font-family="Assistant" font-size="10" fill="#dc2626">yᵢ - ŷᵢ</text>
-
-        <!-- Formula at bottom -->
-        <text x="180" y="290" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917">SST = SSR + SSE</text>
-        <text x="180" y="308" text-anchor="middle" font-family="Assistant" font-size="12" fill="#4f46e5">R² = SSR / SST = חלק השונות שהמודל מסביר</text>
-      </g>
-    </svg>
-    <div class="cap">
+<p><strong>למה ריבוע ולא ערך מוחלט?</strong></p>
+<ul>
+<li>הריבוע מעניש שגיאות גדולות יותר מאשר שגיאות קטנות (קליבריה לערכי קצה).</li>
+<li>הריבוע גוזיר וחלק ← אפשר לפתור אנליטית או בגרדיאנט.</li>
+<li>זה מה שמוביל לפתרון יחיד וברור (least squares).</li>
+</ul>
+</div>
+</div>
+<div class="figure">
+<svg viewbox="0 0 780 320" xmlns="http://www.w3.org/2000/svg">
+<!-- LEFT: Data + best-fit line + residuals -->
+<g transform="translate(20, 20)">
+<text fill="#1c1917" font-family="Assistant" font-size="14" font-weight="700" text-anchor="middle" x="180" y="0">קו התאמה + שיירים (residuals)</text>
+<!-- Axes -->
+<line stroke="#1c1917" stroke-width="1.5" x1="30" x2="340" y1="240" y2="240"></line>
+<line stroke="#1c1917" stroke-width="1.5" x1="30" x2="30" y1="30" y2="240"></line>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" transform="rotate(-90, 20, 130)" x="20" y="130">y</text>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" x="180" y="265">x</text>
+<!-- Best-fit line: from (30, 200) to (340, 60) approximately -->
+<line stroke="#4f46e5" stroke-width="2.5" x1="30" x2="340" y1="215" y2="55"></line>
+<text fill="#4f46e5" font-family="Assistant" font-size="11" font-weight="700" x="290" y="45">ŷ = b₀ + b₁x</text>
+<!-- Data points with dashed lines to the line (residuals) -->
+<!-- Point 1: above line -->
+<line stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.5" x1="60" x2="60" y1="170" y2="200"></line>
+<circle cx="60" cy="170" fill="#1c1917" r="4"></circle>
+<!-- Point 2: below line -->
+<line stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.5" x1="90" x2="90" y1="215" y2="190"></line>
+<circle cx="90" cy="215" fill="#1c1917" r="4"></circle>
+<!-- Point 3: above line -->
+<line stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.5" x1="130" x2="130" y1="150" y2="175"></line>
+<circle cx="130" cy="150" fill="#1c1917" r="4"></circle>
+<!-- Point 4: on the line almost -->
+<circle cx="170" cy="160" fill="#1c1917" r="4"></circle>
+<!-- Point 5: below line -->
+<line stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.5" x1="210" x2="210" y1="165" y2="140"></line>
+<circle cx="210" cy="165" fill="#1c1917" r="4"></circle>
+<!-- Point 6: above line -->
+<line stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.5" x1="240" x2="240" y1="95" y2="125"></line>
+<circle cx="240" cy="95" fill="#1c1917" r="4"></circle>
+<!-- Point 7: below line -->
+<line stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.5" x1="270" x2="270" y1="135" y2="110"></line>
+<circle cx="270" cy="135" fill="#1c1917" r="4"></circle>
+<!-- Point 8: on line -->
+<circle cx="310" cy="80" fill="#1c1917" r="4"></circle>
+<!-- Annotation -->
+<line stroke="none" x1="60" x2="380" y1="185" y2="185"></line>
+<text fill="#dc2626" font-family="Assistant" font-size="12" text-anchor="start" x="55" y="290">קווים אדומים = שיירים (yᵢ − ŷᵢ)</text>
+<text fill="#4f46e5" font-family="Assistant" font-size="12" text-anchor="start" x="55" y="308">הקו מזעם את סכום הריבועים של השיירים</text>
+</g>
+<!-- RIGHT: R² illustration - variance decomposition -->
+<g transform="translate(410, 20)">
+<text fill="#1c1917" font-family="Assistant" font-size="14" font-weight="700" text-anchor="middle" x="180" y="0">R² — פירוק שונות</text>
+<!-- Draw a horizontal reference line (mean) -->
+<line stroke="#78716c" stroke-dasharray="4,3" stroke-width="1" x1="30" x2="340" y1="140" y2="140"></line>
+<text fill="#78716c" font-family="Assistant" font-size="11" x="345" y="143">ȳ</text>
+<!-- Axes -->
+<line stroke="#1c1917" stroke-width="1.5" x1="30" x2="340" y1="240" y2="240"></line>
+<line stroke="#1c1917" stroke-width="1.5" x1="30" x2="30" y1="30" y2="240"></line>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" transform="rotate(-90, 20, 130)" x="20" y="130">y</text>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" x="180" y="265">x</text>
+<!-- Regression line -->
+<line stroke="#4f46e5" stroke-width="2.5" x1="30" x2="340" y1="215" y2="55"></line>
+<!-- Sample point far above regression -->
+<circle cx="240" cy="65" fill="#1c1917" r="5"></circle>
+<!-- SST: from ȳ to actual y -->
+<line stroke="#7c3aed" stroke-width="4" x1="220" x2="220" y1="140" y2="65"></line>
+<text fill="#7c3aed" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="197" y="105">SST</text>
+<text fill="#7c3aed" font-family="Assistant" font-size="10" text-anchor="middle" x="197" y="120">yᵢ - ȳ</text>
+<!-- SSR: from ȳ to predicted -->
+<line stroke="#059669" stroke-width="4" x1="240" x2="240" y1="140" y2="80"></line>
+<text fill="#059669" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="270" y="105">SSR</text>
+<text fill="#059669" font-family="Assistant" font-size="10" text-anchor="middle" x="270" y="120">ŷᵢ - ȳ</text>
+<!-- SSE: from predicted to actual -->
+<line stroke="#dc2626" stroke-width="4" x1="260" x2="260" y1="80" y2="65"></line>
+<text fill="#dc2626" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="295" y="72">SSE</text>
+<text fill="#dc2626" font-family="Assistant" font-size="10" text-anchor="middle" x="295" y="86">yᵢ - ŷᵢ</text>
+<!-- Formula at bottom -->
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" x="180" y="290">SST = SSR + SSE</text>
+<text fill="#4f46e5" font-family="Assistant" font-size="12" text-anchor="middle" x="180" y="308">R² = SSR / SST = חלק השונות שהמודל מסביר</text>
+</g>
+</svg>
+<div class="cap">
       שמאל: קו הרגרסיה עובר כדי לזעם את הסכום של ריבועי השיירים (SSE). ימין: פירוק השונות — SST הכולל = SSR (מוסבר על ידי המודל) + SSE (לא מוסבר). $R^2$ הוא היחס — כמה מתוך השונות סביב הממוצע המודל תופס.
     </div>
-  </div>
-
-  <!-- 3. R-SQUARED -->
-  <h2>מדד ההתאמה: $R^2$</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הנוסחה והפירוש</div>
-    <div class="box-body">
+</div>
+<!-- 3. R-SQUARED -->
+<h2>מדד ההתאמה: $R^2$</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>הנוסחה והפירוש</span></div>
+<div class="kbox-b">
       $$R^2 = \frac{\text{SSR}}{\text{SST}} = 1 - \frac{\text{SSE}}{\text{SST}}$$
 
       <p>כאשר:</p>
-      <ul>
-        <li><strong>SST</strong> (Total) = $\sum (y_i - \bar{y})^2$ — סך השונות בנתונים.</li>
-        <li><strong>SSR</strong> (Regression) = $\sum (\hat{y}_i - \bar{y})^2$ — שונות שהמודל מסביר.</li>
-        <li><strong>SSE</strong> (Error) = $\sum (y_i - \hat{y}_i)^2$ — שונות שנשארה לא מוסברת.</li>
-      </ul>
-
-      <p>הפירוש: <strong>איזה אחוז מהשונות במשתנה התלוי המודל מסביר?</strong></p>
-      <ul>
-        <li>$R^2 = 1$ &larr; המודל מסביר את כל השונות (התאמה מושלמת).</li>
-        <li>$R^2 = 0$ &larr; המודל לא טוב יותר מסתם לנחש את הממוצע.</li>
-        <li>ערך טיפוסי במחקרים אמיתיים: 0.6-0.9 נחשב טוב.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">⚠</span>בעיה עם $R^2$ ברגרסיה מרובת משתנים</div>
-    <div class="box-body">
-      <p>
+<ul>
+<li><strong>SST</strong> (Total) = $\sum (y_i - \bar{y})^2$ — סך השונות בנתונים.</li>
+<li><strong>SSR</strong> (Regression) = $\sum (\hat{y}_i - \bar{y})^2$ — שונות שהמודל מסביר.</li>
+<li><strong>SSE</strong> (Error) = $\sum (y_i - \hat{y}_i)^2$ — שונות שנשארה לא מוסברת.</li>
+</ul>
+<p>הפירוש: <strong>איזה אחוז מהשונות במשתנה התלוי המודל מסביר?</strong></p>
+<ul>
+<li>$R^2 = 1$ ← המודל מסביר את כל השונות (התאמה מושלמת).</li>
+<li>$R^2 = 0$ ← המודל לא טוב יותר מסתם לנחש את הממוצע.</li>
+<li>ערך טיפוסי במחקרים אמיתיים: 0.6-0.9 נחשב טוב.</li>
+</ul>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>בעיה עם $R^2$ ברגרסיה מרובת משתנים</span></div>
+<div class="kbox-b">
+<p>
         כשמוסיפים משתנה לרגרסיה, $R^2$ <strong>תמיד עולה (או נשאר אותו דבר)</strong>, גם אם המשתנה לא רלוונטי בכלל!
         זה כי המודל תמיד יכול ״לנצל״ את המשתנה הנוסף, אפילו במידה זעירה.
       </p>
-      <p>הפתרון: $R^2$ מתוקן (<strong>adjusted R²</strong>):</p>
+<p>הפתרון: $R^2$ מתוקן (<strong>adjusted R²</strong>):</p>
 
       $$R^2_{\text{adj}} = 1 - (1 - R^2) \cdot \frac{n - 1}{n - k - 1}$$
 
       <p>כאשר $n$ = מספר תצפיות, $k$ = מספר משתנים בלתי תלויים.</p>
-
-      <div class="keypoint">
-        <strong>חוק אצבע:</strong> אם אחרי הוספת משתנה $R^2_{\text{adj}}$ <em>יורד</em>, המשתנה לא תורם — שווה להוריד אותו.
+<div class="keypoint">
+<strong>חוק אצבע:</strong> אם אחרי הוספת משתנה $R^2_{\text{adj}}$ <em>יורד</em>, המשתנה לא תורם — שווה להוריד אותו.
       </div>
-    </div>
-  </div>
-
-  <!-- 4. INTERPRETING OUTPUT -->
-  <h2>קריאת פלט statsmodels</h2>
-
-  <p>זהו פלט אופייני של רגרסיה לינארית ב־statsmodels. צריך לדעת לקרוא אותו:</p>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">statsmodels_output.py</span>
-  </div>
+</div>
+</div>
+<!-- 4. INTERPRETING OUTPUT -->
+<h2>קריאת פלט statsmodels</h2>
+<p>זהו פלט אופייני של רגרסיה לינארית ב־statsmodels. צריך לדעת לקרוא אותו:</p>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">statsmodels_output.py</span>
+</div>
 <pre><code class="language-python">import statsmodels.api as sm
 
 X = sm.add_constant(X)   # Add column of ones for b0
@@ -407,369 +365,337 @@ print(model.summary())
 # Method:                   Least Squares   F-statistic:         180.5
 # No. Observations:                   200   Prob (F-statistic):  4e-67
 # ===================================================================
-#               coef     std err     t      P>|t|   [0.025   0.975]
+#               coef     std err     t      P&gt;|t|   [0.025   0.975]
 # -------------------------------------------------------------------
 # const       22.170      0.852    26.0     0.000   20.49   23.85
 # attendance   0.096      0.012     8.1     0.000    0.072    0.120
 # ===================================================================
 </code></pre>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>מה לחפש בפלט</div>
-    <div class="box-body">
-      <ul>
-        <li><strong>coef</strong> — המקדמים $b_0, b_1, \ldots$. זה הקובע את משוואת הרגרסיה.</li>
-        <li><strong>std err</strong> — סטיית התקן של האומדן (כמה הוא רועד).</li>
-        <li><strong>P>|t|</strong> — ה־p-value של בדיקת המובהקות $H_0: \beta_i = 0$. ערך נמוך (פחות מ־0.05) = משתנה מובהק.</li>
-        <li><strong>[0.025, 0.975]</strong> — רווח סמך 95% למקדם האמיתי $\beta$.</li>
-        <li><strong>R-squared, Adj. R-squared</strong> — שני המדדים שתיארנו למעלה.</li>
-      </ul>
-
-      <div class="keypoint">
-        <strong>טריק:</strong> אם רווח הסמך של מקדם <em>כולל 0</em> — זה אומר ש"לא יכולים לשלול ש־$\beta=0$", כלומר המשתנה לא מובהק.
-        זה שווה ערך ל־P-value > 0.05.
+<div class="kbox theory">
+<div class="kbox-h"><span>מה לחפש בפלט</span></div>
+<div class="kbox-b">
+<ul>
+<li><strong>coef</strong> — המקדמים $b_0, b_1, \ldots$. זה הקובע את משוואת הרגרסיה.</li>
+<li><strong>std err</strong> — סטיית התקן של האומדן (כמה הוא רועד).</li>
+<li><strong>P&gt;|t|</strong> — ה־p-value של בדיקת המובהקות $H_0: \beta_i = 0$. ערך נמוך (פחות מ־0.05) = משתנה מובהק.</li>
+<li><strong>[0.025, 0.975]</strong> — רווח סמך 95% למקדם האמיתי $\beta$.</li>
+<li><strong>R-squared, Adj. R-squared</strong> — שני המדדים שתיארנו למעלה.</li>
+</ul>
+<div class="keypoint">
+<strong>טריק:</strong> אם רווח הסמך של מקדם <em>כולל 0</em> — זה אומר ש"לא יכולים לשלול ש־$\beta=0$", כלומר המשתנה לא מובהק.
+        זה שווה ערך ל־P-value &gt; 0.05.
       </div>
-    </div>
-  </div>
-
-  <!-- 5. CATEGORICAL VARIABLES -->
-  <h2>משתנים קטגוריים: Dummy Encoding</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>למה לא להמיר קטגוריות למספרים סתם?</div>
-    <div class="box-body">
-      <p>נניח שיש לנו את המשתנה ״עונה״ (חורף, אביב, קיץ, סתיו). הפיתוי: נקצה 1=חורף, 2=אביב, 3=קיץ, 4=סתיו.</p>
-
-      <p><strong>הבעיה:</strong> זה מטעין הנחה שגויה ש״סתיו=4״ הוא ״גדול פי 2 מאביב=2״. הרגרסיה תניח שהיחס בין הקטגוריות הוא לינארי, וזה לא נכון!</p>
-
-      <h4>הפתרון: Dummy Encoding (One-Hot Encoding)</h4>
-      <p>הופכים את הקטגוריה ל־k עמודות בינאריות (k = מספר ערכים):</p>
-
-      <table>
-        <tr><th>עונה</th><th class="num">winter</th><th class="num">spring</th><th class="num">summer</th><th class="num">fall</th></tr>
-        <tr><td>חורף</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
-        <tr><td>אביב</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
-        <tr><td>קיץ</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
-        <tr><td>סתיו</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
-      </table>
-
-      <div class="keypoint">
-        <strong>חשוב!</strong> 4 הקטגוריות יוצרות multi-collinearity מושלם (סכום העמודות תמיד 1).
+</div>
+</div>
+<!-- 5. CATEGORICAL VARIABLES -->
+<h2>משתנים קטגוריים: Dummy Encoding</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>למה לא להמיר קטגוריות למספרים סתם?</span></div>
+<div class="kbox-b">
+<p>נניח שיש לנו את המשתנה ״עונה״ (חורף, אביב, קיץ, סתיו). הפיתוי: נקצה 1=חורף, 2=אביב, 3=קיץ, 4=סתיו.</p>
+<p><strong>הבעיה:</strong> זה מטעין הנחה שגויה ש״סתיו=4״ הוא ״גדול פי 2 מאביב=2״. הרגרסיה תניח שהיחס בין הקטגוריות הוא לינארי, וזה לא נכון!</p>
+<h4>הפתרון: Dummy Encoding (One-Hot Encoding)</h4>
+<p>הופכים את הקטגוריה ל־k עמודות בינאריות (k = מספר ערכים):</p>
+<table>
+<tr><th>עונה</th><th class="num">winter</th><th class="num">spring</th><th class="num">summer</th><th class="num">fall</th></tr>
+<tr><td>חורף</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>אביב</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>קיץ</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td></tr>
+<tr><td>סתיו</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+</table>
+<div class="keypoint">
+<strong>חשוב!</strong> 4 הקטגוריות יוצרות multi-collinearity מושלם (סכום העמודות תמיד 1).
         לכן בפועל <strong>משאירים רק k-1 קטגוריות</strong> ומשמיטים אחת (״reference category״).
         ראה פרק 6 לפרטים על multi-collinearity.
       </div>
-    </div>
-  </div>
-
-  <!-- 6. COMMON MISTAKES -->
-  <h2>טעויות נפוצות</h2>
-
-  <div class="box warn">
-    <div class="box-head"><span class="icon">⚠</span>חמש טעויות שמורידות נקודות</div>
-    <div class="box-body">
-      <ol>
-        <li>
-          <strong>״גודל המקדם = השפעה גדולה״.</strong>
+</div>
+</div>
+<!-- 6. COMMON MISTAKES -->
+<h2>טעויות נפוצות</h2>
+<div class="kbox warn">
+<div class="kbox-h"><span>חמש טעויות שמורידות נקודות</span></div>
+<div class="kbox-b">
+<ol>
+<li>
+<strong>״גודל המקדם = השפעה גדולה״.</strong>
           לא נכון בלי <strong>feature scaling</strong>! מקדם של 0.0001 עבור משתנה שערכיו 10,000-100,000 חזק יותר ממקדם של 5 עבור משתנה שערכיו 0-1.
         </li>
-        <li>
-          <strong>שכחה של $R^2$ עולה אוטומטית עם משתנים.</strong>
+<li>
+<strong>שכחה של $R^2$ עולה אוטומטית עם משתנים.</strong>
           להוסיף משתנה לעולם לא מוריד $R^2$. כדי לבחון אם משתנה תורם — בדוק את $R^2_{\text{adj}}$.
         </li>
-        <li>
-          <strong>קוד קטגוריה כמספר ordinal.</strong>
+<li>
+<strong>קוד קטגוריה כמספר ordinal.</strong>
           ראינו למעלה: <em>שלא</em> לקודד עונה כ־1,2,3,4. השתמש ב־dummy encoding.
         </li>
-        <li>
-          <strong>תלות שגויה ב־p-value בודד.</strong>
+<li>
+<strong>תלות שגויה ב־p-value בודד.</strong>
           ב־multi-variable regression, אם יש multi-collinearity, ה־p-values לא אמינים. ראה פרק 6.
         </li>
-        <li>
-          <strong>נסיון לפרש $b_0$ כשאין משמעות ל־$x=0$.</strong>
+<li>
+<strong>נסיון לפרש $b_0$ כשאין משמעות ל־$x=0$.</strong>
           אם המשתנה הוא גיל, $b_0$ זה הניבוי לגיל 0 — שלא הגיוני. במקרה כזה $b_0$ הוא רק כיוון, לא ערך משמעותי.
         </li>
-      </ol>
-    </div>
-  </div>
+</ol>
+</div>
+</div>
+<!-- 7. EXERCISES -->
+<h2>תרגילים</h2>
 
-  <!-- 7. EXERCISES -->
-  <h2>תרגילי מבחן אמיתיים</h2>
-  <p>שאלות מתוך <span class="term">practice-questions-with-solutions5.pdf</span>.</p>
-
-  <!-- Exercise 1 -->
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 1 · practice5, שאלה 1</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">פירוש פלט רגרסיה</span>
-          <p>
+<!-- Exercise 1 -->
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">פירוש פלט רגרסיה</span>
+<p>
             מודל רגרסיה לינארית אומן עם 6 משתנים בלתי תלויים ומשתנה תלוי.
             <strong>לא בוצע feature scaling.</strong> לכל אחד מהמשפטים, סמן נכון/לא נכון/לא ניתן לדעת:
           </p>
-          <ol style="margin: 8px 24px;">
-            <li>הורדת $x_3$ עלולה לגרור ירידה משמעותית ב־$R^2$. <em>(נתון בפלט: $x_3$ עם p-value גבוה)</em></li>
-            <li>הורדת $x_3$ עלולה לגרור עלייה משמעותית ב־$R^2$.</li>
-            <li>הורדת $x_5$ עלולה לגרור ירידה משמעותית ב־$R^2$. <em>(נתון: $x_5$ עם p-value נמוך מאוד)</em></li>
-            <li>הורדת $x_5$ עלולה לגרור ירידה משמעותית ב־$R^2_{\text{adj}}$.</li>
-            <li>למשתנה $x_2$ ההשפעה הכי משמעותית על $y$ <em>(נתון: $x_2$ עם המקדם הכי גדול במספר)</em>.</li>
-            <li>למשתנה $x_3$ ההשפעה הכי משמעותית על $y$.</li>
-            <li>אחרי feature scaling חלק מהתשובות עשויות להשתנות.</li>
-          </ol>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <ul class="mc-list">
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>1. הורדת $x_3$ &larr; ירידה ב־$R^2$.</strong>
-                <span class="why">לא נכון. $x_3$ לא מובהק (p גבוה) &larr; הוא לא תורם משמעותית. הורדתו לא תוריד את $R^2$ באופן משמעותי.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>2. הורדת $x_3$ &larr; עלייה משמעותית ב־$R^2$.</strong>
-                <span class="why">לא נכון. <strong>$R^2$ לעולם לא עולה כשמורידים משתנה</strong> (הוספה לא יכולה רק להעלות, הסרה לא יכולה רק להוריד).</span>
-              </span>
-            </li>
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>3. הורדת $x_5$ &larr; ירידה משמעותית ב־$R^2$.</strong>
-                <span class="why">נכון. $x_5$ מובהק (p קטן) &larr; הוא תורם. הורדתו תוריד $R^2$.</span>
-              </span>
-            </li>
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>4. הורדת $x_5$ &larr; ירידה משמעותית ב־$R^2_{\text{adj}}$.</strong>
-                <span class="why">נכון. $R^2_{\text{adj}}$ מודד את התרומה האמיתית של כל משתנה. אם $x_5$ מובהק, הסרתו פוגעת גם ב־$R^2_{\text{adj}}$.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>5. $x_2$ עם המקדם הכי גדול &larr; השפעה הכי משמעותית.</strong>
-                <span class="why">לא ניתן לדעת — <strong>בלי feature scaling, גודל המקדם לא מעיד על ההשפעה האמיתית.</strong> אם $x_2$ נמדד ביחידות גדולות, מקדמו יהיה קטן באופן ״מלאכותי״.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>6. $x_3$ הכי משמעותי.</strong>
-                <span class="why">לא נכון. $x_3$ לא מובהק &larr; תרומתו זניחה.</span>
-              </span>
-            </li>
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>7. אחרי feature scaling חלק מהתשובות ישתנו.</strong>
-                <span class="why">נכון. ספציפית — סעיף 5. כשכל המשתנים בסקלה אחידה, אפשר להשוות מקדמים כדי לדעת איזה משתנה הכי חשוב.</span>
-              </span>
-            </li>
-          </ul>
-
-          <div class="final-answer">
-            נכון: 3, 4, 7. &nbsp;·&nbsp; לא נכון: 1, 2, 6. &nbsp;·&nbsp; לא ניתן לדעת: 5.
+<ol style="margin: 8px 24px;">
+<li>הורדת $x_3$ עלולה לגרור ירידה משמעותית ב־$R^2$. <em>(נתון בפלט: $x_3$ עם p-value גבוה)</em></li>
+<li>הורדת $x_3$ עלולה לגרור עלייה משמעותית ב־$R^2$.</li>
+<li>הורדת $x_5$ עלולה לגרור ירידה משמעותית ב־$R^2$. <em>(נתון: $x_5$ עם p-value נמוך מאוד)</em></li>
+<li>הורדת $x_5$ עלולה לגרור ירידה משמעותית ב־$R^2_{\text{adj}}$.</li>
+<li>למשתנה $x_2$ ההשפעה הכי משמעותית על $y$ <em>(נתון: $x_2$ עם המקדם הכי גדול במספר)</em>.</li>
+<li>למשתנה $x_3$ ההשפעה הכי משמעותית על $y$.</li>
+<li>אחרי feature scaling חלק מהתשובות עשויות להשתנות.</li>
+</ol>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<ul class="mc-list">
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>1. הורדת $x_3$ ← ירידה ב־$R^2$.</strong>
+<span class="why">לא נכון. $x_3$ לא מובהק (p גבוה) ← הוא לא תורם משמעותית. הורדתו לא תוריד את $R^2$ באופן משמעותי.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>2. הורדת $x_3$ ← עלייה משמעותית ב־$R^2$.</strong>
+<span class="why">לא נכון. <strong>$R^2$ לעולם לא עולה כשמורידים משתנה</strong> (הוספה לא יכולה רק להעלות, הסרה לא יכולה רק להוריד).</span>
+</span>
+</li>
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>3. הורדת $x_5$ ← ירידה משמעותית ב־$R^2$.</strong>
+<span class="why">נכון. $x_5$ מובהק (p קטן) ← הוא תורם. הורדתו תוריד $R^2$.</span>
+</span>
+</li>
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>4. הורדת $x_5$ ← ירידה משמעותית ב־$R^2_{\text{adj}}$.</strong>
+<span class="why">נכון. $R^2_{\text{adj}}$ מודד את התרומה האמיתית של כל משתנה. אם $x_5$ מובהק, הסרתו פוגעת גם ב־$R^2_{\text{adj}}$.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>5. $x_2$ עם המקדם הכי גדול ← השפעה הכי משמעותית.</strong>
+<span class="why">לא ניתן לדעת — <strong>בלי feature scaling, גודל המקדם לא מעיד על ההשפעה האמיתית.</strong> אם $x_2$ נמדד ביחידות גדולות, מקדמו יהיה קטן באופן ״מלאכותי״.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>6. $x_3$ הכי משמעותי.</strong>
+<span class="why">לא נכון. $x_3$ לא מובהק ← תרומתו זניחה.</span>
+</span>
+</li>
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>7. אחרי feature scaling חלק מהתשובות ישתנו.</strong>
+<span class="why">נכון. ספציפית — סעיף 5. כשכל המשתנים בסקלה אחידה, אפשר להשוות מקדמים כדי לדעת איזה משתנה הכי חשוב.</span>
+</span>
+</li>
+</ul>
+<div class="final-answer">
+            נכון: 3, 4, 7.  ·  לא נכון: 1, 2, 6.  ·  לא ניתן לדעת: 5.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <!-- Exercise 2 -->
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 2 · practice5, שאלה 2</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">scatter plot ופירוש מקדמים</span>
-          <p>סטודנט בנה scatter plot של $X$ (ציר x) מול $Y$ (ציר y) ולמד משוואת רגרסיה $y = b_0 + b_1 x$.</p>
-          <p><em>נתון: ה־scatter plot מראה ענן אקראי לחלוטין — אין שום קשר נראה לעין בין X ל־Y. כל הנקודות סביב הממוצע של Y באופן שווה.</em></p>
-          <p>סמנו נכון או לא נכון:</p>
-          <ol style="margin: 8px 24px;">
-            <li>ניתן להסיק ש־$b_0$ שווה ל־0.</li>
-            <li>ניתן להסיק ש־$b_1$ שווה ל־0.</li>
-            <li>ניתן להסיק ש־$b_0$ שווה לממוצע ערכי $Y$ במדגם.</li>
-            <li>ניתן להסיק ש־$b_1$ שווה לממוצע ערכי $Y$ במדגם.</li>
-            <li>ניתן להסיק ש־$b_0$ שווה לממוצע ערכי $X$ במדגם.</li>
-            <li>לא ניתן להסיק על $b_0, b_1$ מהנתונים.</li>
-          </ol>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <p><strong>אינטואיציה:</strong> אם אין קשר בין X ל־Y, המודל הכי טוב הוא <em>קו אופקי</em> בגובה ממוצע ה־Y. כלומר:</p>
-          <ul>
-            <li>$b_1 \approx 0$ (אין שיפוע).</li>
-            <li>$b_0 \approx \bar{y}$ (הקו האופקי הוא ממוצע Y).</li>
-          </ul>
-
-          <ul class="mc-list">
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>1. $b_0 = 0$.</strong>
-                <span class="why">לא נכון. $b_0 \approx \bar{y}$, לא בהכרח 0.</span>
-              </span>
-            </li>
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>2. $b_1 = 0$.</strong>
-                <span class="why">נכון. אין שיפוע כי אין קשר בין X ל־Y.</span>
-              </span>
-            </li>
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>3. $b_0 = \bar{y}$.</strong>
-                <span class="why">נכון. כשהקו האופקי הוא הניבוי הכי טוב, ה־intercept שווה לממוצע Y.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>4. $b_1 = \bar{y}$.</strong>
-                <span class="why">לא נכון. $b_1$ הוא 0 (שיפוע) — לא קשור לממוצע.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>5. $b_0 = \bar{x}$.</strong>
-                <span class="why">לא נכון. $b_0$ קשור ל־Y, לא ל־X.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>6. לא ניתן להסיק.</strong>
-                <span class="why">לא נכון — ראינו שאפשר לקבוע הרבה מההתפלגות הוויזואלית של הנקודות.</span>
-              </span>
-            </li>
-          </ul>
-
-          <div class="final-answer">
+</div>
+</div>
+</div>
+<!-- Exercise 2 -->
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">scatter plot ופירוש מקדמים</span>
+<p>סטודנט בנה scatter plot של $X$ (ציר x) מול $Y$ (ציר y) ולמד משוואת רגרסיה $y = b_0 + b_1 x$.</p>
+<p><em>נתון: ה־scatter plot מראה ענן אקראי לחלוטין — אין שום קשר נראה לעין בין X ל־Y. כל הנקודות סביב הממוצע של Y באופן שווה.</em></p>
+<p>סמנו נכון או לא נכון:</p>
+<ol style="margin: 8px 24px;">
+<li>ניתן להסיק ש־$b_0$ שווה ל־0.</li>
+<li>ניתן להסיק ש־$b_1$ שווה ל־0.</li>
+<li>ניתן להסיק ש־$b_0$ שווה לממוצע ערכי $Y$ במדגם.</li>
+<li>ניתן להסיק ש־$b_1$ שווה לממוצע ערכי $Y$ במדגם.</li>
+<li>ניתן להסיק ש־$b_0$ שווה לממוצע ערכי $X$ במדגם.</li>
+<li>לא ניתן להסיק על $b_0, b_1$ מהנתונים.</li>
+</ol>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p><strong>אינטואיציה:</strong> אם אין קשר בין X ל־Y, המודל הכי טוב הוא <em>קו אופקי</em> בגובה ממוצע ה־Y. כלומר:</p>
+<ul>
+<li>$b_1 \approx 0$ (אין שיפוע).</li>
+<li>$b_0 \approx \bar{y}$ (הקו האופקי הוא ממוצע Y).</li>
+</ul>
+<ul class="mc-list">
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>1. $b_0 = 0$.</strong>
+<span class="why">לא נכון. $b_0 \approx \bar{y}$, לא בהכרח 0.</span>
+</span>
+</li>
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>2. $b_1 = 0$.</strong>
+<span class="why">נכון. אין שיפוע כי אין קשר בין X ל־Y.</span>
+</span>
+</li>
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>3. $b_0 = \bar{y}$.</strong>
+<span class="why">נכון. כשהקו האופקי הוא הניבוי הכי טוב, ה־intercept שווה לממוצע Y.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>4. $b_1 = \bar{y}$.</strong>
+<span class="why">לא נכון. $b_1$ הוא 0 (שיפוע) — לא קשור לממוצע.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>5. $b_0 = \bar{x}$.</strong>
+<span class="why">לא נכון. $b_0$ קשור ל־Y, לא ל־X.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>6. לא ניתן להסיק.</strong>
+<span class="why">לא נכון — ראינו שאפשר לקבוע הרבה מההתפלגות הוויזואלית של הנקודות.</span>
+</span>
+</li>
+</ul>
+<div class="final-answer">
             נכונות: 2 ו־3.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <!-- Exercise 3 -->
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 3 · practice5, שאלה 4</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">אלטרנטיבות ל־MSE</span>
-          <p>פונקציית האופטימיזציה של רגרסיה לינארית היא MSE:</p>
+</div>
+</div>
+</div>
+<!-- Exercise 3 -->
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 3</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">אלטרנטיבות ל־MSE</span>
+<p>פונקציית האופטימיזציה של רגרסיה לינארית היא MSE:</p>
           $$\text{MSE} = \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2$$
           <p>סטודנט מציע פונקציות חלופיות. לכל אחת — האם היא אלטרנטיבה טובה?</p>
-          <ol style="margin: 8px 24px;">
-            <li>$\frac{1}{n}\sum (y_i - \hat{y}_i)^3$</li>
-            <li>$\frac{1}{n}\sum (y_i - \hat{y}_i)^{-2}$</li>
-            <li>$\frac{1}{n}\sum (y_i - \hat{y}_i)^4$</li>
-            <li>$\frac{1}{n}\sum |y_i - \hat{y}_i|$  (Mean Absolute Error — MAE)</li>
-          </ol>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <p><strong>קריטריונים לפונקציית loss טובה:</strong></p>
-          <ul>
-            <li>אי־שלילית: ערך גבוה = שגיאה גדולה, ערך 0 = התאמה מושלמת.</li>
-            <li>שגיאה חיובית ושלילית באותו גודל מקבלות אותו עונש.</li>
-            <li>גזירה (לאופטימיזציה).</li>
-          </ul>
-
-          <ul class="mc-list">
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>1. חזקה 3.</strong>
-                <span class="why">לא טובה. חזקה אי־זוגית &larr; ערך שלילי כששגיאה שלילית. שגיאות חיוביות ושליליות יקזזו, וההתאמה תיראה ״מושלמת״ גם כשהיא לא.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>2. חזקה -2 (כלומר $1/(y-\hat{y})^2$).</strong>
-                <span class="why">לא טובה. אם השגיאה $\to 0$ (התאמה מושלמת), הביטוי $\to \infty$. ההפך ממה שאנחנו רוצים. גם בלתי מוגדר כש־$y = \hat{y}$.</span>
-              </span>
-            </li>
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>3. חזקה 4.</strong>
-                <span class="why">טובה. אי־שלילית, סימטרית, גזירה. הבדל מ־MSE: עונש חזק יותר על outliers. שמיש במצבים שבהם רוצים להעניש שגיאות גדולות מאוד.</span>
-              </span>
-            </li>
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>4. ערך מוחלט (MAE).</strong>
-                <span class="why">טובה. אי־שלילית, סימטרית. <em>אבל</em> פחות נוחה — לא גזירה ב־0, פחות רגישה ל־outliers. שמיש כשרוצים מודל ״עמיד״ ל־outliers.</span>
-              </span>
-            </li>
-          </ul>
-
-          <div class="final-answer">
-            טובות: 3 (חזקה 4) ו־4 (MAE). &nbsp;·&nbsp; לא טובות: 1 ו־2.
+<ol style="margin: 8px 24px;">
+<li>$\frac{1}{n}\sum (y_i - \hat{y}_i)^3$</li>
+<li>$\frac{1}{n}\sum (y_i - \hat{y}_i)^{-2}$</li>
+<li>$\frac{1}{n}\sum (y_i - \hat{y}_i)^4$</li>
+<li>$\frac{1}{n}\sum |y_i - \hat{y}_i|$  (Mean Absolute Error — MAE)</li>
+</ol>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p><strong>קריטריונים לפונקציית loss טובה:</strong></p>
+<ul>
+<li>אי־שלילית: ערך גבוה = שגיאה גדולה, ערך 0 = התאמה מושלמת.</li>
+<li>שגיאה חיובית ושלילית באותו גודל מקבלות אותו עונש.</li>
+<li>גזירה (לאופטימיזציה).</li>
+</ul>
+<ul class="mc-list">
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>1. חזקה 3.</strong>
+<span class="why">לא טובה. חזקה אי־זוגית ← ערך שלילי כששגיאה שלילית. שגיאות חיוביות ושליליות יקזזו, וההתאמה תיראה ״מושלמת״ גם כשהיא לא.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>2. חזקה -2 (כלומר $1/(y-\hat{y})^2$).</strong>
+<span class="why">לא טובה. אם השגיאה $\to 0$ (התאמה מושלמת), הביטוי $\to \infty$. ההפך ממה שאנחנו רוצים. גם בלתי מוגדר כש־$y = \hat{y}$.</span>
+</span>
+</li>
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>3. חזקה 4.</strong>
+<span class="why">טובה. אי־שלילית, סימטרית, גזירה. הבדל מ־MSE: עונש חזק יותר על outliers. שמיש במצבים שבהם רוצים להעניש שגיאות גדולות מאוד.</span>
+</span>
+</li>
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>4. ערך מוחלט (MAE).</strong>
+<span class="why">טובה. אי־שלילית, סימטרית. <em>אבל</em> פחות נוחה — לא גזירה ב־0, פחות רגישה ל־outliers. שמיש כשרוצים מודל ״עמיד״ ל־outliers.</span>
+</span>
+</li>
+</ul>
+<div class="final-answer">
+            טובות: 3 (חזקה 4) ו־4 (MAE).  ·  לא טובות: 1 ו־2.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <!-- SUMMARY -->
-  <h2>סיכום מהיר לזיכרון</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>שמונה נקודות שאתה חייב לזכור</div>
-    <div class="box-body">
-      <ol>
-        <li>
-          <strong>משוואת רגרסיה</strong> — $y = b_0 + b_1 x_1 + \ldots + b_k x_k$ (כאשר $b_0$ הוא <strong>intercept</strong> ו־$b_i$ שיפוע פר משתנה).
+</div>
+</div>
+</div>
+<!-- SUMMARY -->
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>סיכום הפרק</span></div>
+<div class="kbox-b">
+<ol>
+<li>
+<strong>משוואת רגרסיה</strong> — $y = b_0 + b_1 x_1 + \ldots + b_k x_k$ (כאשר $b_0$ הוא <strong>intercept</strong> ו־$b_i$ שיפוע פר משתנה).
         </li>
-        <li>
-          <strong>אופטימיזציה</strong> — ממזערים $\text{MSE} = \frac{1}{n}\sum(y_i - \hat{y}_i)^2$.
+<li>
+<strong>אופטימיזציה</strong> — ממזערים $\text{MSE} = \frac{1}{n}\sum(y_i - \hat{y}_i)^2$.
         </li>
-        <li>
-          <strong>$R^2$</strong> — אחוז השונות שהמודל מסביר, ערך בין 0 ל־1.
+<li>
+<strong>$R^2$</strong> — אחוז השונות שהמודל מסביר, ערך בין 0 ל־1.
         </li>
-        <li>
-          <strong>$R^2$ עולה תמיד</strong> כשמוסיפים משתנה — כדי להשוות מודלים השתמש ב־$R^2_{\text{adj}}$.
+<li>
+<strong>$R^2$ עולה תמיד</strong> כשמוסיפים משתנה — כדי להשוות מודלים השתמש ב־$R^2_{\text{adj}}$.
         </li>
-        <li>
-          <strong>קריאת summary</strong> — מקדם הוא גודל ההשפעה (רק עם scaling), <span class="term">P>|t|</span> היא מובהקות, ה־<span class="term">[0.025, 0.975]</span> הוא רווח סמך.
+<li>
+<strong>קריאת summary</strong> — מקדם הוא גודל ההשפעה (רק עם scaling), <span class="term">P&gt;|t|</span> היא מובהקות, ה־<span class="term">[0.025, 0.975]</span> הוא רווח סמך.
         </li>
-        <li>
-          <strong>קטגוריות</strong> — השתמש ב־<strong>dummy encoding</strong>, לא ב־ordinal numbers (1,2,3...).
+<li>
+<strong>קטגוריות</strong> — השתמש ב־<strong>dummy encoding</strong>, לא ב־ordinal numbers (1,2,3...).
         </li>
-        <li>
-          <strong>בלי feature scaling</strong> אי אפשר להשוות גדלים של מקדמים.
+<li>
+<strong>בלי feature scaling</strong> אי אפשר להשוות גדלים של מקדמים.
         </li>
-        <li>
-          <strong>אם p-value גדול מ־0.05</strong> או רווח הסמך כולל 0 — המשתנה לא מובהק.
+<li>
+<strong>אם p-value גדול מ־0.05</strong> או רווח הסמך כולל 0 — המשתנה לא מובהק.
         </li>
-      </ol>
-    </div>
-  </div>
-
-  <div style="height: 60px"></div>
-
+</ol>
+</div>
+</div>
+<div style="height: 60px"></div>
 </main>
 
 </div>

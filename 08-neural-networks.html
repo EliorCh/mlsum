@@ -190,487 +190,412 @@
 </aside>
 
 <main>
-  <span class="page-eyebrow">פרק 8 · רשתות נוירונים</span>
-  <h1 class="page-title">Perceptron, Sigmoid,<br>Softmax, Gradient Descent</h1>
-  <p class="page-subtitle">איך רשתות נוירונים עובדות, איך הן מאומנות, ולמה צריך פונקציות אקטיבציה לא־לינאריות.</p>
+<span class="page-eyebrow">פרק 8 · רשתות נוירונים</span>
+<h1 class="page-title">רשתות נוירונים: מבנה ואימון</h1>
+<p class="hook">הרבה חישובים פשוטים יחד יכולים ללמוד קשרים מסובכים.</p><p class="klead"><strong>נוירון</strong> מחשב סכום משוקלל ומפעיל עליו <strong>פונקציית אקטיבציה</strong>. בלי אקטיבציה לא לינארית, גם רשת עמוקה שווה לשכבה אחת. ב<strong>אימון</strong> מודדים את הטעות ב-<strong><bdi dir="ltr">cross entropy</bdi></strong>, ומקטינים אותה ב-<strong><bdi dir="ltr">gradient descent</bdi></strong>.</p>
 
-  <p class="lead">
-    זה אחד הנושאים הכי טכניים בקורס, אבל גם הכי חשובים. השאלות במבחן מתרכזות בחמישה דברים:
-    <strong>פרספטרון, sigmoid, softmax, cross entropy, ו־gradient descent</strong>.
-    אם תבין את החמישה האלה — אתה במצב טוב.
-  </p>
-
-  <!-- 1. SINGLE UNIT -->
-  <h2>היחידה היחידה: הנוירון</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>איך נוירון מחשב</div>
-    <div class="box-body">
-      <p>נוירון בודד מקבל קלטים ($x_1, x_2, \ldots, x_n$), מכפיל כל אחד במשקל (weight), מסכם, ומוסיף קבוע (bias). ואז מפעיל פונקציית אקטיבציה $\sigma$.</p>
-
-      <h4>שני שלבים</h4>
+<!-- 1. SINGLE UNIT -->
+<h2>היחידה היחידה: הנוירון</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>איך נוירון מחשב</span></div>
+<div class="kbox-b">
+<p>נוירון בודד מקבל קלטים ($x_1, x_2, \ldots, x_n$), מכפיל כל אחד במשקל (weight), מסכם, ומוסיף קבוע (bias). ואז מפעיל פונקציית אקטיבציה $\sigma$.</p>
+<h4>שני שלבים</h4>
       $$z = \sum_i w_i x_i + b = \mathbf{w} \cdot \mathbf{x} + b$$
       $$y = \sigma(z)$$
 
       <p>פונקציית האקטיבציה $\sigma$ היא ה<strong>מקור הכוח</strong> של רשתות נוירונים. בלעדיה, כל הרשת מתנהגת כמו רגרסיה לינארית פשוטה.</p>
-    </div>
-  </div>
+</div>
+</div>
+<!-- 2. PERCEPTRON -->
+<h2>הפרספטרון הקלאסי</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הגרסה הראשונה — וחסרונה</span></div>
+<div class="kbox-b">
+<p>הפרספטרון (Rosenblatt, 1958) הוא נוירון <strong>ללא פונקציית אקטיבציה לא־לינארית</strong>, עם פלט בינארי:</p>
 
-  <!-- 2. PERCEPTRON -->
-  <h2>הפרספטרון הקלאסי</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הגרסה הראשונה — וחסרונה</div>
-    <div class="box-body">
-      <p>הפרספטרון (Rosenblatt, 1958) הוא נוירון <strong>ללא פונקציית אקטיבציה לא־לינארית</strong>, עם פלט בינארי:</p>
-
-      $$y = \begin{cases} 0 & \text{if } \mathbf{w} \cdot \mathbf{x} + b \leq 0 \\ 1 & \text{if } \mathbf{w} \cdot \mathbf{x} + b > 0 \end{cases}$$
+      $$y = \begin{cases} 0 &amp; \text{if } \mathbf{w} \cdot \mathbf{x} + b \leq 0 \\ 1 &amp; \text{if } \mathbf{w} \cdot \mathbf{x} + b &gt; 0 \end{cases}$$
 
       <p>הפרספטרון יכול לחשב פונקציות לוגיות פשוטות כמו AND ו־OR.</p>
-
-      <h4>הבעיה: XOR</h4>
-      <p>פרספטרון לא יכול ללמוד XOR. למה? כי הפלט שלו נקבע על ידי <strong>קו ישר (decision boundary)</strong>, אבל ב־XOR אי אפשר להפריד את הנקודות בקו אחד.</p>
-
-      <p><strong>זאת הסיבה למחקר רב שנים על non-linearity</strong> — וזה הוביל לרשתות שכבות עם פונקציות אקטיבציה לא־לינאריות.</p>
-
-      <div class="keypoint">
-        <strong>שאלה קלאסית במבחן:</strong> ״מה היה החיסרון הבולט של perceptron?״ — לא יכל ללמוד פונקציות לא־לינאריות. דוגמה: XOR.
+<h4>הבעיה: XOR</h4>
+<p>פרספטרון לא יכול ללמוד XOR. למה? כי הפלט שלו נקבע על ידי <strong>קו ישר (decision boundary)</strong>, אבל ב־XOR אי אפשר להפריד את הנקודות בקו אחד.</p>
+<p><strong>זאת הסיבה למחקר רב שנים על non-linearity</strong> — וזה הוביל לרשתות שכבות עם פונקציות אקטיבציה לא־לינאריות.</p>
+<div class="keypoint">
+<strong>שאלה אופיינית:</strong> ״מה היה החיסרון הבולט של perceptron?״ — לא יכל ללמוד פונקציות לא־לינאריות. דוגמה: XOR.
       </div>
-    </div>
-  </div>
-
-  <!-- 3. ACTIVATION FUNCTIONS -->
-  <h2>פונקציות אקטיבציה לא־לינאריות</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>שלוש פונקציות עיקריות</div>
-    <div class="box-body">
-
-      <h4>Sigmoid (logistic)</h4>
+</div>
+</div>
+<!-- 3. ACTIVATION FUNCTIONS -->
+<h2>פונקציות אקטיבציה לא־לינאריות</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>שלוש פונקציות עיקריות</span></div>
+<div class="kbox-b">
+<h4>Sigmoid (logistic)</h4>
       $$\sigma(z) = \frac{1}{1 + e^{-z}}$$
       <p>ממפה כל ערך לטווח $(0, 1)$. שימושית בשכבת הפלט של סיווג <strong>בינארי</strong>.</p>
-
-      <h4>ReLU (Rectified Linear Unit)</h4>
+<h4>ReLU (Rectified Linear Unit)</h4>
       $$\text{ReLU}(z) = \max(0, z)$$
       <p>פשוטה ומהירה. נפוצה בשכבות הביניים של רשתות עמוקות.</p>
-
-      <h4>Softmax (לסיווג multi-class)</h4>
-      <p>מקבלת וקטור $\mathbf{z} = (z_1, z_2, \ldots, z_n)$ ומחזירה וקטור הסתברויות:</p>
+<h4>Softmax (לסיווג multi-class)</h4>
+<p>מקבלת וקטור $\mathbf{z} = (z_1, z_2, \ldots, z_n)$ ומחזירה וקטור הסתברויות:</p>
       $$\text{softmax}(z_i) = \frac{e^{z_i}}{\sum_{j=1}^{n} e^{z_j}}$$
 
       <p>תכונות חשובות:</p>
-      <ul>
-        <li>כל ערך בטווח $(0, 1)$.</li>
-        <li>סכום כל הערכים = 1 (התפלגות הסתברות).</li>
-        <li>הערך הגבוה ב־$\mathbf{z}$ מקבל את ההסתברות הגבוהה.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="figure">
-    <svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg">
-      <!-- LEFT: Sigmoid -->
-      <g transform="translate(20, 20)">
-        <text x="120" y="0" text-anchor="middle" font-family="Assistant" font-size="13" font-weight="700" fill="#1d4ed8">Sigmoid — σ(z) = 1 / (1 + e⁻ᶻ)</text>
-
-        <!-- Axes -->
-        <line x1="10" y1="180" x2="230" y2="180" stroke="#78716c" stroke-width="1"/>
-        <line x1="120" y1="30" x2="120" y2="210" stroke="#78716c" stroke-width="1"/>
-
-        <!-- Reference lines -->
-        <line x1="10" y1="50" x2="230" y2="50" stroke="#e7e5e0" stroke-width="1" stroke-dasharray="3,3"/>
-        <text x="15" y="45" font-family="JetBrains Mono" font-size="10" fill="#78716c">1</text>
-        <line x1="10" y1="115" x2="230" y2="115" stroke="#e7e5e0" stroke-width="1" stroke-dasharray="3,3"/>
-        <text x="15" y="112" font-family="JetBrains Mono" font-size="10" fill="#78716c">0.5</text>
-
-        <!-- Sigmoid curve: y = 50 + 130/(1+e^(-x/25)) mapped -->
-        <path d="M 10 175 Q 40 175, 70 170 Q 90 160, 105 140 Q 120 115, 135 90 Q 150 65, 170 55 Q 200 50, 230 50"
-              fill="none" stroke="#1d4ed8" stroke-width="3"/>
-
-        <!-- X axis labels -->
-        <text x="10" y="195" font-family="JetBrains Mono" font-size="10" fill="#78716c" text-anchor="middle">-∞</text>
-        <text x="120" y="195" font-family="JetBrains Mono" font-size="10" fill="#78716c" text-anchor="middle">0</text>
-        <text x="230" y="195" font-family="JetBrains Mono" font-size="10" fill="#78716c" text-anchor="middle">+∞</text>
-
-        <text x="120" y="235" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c">מוגבל ל־(0, 1)</text>
-        <text x="120" y="250" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c">לסיווג בינארי בפלט</text>
-      </g>
-
-      <!-- MIDDLE: ReLU -->
-      <g transform="translate(280, 20)">
-        <text x="120" y="0" text-anchor="middle" font-family="Assistant" font-size="13" font-weight="700" fill="#059669">ReLU — max(0, z)</text>
-
-        <!-- Axes -->
-        <line x1="10" y1="180" x2="230" y2="180" stroke="#78716c" stroke-width="1"/>
-        <line x1="120" y1="30" x2="120" y2="210" stroke="#78716c" stroke-width="1"/>
-
-        <!-- Reference lines -->
-        <line x1="10" y1="180" x2="120" y2="180" stroke="#059669" stroke-width="3"/>
-        <line x1="120" y1="180" x2="230" y2="40" stroke="#059669" stroke-width="3"/>
-
-        <!-- X axis labels -->
-        <text x="10" y="195" font-family="JetBrains Mono" font-size="10" fill="#78716c" text-anchor="middle">-∞</text>
-        <text x="120" y="195" font-family="JetBrains Mono" font-size="10" fill="#78716c" text-anchor="middle">0</text>
-        <text x="230" y="195" font-family="JetBrains Mono" font-size="10" fill="#78716c" text-anchor="middle">+∞</text>
-
-        <text x="60" y="170" font-family="JetBrains Mono" font-size="10" fill="#78716c">= 0</text>
-        <text x="180" y="100" font-family="JetBrains Mono" font-size="10" fill="#78716c">= z</text>
-
-        <text x="120" y="235" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c">פשוט ומהיר</text>
-        <text x="120" y="250" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c">שכבות פנימיות ברשתות עמוקות</text>
-      </g>
-
-      <!-- RIGHT: Softmax bars -->
-      <g transform="translate(540, 20)">
-        <text x="120" y="0" text-anchor="middle" font-family="Assistant" font-size="13" font-weight="700" fill="#be123c">Softmax — הופך וקטור להתפלגות</text>
-
-        <!-- Left side: input logits as gray bars -->
-        <text x="45" y="25" text-anchor="middle" font-family="Assistant" font-size="10" fill="#78716c">קלט z</text>
-        <g>
-          <rect x="20" y="120" width="20" height="60" fill="#a3a3a3"/>
-          <text x="30" y="195" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#44403c">2.0</text>
-          <rect x="45" y="150" width="20" height="30" fill="#a3a3a3"/>
-          <text x="55" y="195" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#44403c">1.0</text>
-          <rect x="70" y="170" width="20" height="10" fill="#a3a3a3"/>
-          <text x="80" y="195" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#44403c">0.1</text>
-        </g>
-
-        <!-- Arrow -->
-        <g transform="translate(105, 145)">
-          <line x1="0" y1="0" x2="30" y2="0" stroke="#be123c" stroke-width="2"/>
-          <polygon points="30,0 22,-5 22,5" fill="#be123c"/>
-          <text x="15" y="-8" text-anchor="middle" font-family="Assistant" font-size="10" fill="#be123c">softmax</text>
-        </g>
-
-        <!-- Right side: probabilities colored -->
-        <text x="185" y="25" text-anchor="middle" font-family="Assistant" font-size="10" fill="#78716c">הסתברויות</text>
-        <g>
-          <rect x="150" y="80" width="20" height="100" fill="#be123c"/>
-          <text x="160" y="195" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#44403c">0.66</text>
-          <rect x="175" y="128" width="20" height="52" fill="#dc2626" opacity="0.7"/>
-          <text x="185" y="195" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#44403c">0.24</text>
-          <rect x="200" y="160" width="20" height="20" fill="#dc2626" opacity="0.4"/>
-          <text x="210" y="195" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#44403c">0.10</text>
-        </g>
-
-        <text x="120" y="235" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c">סכום = 1</text>
-        <text x="120" y="250" text-anchor="middle" font-family="Assistant" font-size="11" fill="#44403c">לסיווג רב־מחלקתי בפלט</text>
-      </g>
-    </svg>
-    <div class="cap">
+<ul>
+<li>כל ערך בטווח $(0, 1)$.</li>
+<li>סכום כל הערכים = 1 (התפלגות הסתברות).</li>
+<li>הערך הגבוה ב־$\mathbf{z}$ מקבל את ההסתברות הגבוהה.</li>
+</ul>
+</div>
+</div>
+<div class="figure">
+<svg viewbox="0 0 780 260" xmlns="http://www.w3.org/2000/svg">
+<!-- LEFT: Sigmoid -->
+<g transform="translate(20, 20)">
+<text fill="#1d4ed8" font-family="Assistant" font-size="13" font-weight="700" text-anchor="middle" x="120" y="0">Sigmoid — σ(z) = 1 / (1 + e⁻ᶻ)</text>
+<!-- Axes -->
+<line stroke="#78716c" stroke-width="1" x1="10" x2="230" y1="180" y2="180"></line>
+<line stroke="#78716c" stroke-width="1" x1="120" x2="120" y1="30" y2="210"></line>
+<!-- Reference lines -->
+<line stroke="#e7e5e0" stroke-dasharray="3,3" stroke-width="1" x1="10" x2="230" y1="50" y2="50"></line>
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" x="15" y="45">1</text>
+<line stroke="#e7e5e0" stroke-dasharray="3,3" stroke-width="1" x1="10" x2="230" y1="115" y2="115"></line>
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" x="15" y="112">0.5</text>
+<!-- Sigmoid curve: y = 50 + 130/(1+e^(-x/25)) mapped -->
+<path d="M 10 175 Q 40 175, 70 170 Q 90 160, 105 140 Q 120 115, 135 90 Q 150 65, 170 55 Q 200 50, 230 50" fill="none" stroke="#1d4ed8" stroke-width="3"></path>
+<!-- X axis labels -->
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="10" y="195">-∞</text>
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="120" y="195">0</text>
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="230" y="195">+∞</text>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" x="120" y="235">מוגבל ל־(0, 1)</text>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" x="120" y="250">לסיווג בינארי בפלט</text>
+</g>
+<!-- MIDDLE: ReLU -->
+<g transform="translate(280, 20)">
+<text fill="#059669" font-family="Assistant" font-size="13" font-weight="700" text-anchor="middle" x="120" y="0">ReLU — max(0, z)</text>
+<!-- Axes -->
+<line stroke="#78716c" stroke-width="1" x1="10" x2="230" y1="180" y2="180"></line>
+<line stroke="#78716c" stroke-width="1" x1="120" x2="120" y1="30" y2="210"></line>
+<!-- Reference lines -->
+<line stroke="#059669" stroke-width="3" x1="10" x2="120" y1="180" y2="180"></line>
+<line stroke="#059669" stroke-width="3" x1="120" x2="230" y1="180" y2="40"></line>
+<!-- X axis labels -->
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="10" y="195">-∞</text>
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="120" y="195">0</text>
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="230" y="195">+∞</text>
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" x="60" y="170">= 0</text>
+<text fill="#78716c" font-family="JetBrains Mono" font-size="10" x="180" y="100">= z</text>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" x="120" y="235">פשוט ומהיר</text>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" x="120" y="250">שכבות פנימיות ברשתות עמוקות</text>
+</g>
+<!-- RIGHT: Softmax bars -->
+<g transform="translate(540, 20)">
+<text fill="#be123c" font-family="Assistant" font-size="13" font-weight="700" text-anchor="middle" x="120" y="0">Softmax — הופך וקטור להתפלגות</text>
+<!-- Left side: input logits as gray bars -->
+<text fill="#78716c" font-family="Assistant" font-size="10" text-anchor="middle" x="45" y="25">קלט z</text>
+<g>
+<rect fill="#a3a3a3" height="60" width="20" x="20" y="120"></rect>
+<text fill="#44403c" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="30" y="195">2.0</text>
+<rect fill="#a3a3a3" height="30" width="20" x="45" y="150"></rect>
+<text fill="#44403c" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="55" y="195">1.0</text>
+<rect fill="#a3a3a3" height="10" width="20" x="70" y="170"></rect>
+<text fill="#44403c" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="80" y="195">0.1</text>
+</g>
+<!-- Arrow -->
+<g transform="translate(105, 145)">
+<line stroke="#be123c" stroke-width="2" x1="0" x2="30" y1="0" y2="0"></line>
+<polygon fill="#be123c" points="30,0 22,-5 22,5"></polygon>
+<text fill="#be123c" font-family="Assistant" font-size="10" text-anchor="middle" x="15" y="-8">softmax</text>
+</g>
+<!-- Right side: probabilities colored -->
+<text fill="#78716c" font-family="Assistant" font-size="10" text-anchor="middle" x="185" y="25">הסתברויות</text>
+<g>
+<rect fill="#be123c" height="100" width="20" x="150" y="80"></rect>
+<text fill="#44403c" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="160" y="195">0.66</text>
+<rect fill="#dc2626" height="52" opacity="0.7" width="20" x="175" y="128"></rect>
+<text fill="#44403c" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="185" y="195">0.24</text>
+<rect fill="#dc2626" height="20" opacity="0.4" width="20" x="200" y="160"></rect>
+<text fill="#44403c" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="210" y="195">0.10</text>
+</g>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" x="120" y="235">סכום = 1</text>
+<text fill="#44403c" font-family="Assistant" font-size="11" text-anchor="middle" x="120" y="250">לסיווג רב־מחלקתי בפלט</text>
+</g>
+</svg>
+<div class="cap">
       שלוש הפונקציות המרכזיות. Sigmoid לפלט בינארי (הסתברות אחת). ReLU לשכבות פנימיות (פשוט ומהיר). Softmax לוקח וקטור שלם והופך אותו להתפלגות הסתברויות (סכום=1) — הגרסה הרב־מחלקתית של sigmoid.
     </div>
-  </div>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>דוגמה מההרצאה: חישוב softmax</div>
-    <div class="box-body">
-      <p>נתון $\mathbf{v} = [0.35, -0.75, 1.27]$. מה softmax?</p>
-
-      <div class="step" style="background:#fff; border-radius:8px; padding:12px 16px; margin:10px 0; border-right:3px solid #047857;">
-        <p>נחשב $e^{v_i}$ לכל אחד:</p>
-        <ul>
-          <li>$e^{0.35} \approx 1.42$</li>
-          <li>$e^{-0.75} \approx 0.47$</li>
-          <li>$e^{1.27} \approx 3.56$</li>
-        </ul>
-        <p>סכום: $1.42 + 0.47 + 3.56 = 5.45$</p>
-      </div>
-
-      <div class="step" style="background:#fff; border-radius:8px; padding:12px 16px; margin:10px 0; border-right:3px solid #047857;">
-        <p>נחלק כל אחד בסכום:</p>
+</div>
+<div class="kbox example">
+<div class="kbox-h"><span>דוגמה: חישוב softmax</span></div>
+<div class="kbox-b">
+<p>נתון $\mathbf{v} = [0.35, -0.75, 1.27]$. מה softmax?</p>
+<div class="step" style="background:#fff; border-radius:8px; padding:12px 16px; margin:10px 0; border-right:3px solid #047857;">
+<p>נחשב $e^{v_i}$ לכל אחד:</p>
+<ul>
+<li>$e^{0.35} \approx 1.42$</li>
+<li>$e^{-0.75} \approx 0.47$</li>
+<li>$e^{1.27} \approx 3.56$</li>
+</ul>
+<p>סכום: $1.42 + 0.47 + 3.56 = 5.45$</p>
+</div>
+<div class="step" style="background:#fff; border-radius:8px; padding:12px 16px; margin:10px 0; border-right:3px solid #047857;">
+<p>נחלק כל אחד בסכום:</p>
         $$\text{softmax}(\mathbf{v}) = \left[\frac{1.42}{5.45}, \frac{0.47}{5.45}, \frac{3.56}{5.45}\right] = [0.26, 0.09, 0.65]$$
         <p>סכום: 1.0 ✓</p>
+</div>
+<div class="keypoint">
+<strong>אינטואיציה:</strong> softmax מגדילה הבדלים. הערך $1.27$ (הגבוה) קיבל 65% מההסתברות, כי $e$ ל־$1.27$ הרבה יותר גדול מ־$e^{0.35}$.
       </div>
-
-      <div class="keypoint">
-        <strong>אינטואיציה:</strong> softmax מגדילה הבדלים. הערך $1.27$ (הגבוה) קיבל 65% מההסתברות, כי $e$ ל־$1.27$ הרבה יותר גדול מ־$e^{0.35}$.
+</div>
+</div>
+<!-- 4. FEED-FORWARD NN -->
+<h2>רשת Feed-Forward</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>מבנה רשת בסיסי</span></div>
+<div class="kbox-b">
+<p>רשת feed-forward בנויה משכבות. כל שכבה מקבלת קלט מהשכבה הקודמת ומעבירה לשכבה הבאה.</p>
+<h4>רשת עם שכבה חבויה אחת (הפשוטה ביותר)</h4>
+<p>המבנה: <strong>input layer</strong> ← <strong>hidden layer</strong> ← <strong>output layer</strong>. סופרים <em>שכבות משקלות</em>: יש כאן 2 (input→hidden ו־hidden→output). לפי הקונבנציה של הקורס, סופרים <em>שכבות של נוירונים</em>: input נחשב שכבה בפני עצמה, אז זו רשת <strong>3־שכבתית</strong>.</p>
+<ul>
+<li><strong>input layer</strong> — הקלט $\mathbf{x}$. אין חישוב, רק הזנת הנתונים.</li>
+<li><strong>hidden layer</strong> — $\mathbf{h} = \sigma(W \cdot \mathbf{x} + \mathbf{b})$, כאשר $W$ מטריצת המשקלות של השכבה הראשונה.</li>
+<li><strong>output layer</strong> — $\mathbf{y} = \sigma(U \cdot \mathbf{h} + \mathbf{b}^{(h)})$, כאשר $U$ מטריצת המשקלות של השכבה השנייה.</li>
+</ul>
+<div class="keypoint">
+<strong>חשוב לדעת למבחן</strong> — כשהמבחן אומר ״רשת עם 16 נוירונים בקלט, שתי שכבות חבויות, ופלט של 4 נוירונים״ — סופרים כל שכבה: קלט + 2 חבויות + פלט = <strong>רשת 4־שכבתית</strong>. שכבת הקלט לא ״מחשבת״ שום דבר, היא רק מזינה את הנתונים.
       </div>
-    </div>
-  </div>
-
-  <!-- 4. FEED-FORWARD NN -->
-  <h2>רשת Feed-Forward</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>מבנה רשת בסיסי</div>
-    <div class="box-body">
-      <p>רשת feed-forward בנויה משכבות. כל שכבה מקבלת קלט מהשכבה הקודמת ומעבירה לשכבה הבאה.</p>
-
-      <h4>רשת עם שכבה חבויה אחת (הפשוטה ביותר)</h4>
-      <p>המבנה: <strong>input layer</strong> ← <strong>hidden layer</strong> ← <strong>output layer</strong>. סופרים <em>שכבות משקלות</em>: יש כאן 2 (input→hidden ו־hidden→output). לפי הקונבנציה של הקורס, סופרים <em>שכבות של נוירונים</em>: input נחשב שכבה בפני עצמה, אז זו רשת <strong>3־שכבתית</strong>.</p>
-      <ul>
-        <li><strong>input layer</strong> — הקלט $\mathbf{x}$. אין חישוב, רק הזנת הנתונים.</li>
-        <li><strong>hidden layer</strong> — $\mathbf{h} = \sigma(W \cdot \mathbf{x} + \mathbf{b})$, כאשר $W$ מטריצת המשקלות של השכבה הראשונה.</li>
-        <li><strong>output layer</strong> — $\mathbf{y} = \sigma(U \cdot \mathbf{h} + \mathbf{b}^{(h)})$, כאשר $U$ מטריצת המשקלות של השכבה השנייה.</li>
-      </ul>
-
-      <div class="keypoint">
-        <strong>חשוב לדעת למבחן</strong> — כשהמבחן אומר ״רשת עם 16 נוירונים בקלט, שתי שכבות חבויות, ופלט של 4 נוירונים״ — סופרים כל שכבה: קלט + 2 חבויות + פלט = <strong>רשת 4־שכבתית</strong>. שכבת הקלט לא ״מחשבת״ שום דבר, היא רק מזינה את הנתונים.
-      </div>
-
-      <h4>פלט אחד או הרבה?</h4>
-      <ul>
-        <li>
-          <strong>סיווג בינארי</strong> — צומת פלט אחד. אקטיבציה: sigmoid. הפלט הוא הסתברות.
+<h4>פלט אחד או הרבה?</h4>
+<ul>
+<li>
+<strong>סיווג בינארי</strong> — צומת פלט אחד. אקטיבציה: sigmoid. הפלט הוא הסתברות.
         </li>
-        <li>
-          <strong>סיווג רב־מחלקתי</strong> — צומת פלט אחד לכל מחלקה. אקטיבציה: softmax. הפלט הוא וקטור הסתברויות.
+<li>
+<strong>סיווג רב־מחלקתי</strong> — צומת פלט אחד לכל מחלקה. אקטיבציה: softmax. הפלט הוא וקטור הסתברויות.
         </li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 5. CROSS ENTROPY -->
-  <h2>פונקציית ה־Loss: Cross Entropy</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הנוסחה הכללית</div>
-    <div class="box-body">
-      <p>עבור תצפית $i$ ב־$m$ מחלקות:</p>
+</ul>
+</div>
+</div>
+<!-- 5. CROSS ENTROPY -->
+<h2>פונקציית ה־Loss: Cross Entropy</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>הנוסחה הכללית</span></div>
+<div class="kbox-b">
+<p>עבור תצפית $i$ ב־$m$ מחלקות:</p>
 
       $$J_i = -\sum_{c=1}^{m} y_{i,c} \log(p_{i,c})$$
 
       <p>כאשר:</p>
-      <ul>
-        <li>$y_{i,c}$ — אינדיקטור בינארי: 1 אם המחלקה הנכונה היא $c$, אחרת 0.</li>
-        <li>$p_{i,c}$ — ההסתברות שהמודל נתן לתצפית להיות במחלקה $c$.</li>
-      </ul>
-
-      <p><strong>למה זה עובד?</strong> רק <em>המחלקה הנכונה</em> תורמת לסכום (כי כל ה־$y$ אחרים הם 0). אז למעשה:</p>
+<ul>
+<li>$y_{i,c}$ — אינדיקטור בינארי: 1 אם המחלקה הנכונה היא $c$, אחרת 0.</li>
+<li>$p_{i,c}$ — ההסתברות שהמודל נתן לתצפית להיות במחלקה $c$.</li>
+</ul>
+<p><strong>למה זה עובד?</strong> רק <em>המחלקה הנכונה</em> תורמת לסכום (כי כל ה־$y$ אחרים הם 0). אז למעשה:</p>
       $$J_i = -\log(p_{i,\text{correct}})$$
       <ul>
-        <li>אם המודל הסתבך והחזיר $p=1$ למחלקה הנכונה &larr; $-\log(1) = 0$ (loss מינימלי).</li>
-        <li>אם הוא טעה והחזיר $p=0.01$ למחלקה הנכונה &larr; $-\log(0.01) \approx 4.6$ (loss גבוה).</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>דוגמה מההרצאה</div>
-    <div class="box-body">
-      <p>רשת מסווגת לשלוש מחלקות A, B, C. עבור תצפית מסוימת התוצאה הייתה:</p>
+<li>אם המודל הסתבך והחזיר $p=1$ למחלקה הנכונה ← $-\log(1) = 0$ (loss מינימלי).</li>
+<li>אם הוא טעה והחזיר $p=0.01$ למחלקה הנכונה ← $-\log(0.01) \approx 4.6$ (loss גבוה).</li>
+</ul>
+</div>
+</div>
+<div class="kbox example">
+<div class="kbox-h"><span>דוגמה</span></div>
+<div class="kbox-b">
+<p>רשת מסווגת לשלוש מחלקות A, B, C. עבור תצפית מסוימת התוצאה הייתה:</p>
       $$[p(A), p(B), p(C)] = [0.05, 0.90, 0.05]$$
       <p>וה־<strong>label האמיתי</strong> הוא <strong>A</strong>.</p>
-      <p>חישוב cross entropy loss:</p>
+<p>חישוב cross entropy loss:</p>
       $$J = -\log(0.05) \approx 1.30$$
       <p>(שים לב — log טבעי, כלומר $\ln$. ערך גבוה מאוד = המודל טעה קשה.)</p>
-    </div>
-  </div>
-
-  <!-- 6. GRADIENT DESCENT -->
-  <h2>Gradient Descent — איך הרשת לומדת</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הרעיון</div>
-    <div class="box-body">
-      <p>
+</div>
+</div>
+<!-- 6. GRADIENT DESCENT -->
+<h2>Gradient Descent — איך הרשת לומדת</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הרעיון</span></div>
+<div class="kbox-b">
+<p>
         נתונה פונקציית loss $J(\mathbf{w})$. רוצים למצוא את ערכי $\mathbf{w}$ שמינימליזים אותה.
         ב־high-dimensional space אי אפשר לפתור אנליטית.
       </p>
-
-      <p><strong>הרעיון:</strong> מתחילים בנקודה אקראית, ומתקדמים בכיוון של ה<strong>שיפוע השלילי</strong> (downhill). חוזרים על זה עד שמגיעים למינימום.</p>
-
-      <h4>נוסחת העדכון</h4>
+<p><strong>הרעיון:</strong> מתחילים בנקודה אקראית, ומתקדמים בכיוון של ה<strong>שיפוע השלילי</strong> (downhill). חוזרים על זה עד שמגיעים למינימום.</p>
+<h4>נוסחת העדכון</h4>
       $$x_{n+1} = x_n - \alpha \cdot \nabla f(x_n)$$
       <p>כאשר:</p>
-      <ul>
-        <li>$\nabla f(x_n)$ — הגרדיאנט (השיפוע) בנקודה.</li>
-        <li>$\alpha$ — <strong>learning rate</strong>, גודל הצעד.</li>
-      </ul>
-
-      <div class="keypoint">
-        <strong>קריטי:</strong> <strong>learning rate</strong> חייב להיות <strong>חיובי</strong>.
-        אם $\alpha < 0$, נלך ב<em>כיוון העלייה</em> ונתרחק מהמינימום.
+<ul>
+<li>$\nabla f(x_n)$ — הגרדיאנט (השיפוע) בנקודה.</li>
+<li>$\alpha$ — <strong>learning rate</strong>, גודל הצעד.</li>
+</ul>
+<div class="keypoint">
+<strong>קריטי:</strong> <strong>learning rate</strong> חייב להיות <strong>חיובי</strong>.
+        אם $\alpha &lt; 0$, נלך ב<em>כיוון העלייה</em> ונתרחק מהמינימום.
       </div>
-    </div>
-  </div>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>דוגמה צעד־צעד: $f(x) = x^2 + 5$</div>
-    <div class="box-body">
-      <p>נתונה $f(x) = x^2 + 5$. הנגזרת: $f'(x) = 2x$. המינימום ב־$x=0$.</p>
-      <p>מתחילים ב־$x_0 = 5$, עם $\alpha = 0.1$:</p>
-
-      <table style="max-width: 480px;">
-        <tr><th>איטרציה</th><th class="num">x</th><th class="num">f'(x) = 2x</th><th class="num">x - α·f'(x)</th></tr>
-        <tr><td>0</td><td class="num">5.00</td><td class="num">10.0</td><td class="num">5 - 0.1·10 = 4.0</td></tr>
-        <tr><td>1</td><td class="num">4.00</td><td class="num">8.0</td><td class="num">4 - 0.1·8 = 3.2</td></tr>
-        <tr><td>2</td><td class="num">3.20</td><td class="num">6.4</td><td class="num">3.2 - 0.1·6.4 = 2.56</td></tr>
-        <tr><td>3</td><td class="num">2.56</td><td class="num">5.12</td><td class="num">2.56 - 0.1·5.12 = 2.05</td></tr>
-        <tr><td>...</td><td class="num">...</td><td class="num">...</td><td class="num">מתכנס ל־0</td></tr>
-      </table>
-
-      <p>הערכים יורדים בהדרגה ל־0 (המינימום של $f$).</p>
-    </div>
-  </div>
-
-  <div class="box warn">
-    <div class="box-head"><span class="icon">⚠</span>שלוש מלכודות של learning rate</div>
-    <div class="box-body">
-      <ul>
-        <li>
-          <strong>α גדול מדי</strong> (למשל $\alpha = 1$ עם $f'(x) = 2x$): כל צעד יקפוץ מעבר למינימום. מ־$x=5$ &larr; $x = -5$ &larr; $x = 5$... הלוך וחזור, לא מתכנס.
+</div>
+</div>
+<div class="kbox example">
+<div class="kbox-h"><span>דוגמה צעד־צעד: $f(x) = x^2 + 5$</span></div>
+<div class="kbox-b">
+<p>נתונה $f(x) = x^2 + 5$. הנגזרת: $f'(x) = 2x$. המינימום ב־$x=0$.</p>
+<p>מתחילים ב־$x_0 = 5$, עם $\alpha = 0.1$:</p>
+<table style="max-width: 480px;">
+<tr><th>איטרציה</th><th class="num">x</th><th class="num">f'(x) = 2x</th><th class="num">x - α·f'(x)</th></tr>
+<tr><td>0</td><td class="num">5.00</td><td class="num">10.0</td><td class="num">5 - 0.1·10 = 4.0</td></tr>
+<tr><td>1</td><td class="num">4.00</td><td class="num">8.0</td><td class="num">4 - 0.1·8 = 3.2</td></tr>
+<tr><td>2</td><td class="num">3.20</td><td class="num">6.4</td><td class="num">3.2 - 0.1·6.4 = 2.56</td></tr>
+<tr><td>3</td><td class="num">2.56</td><td class="num">5.12</td><td class="num">2.56 - 0.1·5.12 = 2.05</td></tr>
+<tr><td>...</td><td class="num">...</td><td class="num">...</td><td class="num">מתכנס ל־0</td></tr>
+</table>
+<p>הערכים יורדים בהדרגה ל־0 (המינימום של $f$).</p>
+</div>
+</div>
+<div class="kbox warn">
+<div class="kbox-h"><span>שלוש מלכודות של learning rate</span></div>
+<div class="kbox-b">
+<ul>
+<li>
+<strong>α גדול מדי</strong> (למשל $\alpha = 1$ עם $f'(x) = 2x$): כל צעד יקפוץ מעבר למינימום. מ־$x=5$ ← $x = -5$ ← $x = 5$... הלוך וחזור, לא מתכנס.
         </li>
-        <li>
-          <strong>α קטן מדי</strong>: צעדים קטנטנים. מתכנס לבסוף, אבל לוקח אינסוף איטרציות.
+<li>
+<strong>α קטן מדי</strong>: צעדים קטנטנים. מתכנס לבסוף, אבל לוקח אינסוף איטרציות.
         </li>
-        <li>
-          <strong>α שלילי</strong>: צעד בכיוון העלייה. הערכים יתרחקו מהמינימום, ולא יתכנסו אליו.
+<li>
+<strong>α שלילי</strong>: צעד בכיוון העלייה. הערכים יתרחקו מהמינימום, ולא יתכנסו אליו.
         </li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 7. COMMON MISTAKES -->
-  <h2>טעויות נפוצות</h2>
-
-  <div class="box warn">
-    <div class="box-head"><span class="icon">⚠</span>חמש טעויות שמורידות נקודות</div>
-    <div class="box-body">
-      <ol>
-        <li>
-          <strong>חשיבה ש־perceptron בלי אקטיבציה לא־לינארית יכול ללמוד XOR</strong> — לא! כל שכבת perceptron בודדת מבוססת על קו ישר, ו־XOR דורש לפחות 2 שכבות עם non-linearity.
+</ul>
+</div>
+</div>
+<!-- 7. COMMON MISTAKES -->
+<h2>טעויות נפוצות</h2>
+<div class="kbox warn">
+<div class="kbox-h"><span>חמש טעויות שמורידות נקודות</span></div>
+<div class="kbox-b">
+<ol>
+<li>
+<strong>חשיבה ש־perceptron בלי אקטיבציה לא־לינארית יכול ללמוד XOR</strong> — לא! כל שכבת perceptron בודדת מבוססת על קו ישר, ו־XOR דורש לפחות 2 שכבות עם non-linearity.
         </li>
-        <li>
-          <strong>בלבול בין sigmoid ל־softmax</strong> — <strong>sigmoid</strong> מקבל סקלר ומחזיר סקלר בטווח $[0,1]$ (סיווג בינארי), <strong>softmax</strong> מקבל וקטור ומחזיר וקטור הסתברויות (סיווג רב־מחלקתי).
+<li>
+<strong>בלבול בין sigmoid ל־softmax</strong> — <strong>sigmoid</strong> מקבל סקלר ומחזיר סקלר בטווח $[0,1]$ (סיווג בינארי), <strong>softmax</strong> מקבל וקטור ומחזיר וקטור הסתברויות (סיווג רב־מחלקתי).
         </li>
-        <li>
-          <strong>חשיבה ש־cross entropy מודדת על כל המחלקות</strong> — אכן הסכום על כל המחלקות בנוסחה, אבל בפועל רק ה־label הנכון תורם, כי $y_{i,c}=1$ רק שם.
+<li>
+<strong>חשיבה ש־cross entropy מודדת על כל המחלקות</strong> — אכן הסכום על כל המחלקות בנוסחה, אבל בפועל רק ה־label הנכון תורם, כי $y_{i,c}=1$ רק שם.
         </li>
-        <li>
-          <strong>חשיבה ש־gradient descent מוצא תמיד את המינימום הגלובלי</strong> — לא מובטח! יכול להיתקע ב־local minimum.
+<li>
+<strong>חשיבה ש־gradient descent מוצא תמיד את המינימום הגלובלי</strong> — לא מובטח! יכול להיתקע ב־local minimum.
         </li>
-        <li>
-          <strong>חשיבה ש־learning rate יכול להיות כל ערך ממשי</strong> — חייב להיות חיובי. ערך 0 אין צעד, ערך שלילי מתרחק מהמינימום.
+<li>
+<strong>חשיבה ש־learning rate יכול להיות כל ערך ממשי</strong> — חייב להיות חיובי. ערך 0 אין צעד, ערך שלילי מתרחק מהמינימום.
         </li>
-      </ol>
-    </div>
-  </div>
-
-  <!-- 8. EXERCISES -->
-  <h2>תרגילי מבחן אמיתיים</h2>
-
-  <!-- Exercise 1 -->
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 1 · practice8, שאלה 2</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">Gradient Descent — נוסחת העדכון</span>
-          <p>נתון צעד עדכון של gradient descent:</p>
+</ol>
+</div>
+</div>
+<!-- 8. EXERCISES -->
+<h2>תרגילים</h2>
+<!-- Exercise 1 -->
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">Gradient Descent — נוסחת העדכון</span>
+<p>נתון צעד עדכון של gradient descent:</p>
           $$x_{n+1} = x_n - \alpha \cdot \nabla f(x_n)$$
           <p>סמנו את כל הטענות הנכונות:</p>
-          <ol style="margin: 8px 24px;">
-            <li>השיטה משמשת למציאת מינימום של פונקציית loss במהלך אימון.</li>
-            <li>השיטה משמשת למציאת מקסימום של פונקציית loss.</li>
-            <li>עבור learning rate נתון, מובטח שהשיטה תמצא את נקודת הקיצון (בהנחה שיש רק אחת).</li>
-            <li>השיטה משמשת לאופטימיזציה כללית, לא מוגבלת לרשתות נוירונים.</li>
-            <li>הפרמטר $\alpha$ יכול לקבל כל ערך ממשי <em>לא כולל אפס</em>.</li>
-            <li>הפרמטר $\alpha$ יכול לקבל כל ערך ממשי.</li>
-          </ol>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <ul class="mc-list">
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>1. מציאת מינימום.</strong>
-                <span class="why">נכון. הסימן השלילי $-\alpha \nabla f$ מוביל בכיוון הירידה.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>2. מציאת מקסימום.</strong>
-                <span class="why">לא נכון. עם הסימן השלילי בנוסחה, השיטה יורדת. כדי לטפס למקסימום צריך לשנות לסימן חיובי (gradient ascent).</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>3. מובטח שיתכנס.</strong>
-                <span class="why">לא נכון. אם $\alpha$ גדול מדי, השיטה תקפוץ מעבר למינימום ולא תתכנס. גם אם יש מינימום יחיד.</span>
-              </span>
-            </li>
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>4. שמיש לא רק לרשתות.</strong>
-                <span class="why">נכון. השיטה כללית — שמישה גם לרגרסיה לינארית, לוגיסטית, ועוד.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>5. $\alpha$ יכול להיות כל ערך לא־אפס.</strong>
-                <span class="why">לא נכון. אם $\alpha$ שלילי, השיטה תזוז ב<em>כיוון העלייה</em> ולא למינימום.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>6. $\alpha$ יכול להיות כל ערך.</strong>
-                <span class="why">לא נכון. חייב להיות חיובי וקטן יחסית.</span>
-              </span>
-            </li>
-          </ul>
-
-          <div class="final-answer">
+<ol style="margin: 8px 24px;">
+<li>השיטה משמשת למציאת מינימום של פונקציית loss במהלך אימון.</li>
+<li>השיטה משמשת למציאת מקסימום של פונקציית loss.</li>
+<li>עבור learning rate נתון, מובטח שהשיטה תמצא את נקודת הקיצון (בהנחה שיש רק אחת).</li>
+<li>השיטה משמשת לאופטימיזציה כללית, לא מוגבלת לרשתות נוירונים.</li>
+<li>הפרמטר $\alpha$ יכול לקבל כל ערך ממשי <em>לא כולל אפס</em>.</li>
+<li>הפרמטר $\alpha$ יכול לקבל כל ערך ממשי.</li>
+</ol>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<ul class="mc-list">
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>1. מציאת מינימום.</strong>
+<span class="why">נכון. הסימן השלילי $-\alpha \nabla f$ מוביל בכיוון הירידה.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>2. מציאת מקסימום.</strong>
+<span class="why">לא נכון. עם הסימן השלילי בנוסחה, השיטה יורדת. כדי לטפס למקסימום צריך לשנות לסימן חיובי (gradient ascent).</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>3. מובטח שיתכנס.</strong>
+<span class="why">לא נכון. אם $\alpha$ גדול מדי, השיטה תקפוץ מעבר למינימום ולא תתכנס. גם אם יש מינימום יחיד.</span>
+</span>
+</li>
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>4. שמיש לא רק לרשתות.</strong>
+<span class="why">נכון. השיטה כללית — שמישה גם לרגרסיה לינארית, לוגיסטית, ועוד.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>5. $\alpha$ יכול להיות כל ערך לא־אפס.</strong>
+<span class="why">לא נכון. אם $\alpha$ שלילי, השיטה תזוז ב<em>כיוון העלייה</em> ולא למינימום.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>6. $\alpha$ יכול להיות כל ערך.</strong>
+<span class="why">לא נכון. חייב להיות חיובי וקטן יחסית.</span>
+</span>
+</li>
+</ul>
+<div class="final-answer">
             נכונות: 1 ו־4.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <!-- Exercise 2 -->
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 2 · practice8, שאלה 3</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">Cross Entropy — בנייה של דוגמה</span>
-          <p>רשת נוירונים feed-forward מסווגת ל־3 מחלקות A, B, C. שכבת הפלט היא softmax.</p>
-          <p>תנו דוגמה לפלט softmax (עבור תצפית בודדת) שעבורה <strong>cross entropy loss גדול מ־1</strong>.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <p><strong>אסטרטגיה:</strong> ה־CE loss היא $-\log(p_{\text{correct}})$. רוצים $-\log(p) > 1$, כלומר $\log(p) < -1$, כלומר $p < e^{-1} \approx 0.37$.</p>
-
-          <p><strong>דוגמה מההרצאה:</strong></p>
+</div>
+</div>
+</div>
+<!-- Exercise 2 -->
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">Cross Entropy — בנייה של דוגמה</span>
+<p>רשת נוירונים feed-forward מסווגת ל־3 מחלקות A, B, C. שכבת הפלט היא softmax.</p>
+<p>תנו דוגמה לפלט softmax (עבור תצפית בודדת) שעבורה <strong>cross entropy loss גדול מ־1</strong>.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p><strong>אסטרטגיה:</strong> ה־CE loss היא $-\log(p_{\text{correct}})$. רוצים $-\log(p) &gt; 1$, כלומר $\log(p) &lt; -1$, כלומר $p &lt; e^{-1} \approx 0.37$.</p>
+<p><strong>דוגמה:</strong></p>
           $$[p(A), p(B), p(C)] = [0.05, 0.90, 0.05]$$
           <p>וה־label האמיתי הוא <strong>A</strong>.</p>
-
-          <p>חישוב:</p>
-          $$\text{CE} = -\log(0.05) \approx 1.30 > 1 \quad \checkmark$$
+<p>חישוב:</p>
+          $$\text{CE} = -\log(0.05) \approx 1.30 &gt; 1 \quad \checkmark$$
 
           <p><strong>הסבר אינטואיטיבי:</strong> המודל היה מאוד בטוח שזה B (90%), אבל בעצם זה היה A. כי הוא הקצה רק 5% למחלקה הנכונה, ה־loss יוצא גדול.</p>
-
-          <div class="final-answer">
-            דוגמה: $[0.05, 0.90, 0.05]$ עם label = A &larr; CE ≈ 1.30. &nbsp;·&nbsp; כל פלט שבו $p_{\text{correct}} < 0.37$ עובד.
+<div class="final-answer">
+            דוגמה: $[0.05, 0.90, 0.05]$ עם label = A ← CE ≈ 1.30.  ·  כל פלט שבו $p_{\text{correct}} &lt; 0.37$ עובד.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <!-- Exercise 3 -->
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 3 · practice8, שאלה 4</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">חישוב Gradient Descent בקוד</span>
-          <p>נתון קוד פייתון שמחשב מינימום של $f(x) = x^2 + 5$:</p>
+</div>
+</div>
+</div>
+<!-- Exercise 3 -->
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 3</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">חישוב Gradient Descent בקוד</span>
+<p>נתון קוד פייתון שמחשב מינימום של $f(x) = x^2 + 5$:</p>
 <pre style="font-size: 12px; margin-top: 8px;"><code class="language-python">def cost_function(x):
     return x**2 + 5
 
@@ -690,103 +615,93 @@ iterations = 4
 learning_rate = 1
 optimal_x = gradient_descent(learning_rate, iterations)
 print(f'optimal x is: {optimal_x}')</code></pre>
-          <p><strong>(א)</strong> מה ידפיס כאשר <span class="term">learning_rate=1</span>?</p>
-          <p><strong>(ב)</strong> מה ידפיס כאשר <span class="term">learning_rate=0.5</span>?</p>
-          <p><strong>(ג)</strong> איך <span class="term">learning_rate=0.1</span> ישפיע?</p>
-          <p><strong>(ד)</strong> איך <span class="term">learning_rate=-0.1</span> ישפיע?</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף (א) · α = 1</div>
-            <p>$x_0 = 5$, $f'(x) = 2x$.</p>
-            <ul>
-              <li>איטרציה 1: $x = 5 - 1 \cdot 10 = -5$ &larr; הדפסה: <strong>−5</strong></li>
-              <li>איטרציה 2: $x = -5 - 1 \cdot (-10) = 5$ &larr; הדפסה: <strong>5</strong></li>
-              <li>איטרציה 3: $x = -5$</li>
-              <li>איטרציה 4: $x = 5$</li>
-              <li>תוצאה סופית: <strong>optimal x is: 5</strong></li>
-            </ul>
-            <p>השיטה <em>קופצת הלוך וחזור</em> בין $-5$ ל־$5$. לא מתכנסת. הסיבה — $\alpha$ גדול מדי.</p>
+<p><strong>(א)</strong> מה ידפיס כאשר <span class="term">learning_rate=1</span>?</p>
+<p><strong>(ב)</strong> מה ידפיס כאשר <span class="term">learning_rate=0.5</span>?</p>
+<p><strong>(ג)</strong> איך <span class="term">learning_rate=0.1</span> ישפיע?</p>
+<p><strong>(ד)</strong> איך <span class="term">learning_rate=-0.1</span> ישפיע?</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף (א) · α = 1</div>
+<p>$x_0 = 5$, $f'(x) = 2x$.</p>
+<ul>
+<li>איטרציה 1: $x = 5 - 1 \cdot 10 = -5$ ← הדפסה: <strong>−5</strong></li>
+<li>איטרציה 2: $x = -5 - 1 \cdot (-10) = 5$ ← הדפסה: <strong>5</strong></li>
+<li>איטרציה 3: $x = -5$</li>
+<li>איטרציה 4: $x = 5$</li>
+<li>תוצאה סופית: <strong>optimal x is: 5</strong></li>
+</ul>
+<p>השיטה <em>קופצת הלוך וחזור</em> בין $-5$ ל־$5$. לא מתכנסת. הסיבה — $\alpha$ גדול מדי.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף (ב) · α = 0.5</div>
+<ul>
+<li>איטרציה 1: $x = 5 - 0.5 \cdot 10 = 0$ ← הדפסה: <strong>0</strong></li>
+<li>איטרציה 2: $x = 0 - 0.5 \cdot 0 = 0$ ← הדפסה: <strong>0</strong></li>
+<li>איטרציות 3, 4: <strong>0, 0</strong></li>
+<li>תוצאה סופית: <strong>optimal x is: 0</strong></li>
+</ul>
+<p>במקרה — $\alpha = 0.5$ מביא בדיוק למינימום ב־צעד אחד. מאז הוא נשאר ב־0.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף (ג) · α = 0.1</div>
+<p>הערכים יורדים בהדרגה לעבר 0 (המינימום). למשל: 4, 3.2, 2.56, 2.05.</p>
+<p>השיטה <strong>תתכנס למינימום</strong>, אבל יותר לאט מ־$\alpha = 0.5$.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף (ד) · α = −0.1</div>
+<ul>
+<li>איטרציה 1: $x = 5 - (-0.1) \cdot 10 = 5 + 1 = 6$</li>
+<li>איטרציה 2: $x = 6 - (-0.1) \cdot 12 = 6 + 1.2 = 7.2$</li>
+<li>הערכים <strong>גדלים</strong>, מתרחקים מהמינימום.</li>
+</ul>
+<p>השיטה מתנהגת כ־gradient <em>ascent</em> — מטפסת ולא יורדת.</p>
+</div>
+<div class="final-answer">
+<strong>(א)</strong> −5, 5, −5, 5 (אוסילציה). <strong>(ב)</strong> 0, 0, 0, 0. <strong>(ג)</strong> ירידה הדרגתית לעבר 0. <strong>(ד)</strong> התרחקות מהמינימום (5 ← 6 ← 7.2...).
           </div>
+</div></details>
 
-          <div class="step">
-            <div class="step-label">סעיף (ב) · α = 0.5</div>
-            <ul>
-              <li>איטרציה 1: $x = 5 - 0.5 \cdot 10 = 0$ &larr; הדפסה: <strong>0</strong></li>
-              <li>איטרציה 2: $x = 0 - 0.5 \cdot 0 = 0$ &larr; הדפסה: <strong>0</strong></li>
-              <li>איטרציות 3, 4: <strong>0, 0</strong></li>
-              <li>תוצאה סופית: <strong>optimal x is: 0</strong></li>
-            </ul>
-            <p>במקרה — $\alpha = 0.5$ מביא בדיוק למינימום ב־צעד אחד. מאז הוא נשאר ב־0.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף (ג) · α = 0.1</div>
-            <p>הערכים יורדים בהדרגה לעבר 0 (המינימום). למשל: 4, 3.2, 2.56, 2.05.</p>
-            <p>השיטה <strong>תתכנס למינימום</strong>, אבל יותר לאט מ־$\alpha = 0.5$.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף (ד) · α = −0.1</div>
-            <ul>
-              <li>איטרציה 1: $x = 5 - (-0.1) \cdot 10 = 5 + 1 = 6$</li>
-              <li>איטרציה 2: $x = 6 - (-0.1) \cdot 12 = 6 + 1.2 = 7.2$</li>
-              <li>הערכים <strong>גדלים</strong>, מתרחקים מהמינימום.</li>
-            </ul>
-            <p>השיטה מתנהגת כ־gradient <em>ascent</em> — מטפסת ולא יורדת.</p>
-          </div>
-
-          <div class="final-answer">
-            <strong>(א)</strong> −5, 5, −5, 5 (אוסילציה). <strong>(ב)</strong> 0, 0, 0, 0. <strong>(ג)</strong> ירידה הדרגתית לעבר 0. <strong>(ד)</strong> התרחקות מהמינימום (5 &larr; 6 &larr; 7.2...).
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- SUMMARY -->
-  <h2>סיכום מהיר לזיכרון</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>תשע נקודות שאתה חייב לזכור</div>
-    <div class="box-body">
-      <ol>
-        <li>
-          <strong>נוירון</strong> — $z = \mathbf{w} \cdot \mathbf{x} + b$, ואז $y = \sigma(z)$.
+</div>
+</div>
+</div>
+<!-- SUMMARY -->
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>סיכום הפרק</span></div>
+<div class="kbox-b">
+<ol>
+<li>
+<strong>נוירון</strong> — $z = \mathbf{w} \cdot \mathbf{x} + b$, ואז $y = \sigma(z)$.
         </li>
-        <li>
-          <strong>Perceptron</strong> — נוירון פשוט בלי <strong>non-linearity</strong>, לא יכול ללמוד <strong>XOR</strong>.
+<li>
+<strong>Perceptron</strong> — נוירון פשוט בלי <strong>non-linearity</strong>, לא יכול ללמוד <strong>XOR</strong>.
         </li>
-        <li>
-          <strong>Sigmoid</strong> לפלט בינארי &nbsp;·&nbsp; <strong>Softmax</strong> לפלט רב־מחלקתי &nbsp;·&nbsp; <strong>ReLU</strong> לשכבות פנימיות.
+<li>
+<strong>Sigmoid</strong> לפלט בינארי  ·  <strong>Softmax</strong> לפלט רב־מחלקתי  ·  <strong>ReLU</strong> לשכבות פנימיות.
         </li>
-        <li>
-          <strong>סכום softmax הוא 1</strong> — תכונה קריטית, זו התפלגות הסתברות.
+<li>
+<strong>סכום softmax הוא 1</strong> — תכונה קריטית, זו התפלגות הסתברות.
         </li>
-        <li>
-          <strong>Cross Entropy</strong> — $-\sum y_c \log(p_c) = -\log(p_{\text{correct}})$.
+<li>
+<strong>Cross Entropy</strong> — $-\sum y_c \log(p_c) = -\log(p_{\text{correct}})$.
         </li>
-        <li>
-          <strong>$p_{\text{correct}}$ גבוה</strong> נותן <strong>loss</strong> קטן &nbsp;·&nbsp; <strong>$p$ נמוך</strong> נותן <strong>loss</strong> גדול.
+<li>
+<strong>$p_{\text{correct}}$ גבוה</strong> נותן <strong>loss</strong> קטן  ·  <strong>$p$ נמוך</strong> נותן <strong>loss</strong> גדול.
         </li>
-        <li>
-          <strong>Gradient Descent</strong> — $x_{n+1} = x_n - \alpha \nabla f(x_n)$.
+<li>
+<strong>Gradient Descent</strong> — $x_{n+1} = x_n - \alpha \nabla f(x_n)$.
         </li>
-        <li>
-          <strong>Learning rate</strong> חייב חיובי — גדול מדי קופץ, קטן מדי איטי, שלילי מטפס.
+<li>
+<strong>Learning rate</strong> חייב חיובי — גדול מדי קופץ, קטן מדי איטי, שלילי מטפס.
         </li>
-        <li>
-          <strong>GD לא מובטח להתכנס</strong> למינימום הגלובלי — יכול ליפול ל־<strong>local minimum</strong>.
+<li>
+<strong>GD לא מובטח להתכנס</strong> למינימום הגלובלי — יכול ליפול ל־<strong>local minimum</strong>.
         </li>
-      </ol>
-    </div>
-  </div>
-
-  <div style="height: 60px"></div>
-
+</ol>
+</div>
+</div>
+<div style="height: 60px"></div>
 </main>
 
 </div>

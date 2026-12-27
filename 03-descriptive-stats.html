@@ -191,162 +191,140 @@
 </aside>
 
 <main>
-  <span class="page-eyebrow">פרק 3 · סטטיסטיקה תיאורית</span>
-  <h1 class="page-title">לתאר את הנתונים</h1>
-  <p class="page-subtitle">טיפוסי משתנים, מדדי מרכז ופיזור, התפלגות נורמלית, שונות משותפת ומתאם.</p>
+<span class="page-eyebrow">פרק 3 · סטטיסטיקה תיאורית</span>
+<h1 class="page-title">סטטיסטיקה תיאורית: מרכז, פיזור ומתאם</h1>
+<p class="hook">איך מסכמים אלפי מספרים בכמה מספרים בודדים.</p><p class="klead"><strong>סטטיסטיקה תיאורית</strong> מתארת נתונים קיימים. <strong>מדדי מרכז</strong> (ממוצע, חציון ושכיח) אומרים מה הערך הטיפוסי. <strong>שונות וסטיית תקן</strong> אומרות כמה הערכים מפוזרים. <strong>מתאם</strong> אומר אם שני משתנים עולים ויורדים יחד.</p>
 
-  <p class="lead">
-    סטטיסטיקה תיאורית עוסקת בלתאר את מה שכבר יש. אחרי שנדגום נתונים, אנחנו רוצים לדעת:
-    איך הם <strong>מתפלגים</strong>? מה הערך <strong>הטיפוסי</strong>? כמה הם <strong>מפוזרים</strong>?
-    זה הבסיס לכל מה שיבוא בהרצאות הבאות.
-  </p>
-
-  <!-- ============== 1. TYPES OF DATA ============== -->
-  <h2>טיפוסי משתנים</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>שלושה טיפוסי משתנים</div>
-    <div class="box-body">
-      <p>בהרצאה הציגו את החלוקה הבסיסית של נתונים:</p>
-
-      <h4>1. משתנים קטגוריים <strong>categorical variables</strong></h4>
-      <p>ערכים מתוך רשימה סופית של קטגוריות. אין משמעות לגודל המספרי שלהם.</p>
-      <ul>
-        <li>תשובה לשאלת כן/לא: <em>yes / no</em></li>
-        <li>מותגי רכב: <em>BMW, Mercedes, Cadillac, Chevrolet, Volvo</em></li>
-        <li>מצב משפחתי: <em>רווק, נשוי, גרוש</em></li>
-        <li>עונת השנה: <em>חורף, אביב, קיץ, סתיו</em></li>
-      </ul>
-
-      <h4>2. משתנים מספריים <strong>numerical variables</strong></h4>
-      <p>שני תתי־טיפוסים:</p>
-      <ul>
-        <li>
-          <strong>בדידים</strong> (<strong>discrete</strong>) — ניתנים לספירה (1, 2, 3, ...).
+<!-- ============== 1. TYPES OF DATA ============== -->
+<h2>טיפוסי משתנים</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>שלושה טיפוסי משתנים</span></div>
+<div class="kbox-b">
+<p>נראה את החלוקה הבסיסית של נתונים:</p>
+<h4>1. משתנים קטגוריים <strong>categorical variables</strong></h4>
+<p>ערכים מתוך רשימה סופית של קטגוריות. אין משמעות לגודל המספרי שלהם.</p>
+<ul>
+<li>תשובה לשאלת כן/לא: <em>yes / no</em></li>
+<li>מותגי רכב: <em>BMW, Mercedes, Cadillac, Chevrolet, Volvo</em></li>
+<li>מצב משפחתי: <em>רווק, נשוי, גרוש</em></li>
+<li>עונת השנה: <em>חורף, אביב, קיץ, סתיו</em></li>
+</ul>
+<h4>2. משתנים מספריים <strong>numerical variables</strong></h4>
+<p>שני תתי־טיפוסים:</p>
+<ul>
+<li>
+<strong>בדידים</strong> (<strong>discrete</strong>) — ניתנים לספירה (1, 2, 3, ...).
           לדוגמה: מספר ילדים במשפחה, ציון במבחן.
         </li>
-        <li>
-          <strong>רציפים</strong> (<strong>continuous</strong>) — בלתי אפשרי לספור (תמיד יש מספר ביניים).
+<li>
+<strong>רציפים</strong> (<strong>continuous</strong>) — בלתי אפשרי לספור (תמיד יש מספר ביניים).
           לדוגמה: משקל, גובה, גיל, טמפרטורה.
         </li>
-      </ul>
-
-      <h4>3. אחר (למשל מחרוזות)</h4>
-      <p>טקסט חופשי, כתובות, שמות. דורש עיבוד מיוחד לפני שמשתמשים בו במודלים.</p>
-
-      <div class="keypoint">
-        <strong>שאלת מבחן קלאסית:</strong> ״אילו מהמשתנים הבאים הם <em>לא</em> קטגוריים?״
+</ul>
+<h4>3. אחר (למשל מחרוזות)</h4>
+<p>טקסט חופשי, כתובות, שמות. דורש עיבוד מיוחד לפני שמשתמשים בו במודלים.</p>
+<div class="keypoint">
+<strong>שאלה אופיינית:</strong> ״אילו מהמשתנים הבאים הם <em>לא</em> קטגוריים?״
         התשובה היא משתנים מספריים רציפים כמו <strong>משקל, גובה, רמת סוכר בדם</strong>.
         משתנים כמו <em>״עונת שנה: חורף/אביב/קיץ/סתיו״</em> או <em>״סנטימנט: חיובי/ניטרלי/שלילי״</em> הם קטגוריים אפילו שיש בהם סדר.
       </div>
-    </div>
-  </div>
-
-  <!-- ============== 2. HISTOGRAMS ============== -->
-  <h2>היסטוגרמות וטבלאות תדירויות</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>איך מתארים משתנה מספרי?</div>
-    <div class="box-body">
-      <p>
+</div>
+</div>
+<!-- ============== 2. HISTOGRAMS ============== -->
+<h2>היסטוגרמות וטבלאות תדירויות</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>איך מתארים משתנה מספרי?</span></div>
+<div class="kbox-b">
+<p>
         לוקחים את טווח הערכים, מחלקים ל־<strong>אינטרבלים (bins)</strong> באורך שווה,
         וסופרים כמה תצפיות נופלות בכל אינטרבל. התוצאה היא היסטוגרמה.
       </p>
-      <p>שני סוגי תדירויות:</p>
-      <ul>
-        <li>
-          <strong>תדירות מוחלטת</strong> (<strong>frequency</strong>) — סך כל התצפיות בכל אינטרבל. הציר Y מראה מספר.
+<p>שני סוגי תדירויות:</p>
+<ul>
+<li>
+<strong>תדירות מוחלטת</strong> (<strong>frequency</strong>) — סך כל התצפיות בכל אינטרבל. הציר Y מראה מספר.
         </li>
-        <li>
-          <strong>תדירות יחסית</strong> (<strong>relative frequency</strong>) — אחוז מסך כל התצפיות. הציר Y מראה ערך בין 0 ל־1.
+<li>
+<strong>תדירות יחסית</strong> (<strong>relative frequency</strong>) — אחוז מסך כל התצפיות. הציר Y מראה ערך בין 0 ל־1.
         </li>
-      </ul>
-      <p>
+</ul>
+<p>
         סכום כל התדירויות היחסיות חייב להיות <strong>1</strong>.
-        זה חשוב! בשאלות מבחן הרבה פעמים אפשר לקרוא ערכים מההיסטוגרמה ולחשב אחוזים בלי מספרים מוחלטים.
+        זה חשוב! בשאלות הרבה פעמים אפשר לקרוא ערכים מההיסטוגרמה ולחשב אחוזים בלי מספרים מוחלטים.
       </p>
-    </div>
-  </div>
-
-  <!-- ============== 3. CENTRAL TENDENCY ============== -->
-  <h2>מדדי מרכז: ממוצע, חציון, שכיח</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>שלוש דרכים לתאר את ה״ערך הטיפוסי״</div>
-    <div class="box-body">
-      <p><strong>ממוצע</strong> (<strong>mean</strong>) — סכום מחולק בכמות:</p>
+</div>
+</div>
+<!-- ============== 3. CENTRAL TENDENCY ============== -->
+<h2>מדדי מרכז: ממוצע, חציון, שכיח</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>שלוש דרכים לתאר את ה״ערך הטיפוסי״</span></div>
+<div class="kbox-b">
+<p><strong>ממוצע</strong> (<strong>mean</strong>) — סכום מחולק בכמות:</p>
       $$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
 
       <p><strong>חציון</strong> (<strong>median</strong>) — הערך באמצע, אחרי מיון.</p>
-      <p>אם n אי־זוגי: הערך במקום $(n+1)/2$. אם n זוגי: ממוצע של שני הערכים האמצעיים.</p>
-
-      <p><strong>שכיח</strong> (<strong>mode</strong>) — הערך שמופיע הכי הרבה פעמים.</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">🎯</span>איך הקשר בין ממוצע לחציון מראה הטיה?</div>
-    <div class="box-body">
-      <p>זה הכלי החשוב ביותר לקריאת היסטוגרמה במבחן:</p>
-
-      <h4>התפלגות סימטרית</h4>
-      <p>אם ההתפלגות סימטרית סביב הערך המרכזי (כמו ההתפלגות הנורמלית):</p>
+<p>אם n אי־זוגי: הערך במקום $(n+1)/2$. אם n זוגי: ממוצע של שני הערכים האמצעיים.</p>
+<p><strong>שכיח</strong> (<strong>mode</strong>) — הערך שמופיע הכי הרבה פעמים.</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>איך הקשר בין ממוצע לחציון מראה הטיה?</span></div>
+<div class="kbox-b">
+<p>זה הכלי החשוב ביותר לקריאת היסטוגרמה:</p>
+<h4>התפלגות סימטרית</h4>
+<p>אם ההתפלגות סימטרית סביב הערך המרכזי (כמו ההתפלגות הנורמלית):</p>
       $$\text{ממוצע} \approx \text{חציון} \approx \text{שכיח}$$
 
       <h4>הטיה ימינה (חיובית) — <strong>right-skewed</strong> / <strong>positively skewed</strong></h4>
-      <p>הזנב ארוך ימינה — ערכים גדולים חריגים מושכים את הממוצע למעלה:</p>
-      $$\text{ממוצע} \;>\; \text{חציון}$$
+<p>הזנב ארוך ימינה — ערכים גדולים חריגים מושכים את הממוצע למעלה:</p>
+      $$\text{ממוצע} \;&gt;\; \text{חציון}$$
       <p>דוגמה: הכנסות בישראל. רוב האנשים מרוויחים פחות מהממוצע כי המיליארדרים הבודדים מושכים את הממוצע למעלה.</p>
-
-      <h4>הטיה שמאלה (שלילית) — <strong>left-skewed</strong> / <strong>negatively skewed</strong></h4>
-      <p>הזנב ארוך שמאלה — ערכים קטנים חריגים מושכים את הממוצע למטה:</p>
-      $$\text{ממוצע} \;<\; \text{חציון}$$
+<h4>הטיה שמאלה (שלילית) — <strong>left-skewed</strong> / <strong>negatively skewed</strong></h4>
+<p>הזנב ארוך שמאלה — ערכים קטנים חריגים מושכים את הממוצע למטה:</p>
+      $$\text{ממוצע} \;&lt;\; \text{חציון}$$
 
       <div class="keypoint">
-        <strong>זכור:</strong> הממוצע ״רגיש״ לערכים קיצוניים, החציון לא.
+<strong>זכור:</strong> הממוצע ״רגיש״ לערכים קיצוניים, החציון לא.
         כאשר ההתפלגות מוטה משמעותית, החציון מייצג טוב יותר את ה״טיפוסי״ — לכן בעולם הסטטיסטיקה משתמשים בחציון להכנסה, ולא בממוצע.
       </div>
-    </div>
-  </div>
-
-  <div class="figure">
-    <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
-      <!-- Left: symmetric -->
-      <g transform="translate(0,0)">
-        <text x="130" y="20" text-anchor="middle" font-family="Assistant" font-size="14" font-weight="700" fill="#1c1917">סימטרית</text>
-        <path d="M 30 180 Q 70 180, 100 120 T 170 120 Q 200 120, 230 180 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
-        <line x1="130" y1="120" x2="130" y2="195" stroke="#be123c" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="130" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#be123c">ממוצע = חציון</text>
-      </g>
-      <!-- Middle: right-skewed -->
-      <g transform="translate(270,0)">
-        <text x="130" y="20" text-anchor="middle" font-family="Assistant" font-size="14" font-weight="700" fill="#1c1917">מוטה ימינה (חיובית)</text>
-        <path d="M 30 180 Q 50 180, 65 130 Q 80 110, 100 120 Q 140 140, 200 175 L 230 180 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-        <line x1="85" y1="120" x2="85" y2="195" stroke="#047857" stroke-width="2"/>
-        <line x1="115" y1="120" x2="115" y2="195" stroke="#be123c" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="60" y="208" font-family="JetBrains Mono" font-size="10" fill="#047857">חציון</text>
-        <text x="120" y="208" font-family="JetBrains Mono" font-size="10" fill="#be123c">ממוצע</text>
-      </g>
-      <!-- Right: left-skewed -->
-      <g transform="translate(540,0)">
-        <text x="130" y="20" text-anchor="middle" font-family="Assistant" font-size="14" font-weight="700" fill="#1c1917">מוטה שמאלה (שלילית)</text>
-        <path d="M 30 180 L 60 175 Q 100 140, 160 120 Q 180 110, 195 130 Q 210 180, 230 180 Z" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
-        <line x1="175" y1="120" x2="175" y2="195" stroke="#047857" stroke-width="2"/>
-        <line x1="145" y1="120" x2="145" y2="195" stroke="#be123c" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="125" y="208" font-family="JetBrains Mono" font-size="10" fill="#be123c">ממוצע</text>
-        <text x="180" y="208" font-family="JetBrains Mono" font-size="10" fill="#047857">חציון</text>
-      </g>
-    </svg>
-    <div class="cap">קל לזכור: בהטיה חיובית הממוצע ״רץ אחרי הזנב״ ונמצא ימינה לחציון. בהטיה שלילית — הפוך.</div>
-  </div>
-
-  <!-- ============== 4. VARIANCE & STD ============== -->
-  <h2>מדדי פיזור: שונות וסטיית תקן</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הנוסחאות שאתה חייב לדעת</div>
-    <div class="box-body">
-      <p><strong>שונות אוכלוסיה</strong> (<strong>population variance</strong>):</p>
+</div>
+</div>
+<div class="figure">
+<svg viewbox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
+<!-- Left: symmetric -->
+<g transform="translate(0,0)">
+<text fill="#1c1917" font-family="Assistant" font-size="14" font-weight="700" text-anchor="middle" x="130" y="20">סימטרית</text>
+<path d="M 30 180 Q 70 180, 100 120 T 170 120 Q 200 120, 230 180 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"></path>
+<line stroke="#be123c" stroke-dasharray="4,3" stroke-width="2" x1="130" x2="130" y1="120" y2="195"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="130" y="208">ממוצע = חציון</text>
+</g>
+<!-- Middle: right-skewed -->
+<g transform="translate(270,0)">
+<text fill="#1c1917" font-family="Assistant" font-size="14" font-weight="700" text-anchor="middle" x="130" y="20">מוטה ימינה (חיובית)</text>
+<path d="M 30 180 Q 50 180, 65 130 Q 80 110, 100 120 Q 140 140, 200 175 L 230 180 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"></path>
+<line stroke="#047857" stroke-width="2" x1="85" x2="85" y1="120" y2="195"></line>
+<line stroke="#be123c" stroke-dasharray="4,3" stroke-width="2" x1="115" x2="115" y1="120" y2="195"></line>
+<text fill="#047857" font-family="JetBrains Mono" font-size="10" x="60" y="208">חציון</text>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="10" x="120" y="208">ממוצע</text>
+</g>
+<!-- Right: left-skewed -->
+<g transform="translate(540,0)">
+<text fill="#1c1917" font-family="Assistant" font-size="14" font-weight="700" text-anchor="middle" x="130" y="20">מוטה שמאלה (שלילית)</text>
+<path d="M 30 180 L 60 175 Q 100 140, 160 120 Q 180 110, 195 130 Q 210 180, 230 180 Z" fill="#fecdd3" stroke="#be123c" stroke-width="2"></path>
+<line stroke="#047857" stroke-width="2" x1="175" x2="175" y1="120" y2="195"></line>
+<line stroke="#be123c" stroke-dasharray="4,3" stroke-width="2" x1="145" x2="145" y1="120" y2="195"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="10" x="125" y="208">ממוצע</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="10" x="180" y="208">חציון</text>
+</g>
+</svg>
+<div class="cap">קל לזכור: בהטיה חיובית הממוצע ״רץ אחרי הזנב״ ונמצא ימינה לחציון. בהטיה שלילית — הפוך.</div>
+</div>
+<!-- ============== 4. VARIANCE & STD ============== -->
+<h2>מדדי פיזור: שונות וסטיית תקן</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>הנוסחאות</span></div>
+<div class="kbox-b">
+<p><strong>שונות אוכלוסיה</strong> (<strong>population variance</strong>):</p>
       $$\sigma^2 = \frac{1}{N}\sum_{i=1}^{N}(x_i - \mu)^2$$
 
       <p><strong>שונות מדגמית</strong> (<strong>sample variance</strong>) — מחלקים ב־$n-1$ במקום $n$:</p>
@@ -355,40 +333,34 @@
       <p><strong>סטיית תקן</strong> (<strong>standard deviation</strong>) — השורש של השונות:</p>
       $$\sigma = \sqrt{\sigma^2} \quad ; \quad s = \sqrt{s^2}$$
     </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>אינטואיציה: מה זה אומר בכלל?</div>
-    <div class="box-body">
-      <p>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>אינטואיציה: מה זה אומר בכלל?</span></div>
+<div class="kbox-b">
+<p>
         שונות מודדת <strong>כמה הערכים מפוזרים סביב הממוצע</strong>. שונות גבוהה = פיזור רחב. שונות 0 = כל הערכים זהים.
       </p>
-      <p>
+<p>
         אבל ליחידות של שונות אין משמעות פיזיקלית — אם מודדים גובה בס״מ, השונות היא בס״מ². לכן בדרך כלל מדברים על <strong>סטיית התקן</strong> שחוזרת ליחידות המקור.
       </p>
-
-      <h4>למה בשונות מדגמית מחלקים ב־n-1?</h4>
-      <p>
+<h4>למה בשונות מדגמית מחלקים ב־n-1?</h4>
+<p>
         זה תיקון <strong>Bessel</strong> — חלוקה ב־$n-1$ מתקנת הטיה שמכניס לנו השימוש בממוצע המדגמי $\bar{x}$ במקום בתוחלת האמיתית $\mu$ שאיננו יודעים.
         בעיקרון, $\bar{x}$ מותאם ל־data שלנו ולכן ה־deviations מקטינים מלאכותית — חלוקה ב־$n-1$ מתקנת את זה.
       </p>
-
-      <div class="keypoint">
-        <strong>במבחן:</strong> אם השאלה אומרת ״השונות המדגמית היא 49״ — שים לב, זאת <strong>שונות</strong>.
+<div class="keypoint">
+<strong>שימו לב:</strong> אם השאלה אומרת ״השונות המדגמית היא 49״ — שים לב, זאת <strong>שונות</strong>.
         סטיית התקן היא $\sqrt{49} = 7$. לא להתבלבל!
       </div>
-    </div>
-  </div>
-
-  <!-- ============== 5. PYTHON CODE ============== -->
-  <h2>קוד פייתון מההרצאה</h2>
-
-  <p>בהרצאה הראו איך לחשב כל זה ב־pandas על <strong>IMDB-Movie-Data.csv</strong>:</p>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">descriptive_stats.py</span>
-  </div>
+</div>
+</div>
+<!-- ============== 5. PYTHON CODE ============== -->
+<h2>קוד פייתון</h2>
+<p>נראה את איך לחשב כל זה ב־pandas על <strong>IMDB-Movie-Data.csv</strong>:</p>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">descriptive_stats.py</span>
+</div>
 <pre><code class="language-python">import pandas as pd
 import numpy as np
 
@@ -412,75 +384,67 @@ print('mean:', round(np.mean(revenue), 3),
       'std:',  round(np.std(revenue), 3))
 # mean: 82.956 std: 103.194
 
-# Note: for Revenue, std > mean - huge dispersion!
+# Note: for Revenue, std &gt; mean - huge dispersion!
 # hint of positive skew (few films earn a lot)
 </code></pre>
-
-  <div class="keypoint">
-    <strong>טיפ:</strong> <span class="term">describe()</span> נותן לך הרבה ב־one-liner:
+<div class="keypoint">
+<strong>טיפ:</strong> <span class="term">describe()</span> נותן לך הרבה ב־one-liner:
     count, mean, std, min, 25%, 50% (חציון), 75%, max.
     אם אתה רואה ש־<strong>mean ≠ 50%</strong> (חציון) — יש הטיה.
   </div>
-
-  <!-- ============== 6. COVARIANCE & CORRELATION ============== -->
-  <h2>שונות משותפת ומתאם</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>איך מודדים קשר בין שני משתנים?</div>
-    <div class="box-body">
-      <p>
+<!-- ============== 6. COVARIANCE & CORRELATION ============== -->
+<h2>שונות משותפת ומתאם</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>איך מודדים קשר בין שני משתנים?</span></div>
+<div class="kbox-b">
+<p>
         עד עכשיו דיברנו על משתנה <em>אחד</em>. אבל לרוב מעניין אותנו <strong>הקשר בין שניים</strong>.
         האם גובה ומשקל קשורים? האם ציון בית ספר וציון אוניברסיטה קשורים?
       </p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>שונות משותפת (Covariance)</div>
-    <div class="box-body">
-      <p>שונות משותפת של זוג משתנים $x$ ו־$y$ באוכלוסייה:</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>שונות משותפת (Covariance)</span></div>
+<div class="kbox-b">
+<p>שונות משותפת של זוג משתנים $x$ ו־$y$ באוכלוסייה:</p>
       $$\sigma_{xy} = \frac{1}{N}\sum_{i=1}^{N}(x_i - \mu_x)(y_i - \mu_y)$$
 
       <p>פירוש הסימן:</p>
-      <ul>
-        <li><strong>חיובי</strong> — שני המשתנים זזים <em>יחד</em> (אחד עולה, השני נוטה לעלות).</li>
-        <li><strong>שלילי</strong> — זזים <em>בכיוונים מנוגדים</em>.</li>
-        <li><strong>0</strong> — אין קשר לינארי.</li>
-      </ul>
-
-      <p>
+<ul>
+<li><strong>חיובי</strong> — שני המשתנים זזים <em>יחד</em> (אחד עולה, השני נוטה לעלות).</li>
+<li><strong>שלילי</strong> — זזים <em>בכיוונים מנוגדים</em>.</li>
+<li><strong>0</strong> — אין קשר לינארי.</li>
+</ul>
+<p>
         אבל יש בעיה: גודל הקובריאנס תלוי ביחידות של המשתנים.
         אם נמדוד גובה במטרים במקום בס״מ, הקובריאנס יקטן פי 100 — בלי שהקשר באמת השתנה.
       </p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>מתאם פירסון (Pearson's r)</div>
-    <div class="box-body">
-      <p>פתרון לבעיית היחידות: נרמול הקובריאנס בסטיות תקן:</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>מתאם פירסון (Pearson's r)</span></div>
+<div class="kbox-b">
+<p>פתרון לבעיית היחידות: נרמול הקובריאנס בסטיות תקן:</p>
       $$r = \frac{\sigma_{xy}}{\sigma_x \cdot \sigma_y}$$
 
       <p>תכונות:</p>
-      <ul>
-        <li>הערך תמיד בטווח $[-1, +1]$.</li>
-        <li>$r = +1$ &larr; קשר חיובי <strong>מושלם</strong> (כל הנקודות על קו עולה).</li>
-        <li>$r = -1$ &larr; קשר שלילי <strong>מושלם</strong> (כל הנקודות על קו יורד).</li>
-        <li>$r = 0$ &larr; אין קשר לינארי. (חשוב — יכול להיות קשר לא־לינארי!)</li>
-      </ul>
-
-      <div class="keypoint">
-        <strong>קורלציה ≠ סיבתיות.</strong> אם x ו־y מתואמים, זה לא אומר ש־x גורם ל־y.
+<ul>
+<li>הערך תמיד בטווח $[-1, +1]$.</li>
+<li>$r = +1$ ← קשר חיובי <strong>מושלם</strong> (כל הנקודות על קו עולה).</li>
+<li>$r = -1$ ← קשר שלילי <strong>מושלם</strong> (כל הנקודות על קו יורד).</li>
+<li>$r = 0$ ← אין קשר לינארי. (חשוב — יכול להיות קשר לא־לינארי!)</li>
+</ul>
+<div class="keypoint">
+<strong>קורלציה ≠ סיבתיות.</strong> אם x ו־y מתואמים, זה לא אומר ש־x גורם ל־y.
         ייתכן ש־y גורם ל־x, או ששניהם נגרמים על ידי גורם שלישי.
         זאת אזהרה קלאסית בכל קורס סטטיסטיקה.
       </div>
-    </div>
-  </div>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">correlation_matrix.py</span>
-  </div>
+</div>
+</div>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">correlation_matrix.py</span>
+</div>
 <pre><code class="language-python">import pandas as pd
 
 # Correlation matrix of all pairs
@@ -495,320 +459,293 @@ movies_df.corr()
 # Between Votes and Revenue: r = 0.64 - moderate-strong positive
 # Between Year and Votes: r = -0.41 - newer films got fewer votes (accumulation time)
 </code></pre>
-
-  <!-- ============== 7. COMMON MISTAKES ============== -->
-  <h2>טעויות נפוצות שמורידות נקודות</h2>
-
-  <div class="box warn">
-    <div class="box-head"><span class="icon">⚠</span>חמש טעויות שכל סטודנט עושה</div>
-    <div class="box-body">
-      <ol>
-        <li>
-          <strong>בלבול בין שונות לסטיית תקן.</strong>
-          ״השונות היא 49״ &larr; סטיית התקן היא $\sqrt{49} = 7$, לא 49.
+<!-- ============== 7. COMMON MISTAKES ============== -->
+<h2>טעויות נפוצות שמורידות נקודות</h2>
+<div class="kbox warn">
+<div class="kbox-h"><span>חמש טעויות נפוצות</span></div>
+<div class="kbox-b">
+<ol>
+<li>
+<strong>בלבול בין שונות לסטיית תקן.</strong>
+          ״השונות היא 49״ ← סטיית התקן היא $\sqrt{49} = 7$, לא 49.
           תמיד תוודא איזה משני אתה רואה.
         </li>
-        <li>
-          <strong>הטיה הפוכה.</strong> זנב ימני (ערכים גדולים חריגים) &larr; הטיה <em>חיובית</em>, ממוצע > חציון.
-          הרבה סטודנטים מתבלבלים וחושבים שזנב ימני = הטיה שלילית.
+<li>
+<strong>הטיה הפוכה.</strong> זנב ימני (ערכים גדולים חריגים) ← הטיה <em>חיובית</em>, ממוצע &gt; חציון.
+          קל לטעות ולחשוב שזנב ימני = הטיה שלילית.
         </li>
-        <li>
-          <strong>״הקשר חזק כי הקובריאנס גבוה״.</strong>
+<li>
+<strong>״הקשר חזק כי הקובריאנס גבוה״.</strong>
           לא נכון! קובריאנס תלוי ביחידות. השתמש ב־<strong>r</strong> כדי להגיד אם הקשר חזק או חלש.
         </li>
-        <li>
-          <strong>״r=0 אומר אין קשר״.</strong> לא בהכרח!
+<li>
+<strong>״r=0 אומר אין קשר״.</strong> לא בהכרח!
           $r = 0$ אומר אין קשר <strong>לינארי</strong>. אם $y = x^2$, יש קשר חזק מאוד אבל $r \approx 0$ סביב נקודת המינימום.
         </li>
-        <li>
-          <strong>כללי קטגורי vs מספרי.</strong>
+<li>
+<strong>כללי קטגורי vs מספרי.</strong>
           ציון מבחן (1-100) הוא <em>בדיד</em> (אפשר לספור) למרות שהוא מספרי גדול.
           ארץ מוצא מתוך רשימה היא <em>קטגורי</em> גם אם כל ארץ מקבלת מספר ID.
         </li>
-      </ol>
-    </div>
-  </div>
+</ol>
+</div>
+</div>
+<!-- ============== 8. EXERCISES ============== -->
+<h2>תרגילים</h2>
 
-  <!-- ============== 8. EXERCISES ============== -->
-  <h2>תרגילי מבחן אמיתיים</h2>
-  <p>שאלות מתוך <span class="term">practice-questions-with-solutions3.pdf</span>. נסה לפתור לבד.</p>
-
-  <!-- Exercise 1: histograms -->
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 1 · practice3, שאלה 1</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">השוואת היסטוגרמות</span>
-          <p>נתונות שתי היסטוגרמות של שני מדגמים מאוכלוסיות שונות A ו־B.</p>
-
-          <div style="display:flex; gap:16px; justify-content:center; margin:14px 0;">
-            <div style="border:1px solid var(--rule); border-radius:8px; padding:10px; background:#fff;">
-              <div style="text-align:center; font-weight:700; margin-bottom:4px;">A (bimodal)</div>
-              <svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
-                <rect x="10" y="40" width="20" height="70" fill="#4f46e5"/>
-                <rect x="32" y="50" width="20" height="60" fill="#4f46e5"/>
-                <rect x="54" y="70" width="20" height="40" fill="#4f46e5"/>
-                <rect x="76" y="80" width="20" height="30" fill="#4f46e5"/>
-                <rect x="98" y="85" width="20" height="25" fill="#4f46e5"/>
-                <rect x="120" y="75" width="20" height="35" fill="#4f46e5"/>
-                <rect x="142" y="55" width="20" height="55" fill="#4f46e5"/>
-                <rect x="164" y="45" width="20" height="65" fill="#4f46e5"/>
-                <line x1="5" y1="110" x2="195" y2="110" stroke="#1c1917"/>
-              </svg>
-            </div>
-            <div style="border:1px solid var(--rule); border-radius:8px; padding:10px; background:#fff;">
-              <div style="text-align:center; font-weight:700; margin-bottom:4px;">B (bell-shaped)</div>
-              <svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
-                <rect x="10" y="95" width="20" height="15" fill="#4f46e5"/>
-                <rect x="32" y="78" width="20" height="32" fill="#4f46e5"/>
-                <rect x="54" y="60" width="20" height="50" fill="#4f46e5"/>
-                <rect x="76" y="45" width="20" height="65" fill="#4f46e5"/>
-                <rect x="98" y="48" width="20" height="62" fill="#4f46e5"/>
-                <rect x="120" y="62" width="20" height="48" fill="#4f46e5"/>
-                <rect x="142" y="80" width="20" height="30" fill="#4f46e5"/>
-                <rect x="164" y="98" width="20" height="12" fill="#4f46e5"/>
-                <line x1="5" y1="110" x2="195" y2="110" stroke="#1c1917"/>
-              </svg>
-            </div>
-          </div>
-
-          <p>סמנו נכון או לא נכון לכל טענה:</p>
-          <ol style="margin: 10px 24px;">
-            <li>שני המדגמים A ו־B זהים בגודלם.</li>
-            <li>השונות המדגמית של A נמוכה מזאת של B.</li>
-            <li>באותה רמת בטחון, רווח הסמך שנחשב מ־A יהיה צר יותר מזה שיחושב מ־B.</li>
-            <li>ייתכן ששני המדגמים נדגמו מהתפלגות נורמלית.</li>
-          </ol>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <p><strong>ראשית — קריאה של ההיסטוגרמות:</strong></p>
-          <ul>
-            <li>A היא <strong>bimodal</strong> (שני שיאים) — הערכים מרוכזים בקצוות. פיזור רחב.</li>
-            <li>B היא <strong>bell-shaped</strong> (פעמון) — הערכים מרוכזים סביב המרכז. פיזור צר.</li>
-          </ul>
-
-          <ul class="mc-list">
-            <li class="correct">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>1. גודל המדגמים זהה.</strong>
-                <span class="why">נכון. סכום הגבהים של העמודות בשתי ההיסטוגרמות נראה דומה (סדר גודל זהה של תצפיות).
+<!-- Exercise 1: histograms -->
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">השוואת היסטוגרמות</span>
+<p>נתונות שתי היסטוגרמות של שני מדגמים מאוכלוסיות שונות A ו־B.</p>
+<div style="display:flex; gap:16px; justify-content:center; margin:14px 0;">
+<div style="border:1px solid var(--rule); border-radius:8px; padding:10px; background:#fff;">
+<div style="text-align:center; font-weight:700; margin-bottom:4px;">A (bimodal)</div>
+<svg height="120" viewbox="0 0 200 120" width="200" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#4f46e5" height="70" width="20" x="10" y="40"></rect>
+<rect fill="#4f46e5" height="60" width="20" x="32" y="50"></rect>
+<rect fill="#4f46e5" height="40" width="20" x="54" y="70"></rect>
+<rect fill="#4f46e5" height="30" width="20" x="76" y="80"></rect>
+<rect fill="#4f46e5" height="25" width="20" x="98" y="85"></rect>
+<rect fill="#4f46e5" height="35" width="20" x="120" y="75"></rect>
+<rect fill="#4f46e5" height="55" width="20" x="142" y="55"></rect>
+<rect fill="#4f46e5" height="65" width="20" x="164" y="45"></rect>
+<line stroke="#1c1917" x1="5" x2="195" y1="110" y2="110"></line>
+</svg>
+</div>
+<div style="border:1px solid var(--rule); border-radius:8px; padding:10px; background:#fff;">
+<div style="text-align:center; font-weight:700; margin-bottom:4px;">B (bell-shaped)</div>
+<svg height="120" viewbox="0 0 200 120" width="200" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#4f46e5" height="15" width="20" x="10" y="95"></rect>
+<rect fill="#4f46e5" height="32" width="20" x="32" y="78"></rect>
+<rect fill="#4f46e5" height="50" width="20" x="54" y="60"></rect>
+<rect fill="#4f46e5" height="65" width="20" x="76" y="45"></rect>
+<rect fill="#4f46e5" height="62" width="20" x="98" y="48"></rect>
+<rect fill="#4f46e5" height="48" width="20" x="120" y="62"></rect>
+<rect fill="#4f46e5" height="30" width="20" x="142" y="80"></rect>
+<rect fill="#4f46e5" height="12" width="20" x="164" y="98"></rect>
+<line stroke="#1c1917" x1="5" x2="195" y1="110" y2="110"></line>
+</svg>
+</div>
+</div>
+<p>סמנו נכון או לא נכון לכל טענה:</p>
+<ol style="margin: 10px 24px;">
+<li>שני המדגמים A ו־B זהים בגודלם.</li>
+<li>השונות המדגמית של A נמוכה מזאת של B.</li>
+<li>באותה רמת בטחון, רווח הסמך שנחשב מ־A יהיה צר יותר מזה שיחושב מ־B.</li>
+<li>ייתכן ששני המדגמים נדגמו מהתפלגות נורמלית.</li>
+</ol>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<p><strong>ראשית — קריאה של ההיסטוגרמות:</strong></p>
+<ul>
+<li>A היא <strong>bimodal</strong> (שני שיאים) — הערכים מרוכזים בקצוות. פיזור רחב.</li>
+<li>B היא <strong>bell-shaped</strong> (פעמון) — הערכים מרוכזים סביב המרכז. פיזור צר.</li>
+</ul>
+<ul class="mc-list">
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>1. גודל המדגמים זהה.</strong>
+<span class="why">נכון. סכום הגבהים של העמודות בשתי ההיסטוגרמות נראה דומה (סדר גודל זהה של תצפיות).
                   אם הם זהים <em>בדיוק</em> תלוי בקריאה מדויקת, אבל ב־practice הצהירו שזה נכון.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>2. השונות של A נמוכה מזאת של B.</strong>
-                <span class="why">לא נכון. <strong>הפוך</strong>. ב־A הערכים מתפזרים על פני כל הטווח, בעוד ב־B הם מרוכזים סביב המרכז. אז $\sigma_A > \sigma_B$.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>3. רווח הסמך מ־A יהיה צר יותר.</strong>
-                <span class="why">לא נכון. רוחב רווח הסמך פרופורציוני ל־$s/\sqrt{n}$.
-                  אותו $n$ אבל $s_A > s_B$ &larr; רווח סמך של A יהיה <em>רחב יותר</em>, לא צר.</span>
-              </span>
-            </li>
-            <li class="wrong">
-              <span class="mc-marker"></span>
-              <span class="mc-text">
-                <strong>4. ייתכן ששני המדגמים נדגמו מהתפלגות נורמלית.</strong>
-                <span class="why">לא נכון. B נראה נורמלי, אבל A הוא <strong>bimodal</strong> — להתפלגות נורמלית יש שיא יחיד.
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>2. השונות של A נמוכה מזאת של B.</strong>
+<span class="why">לא נכון. <strong>הפוך</strong>. ב־A הערכים מתפזרים על פני כל הטווח, בעוד ב־B הם מרוכזים סביב המרכז. אז $\sigma_A &gt; \sigma_B$.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>3. רווח הסמך מ־A יהיה צר יותר.</strong>
+<span class="why">לא נכון. רוחב רווח הסמך פרופורציוני ל־$s/\sqrt{n}$.
+                  אותו $n$ אבל $s_A &gt; s_B$ ← רווח סמך של A יהיה <em>רחב יותר</em>, לא צר.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>4. ייתכן ששני המדגמים נדגמו מהתפלגות נורמלית.</strong>
+<span class="why">לא נכון. B נראה נורמלי, אבל A הוא <strong>bimodal</strong> — להתפלגות נורמלית יש שיא יחיד.
                   אם A נדגם מהתפלגות, היא לא יכולה להיות נורמלית.</span>
-              </span>
-            </li>
-          </ul>
-
-          <div class="final-answer">
+</span>
+</li>
+</ul>
+<div class="final-answer">
             רק טענה 1 נכונה.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <!-- Exercise 2: watermelon histogram numerical -->
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 2 · practice3, שאלה 2</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">תרגיל מספרי על היסטוגרמה</span>
-          <p>
+</div>
+</div>
+</div>
+<!-- Exercise 2: watermelon histogram numerical -->
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">תרגיל מספרי על היסטוגרמה</span>
+<p>
             להלן היסטוגרמה של משקל 500 אבטיחים במשק של אחד המושבים בדרום הארץ בקיץ 2025.
             התדירויות היחסיות (אחוז מ־500) הן:
           </p>
-
-          <table style="max-width: 500px;">
-            <tr>
-              <th class="num">משקל (ק״ג)</th>
-              <th class="num">2-3</th>
-              <th class="num">3-4</th>
-              <th class="num">4-5</th>
-              <th class="num">5-6</th>
-              <th class="num">6-7</th>
-              <th class="num">7+</th>
-            </tr>
-            <tr>
-              <th>אחוז</th>
-              <td class="num">4%</td>
-              <td class="num">12%</td>
-              <td class="num">35%</td>
-              <td class="num">39%</td>
-              <td class="num">10%</td>
-              <td class="num">≤?</td>
-            </tr>
-          </table>
-
-          <p><strong>(א)</strong> מהו אחוז האבטיחים ששוקלים בין 4.5 ל־5.5 ק״ג?</p>
-          <ol style="margin: 8px 24px;">
-            <li>37%</li>
-            <li>בין 35% ל־39%</li>
-            <li>לא ניתן לשער ע״ס ההיסטוגרמה הנתונה</li>
-          </ol>
-
-          <p><strong>(ב)</strong> מהו מספר האבטיחים ששקלו בין 3 ל־4 ק״ג?</p>
-          <p><strong>(ג)</strong> מהו התחום [מקסימלי, מינימלי] של האבטיחים ששקלו בין 4.5 ל־7 ק״ג?</p>
-          <p><strong>(ד)</strong> סמנו את כל התשובות הנכונות:</p>
-          <ol style="margin: 8px 24px;">
-            <li>ניתן להסיק כי ממוצע משקל האבטיחים נמוך מהחציון.</li>
-            <li>ניתן להסיק כי ממוצע משקל האבטיחים גבוה מהחציון.</li>
-            <li>ניתן לחשב במדויק את סטיית התקן המדגמית.</li>
-            <li>ניתן לחשב את החציון של המדגם במדויק.</li>
-            <li>ניתן לחשב את ממוצע המדגם במדויק.</li>
-          </ol>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף (א) · האם ניתן לדעת את האחוז בטווח 4.5-5.5?</div>
-            <p>
+<table style="max-width: 500px;">
+<tr>
+<th class="num">משקל (ק״ג)</th>
+<th class="num">2-3</th>
+<th class="num">3-4</th>
+<th class="num">4-5</th>
+<th class="num">5-6</th>
+<th class="num">6-7</th>
+<th class="num">7+</th>
+</tr>
+<tr>
+<th>אחוז</th>
+<td class="num">4%</td>
+<td class="num">12%</td>
+<td class="num">35%</td>
+<td class="num">39%</td>
+<td class="num">10%</td>
+<td class="num">≤?</td>
+</tr>
+</table>
+<p><strong>(א)</strong> מהו אחוז האבטיחים ששוקלים בין 4.5 ל־5.5 ק״ג?</p>
+<ol style="margin: 8px 24px;">
+<li>37%</li>
+<li>בין 35% ל־39%</li>
+<li>לא ניתן לשער ע״ס ההיסטוגרמה הנתונה</li>
+</ol>
+<p><strong>(ב)</strong> מהו מספר האבטיחים ששקלו בין 3 ל־4 ק״ג?</p>
+<p><strong>(ג)</strong> מהו התחום [מקסימלי, מינימלי] של האבטיחים ששקלו בין 4.5 ל־7 ק״ג?</p>
+<p><strong>(ד)</strong> סמנו את כל התשובות הנכונות:</p>
+<ol style="margin: 8px 24px;">
+<li>ניתן להסיק כי ממוצע משקל האבטיחים נמוך מהחציון.</li>
+<li>ניתן להסיק כי ממוצע משקל האבטיחים גבוה מהחציון.</li>
+<li>ניתן לחשב במדויק את סטיית התקן המדגמית.</li>
+<li>ניתן לחשב את החציון של המדגם במדויק.</li>
+<li>ניתן לחשב את ממוצע המדגם במדויק.</li>
+</ol>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף (א) · האם ניתן לדעת את האחוז בטווח 4.5-5.5?</div>
+<p>
               ההיסטוגרמה נותנת לנו רק את האחוז ב־<em>אינטרבל שלם</em>. אנחנו יודעים ש־35% נופלים בטווח 4-5 ו־39% בטווח 5-6, אבל אין לנו דרך לדעת איך הם מתחלקים בתוך כל אינטרבל.
             </p>
-            <p>
+<p>
               לדוגמה: ייתכן שכל 35% של אינטרבל 4-5 הם בעצם 4.0-4.5, ובאינטרבל 5-6 כל ה־39% הם בעצם 5.5-6.0. במקרה הזה התשובה תהיה 0%.
               לעומת זאת, ייתכן שהכל מרוכז בטווח 4.5-5.5 ואז התשובה תהיה $0.5 \cdot 35\% + 0.5 \cdot 39\% = 37\%$.
             </p>
-            <p><strong>תשובה: 3 — לא ניתן לשער.</strong></p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף (ב) · אבטיחים בטווח 3-4 ק״ג</div>
-            <p>זה אינטרבל שלם, אז התשובה ישירה:</p>
+<p><strong>תשובה: 3 — לא ניתן לשער.</strong></p>
+</div>
+<div class="step">
+<div class="step-label">סעיף (ב) · אבטיחים בטווח 3-4 ק״ג</div>
+<p>זה אינטרבל שלם, אז התשובה ישירה:</p>
             $$500 \cdot 0.12 = 60$$
           </div>
-
-          <div class="step">
-            <div class="step-label">סעיף (ג) · תחום של אבטיחים בטווח 4.5-7 ק״ג</div>
-            <p>הטווח 4.5-7 מכסה:</p>
-            <ul>
-              <li><strong>חלק</strong> מהאינטרבל 4-5 (אנחנו לא יודעים כמה)</li>
-              <li>את כל האינטרבל 5-6 (39%)</li>
-              <li>את כל האינטרבל 6-7 (10%)</li>
-            </ul>
-            <p><strong>מינימום</strong> — בהנחה הכי קיצונית, שכל ה־35% של אינטרבל 4-5 הם בעצם בטווח 4-4.5 (מחוץ למה שמחפשים):</p>
+<div class="step">
+<div class="step-label">סעיף (ג) · תחום של אבטיחים בטווח 4.5-7 ק״ג</div>
+<p>הטווח 4.5-7 מכסה:</p>
+<ul>
+<li><strong>חלק</strong> מהאינטרבל 4-5 (אנחנו לא יודעים כמה)</li>
+<li>את כל האינטרבל 5-6 (39%)</li>
+<li>את כל האינטרבל 6-7 (10%)</li>
+</ul>
+<p><strong>מינימום</strong> — בהנחה הכי קיצונית, שכל ה־35% של אינטרבל 4-5 הם בעצם בטווח 4-4.5 (מחוץ למה שמחפשים):</p>
             $$\min = (0.39 + 0.10) \cdot 500 = 0.49 \cdot 500 = 245$$
             <p><strong>מקסימום</strong> — בהנחה הפוכה, שכל ה־35% הם בעצם בטווח 4.5-5:</p>
             $$\max = (0.35 + 0.39 + 0.10) \cdot 500 = 0.84 \cdot 500 = 420$$
           </div>
-
-          <div class="step">
-            <div class="step-label">סעיף (ד) · מה אפשר להסיק מההיסטוגרמה?</div>
-
-            <ul class="mc-list">
-              <li class="correct">
-                <span class="mc-marker"></span>
-                <span class="mc-text">
-                  <strong>1. ממוצע נמוך מהחציון.</strong>
-                  <span class="why">נכון. ההתפלגות מוטה <strong>שלילית</strong> (זנב שמאלי ארוך — יש אבטיחים בטווחים נמוכים יותר מאשר גבוהים).
-                    הסכמים: 4% + 12% = 16% משמאל למרכז, מעבר ל־5 ק״ג רק 10% + מעט. אז הזנב השמאלי משמעותי &larr; ממוצע < חציון.</span>
-                </span>
-              </li>
-              <li class="wrong">
-                <span class="mc-marker"></span>
-                <span class="mc-text">
-                  <strong>2. ממוצע גבוה מהחציון.</strong>
-                  <span class="why">לא נכון, ראה הסבר 1.</span>
-                </span>
-              </li>
-              <li class="wrong">
-                <span class="mc-marker"></span>
-                <span class="mc-text">
-                  <strong>3. ניתן לחשב במדויק את סטיית התקן.</strong>
-                  <span class="why">לא נכון. אין לנו ערכים מדויקים של כל אבטיח, רק אחוזים באינטרבלים. נוכל לקבל אומדן (בהנחת אמצע אינטרבל), לא ערך מדויק.</span>
-                </span>
-              </li>
-              <li class="correct">
-                <span class="mc-marker"></span>
-                <span class="mc-text">
-                  <strong>4. ניתן לחשב את החציון במדויק — והוא 5.</strong>
-                  <span class="why">נכון. החציון = האבטיח ה־250 לפי סדר. סוכמים אחוזים: 4% + 12% + 35% = 51% עד 5 ק״ג. כלומר ה־255 הראשונים שוקלים פחות מ־5, אז החציון נמצא <em>בתוך</em> אינטרבל 4-5. במקרה הזה ההנחה שהחציון הוא <strong>5</strong> מבוססת על נקודת הגבול של אינטרבל.</span>
-                </span>
-              </li>
-              <li class="wrong">
-                <span class="mc-marker"></span>
-                <span class="mc-text">
-                  <strong>5. ניתן לחשב במדויק את הממוצע.</strong>
-                  <span class="why">לא נכון. אותה סיבה כמו 3 — אין לנו ערכים מדויקים, רק אינטרבלים.</span>
-                </span>
-              </li>
-            </ul>
+<div class="step">
+<div class="step-label">סעיף (ד) · מה אפשר להסיק מההיסטוגרמה?</div>
+<ul class="mc-list">
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>1. ממוצע נמוך מהחציון.</strong>
+<span class="why">נכון. ההתפלגות מוטה <strong>שלילית</strong> (זנב שמאלי ארוך — יש אבטיחים בטווחים נמוכים יותר מאשר גבוהים).
+                    הסכמים: 4% + 12% = 16% משמאל למרכז, מעבר ל־5 ק״ג רק 10% + מעט. אז הזנב השמאלי משמעותי ← ממוצע &lt; חציון.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>2. ממוצע גבוה מהחציון.</strong>
+<span class="why">לא נכון, ראה הסבר 1.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>3. ניתן לחשב במדויק את סטיית התקן.</strong>
+<span class="why">לא נכון. אין לנו ערכים מדויקים של כל אבטיח, רק אחוזים באינטרבלים. נוכל לקבל אומדן (בהנחת אמצע אינטרבל), לא ערך מדויק.</span>
+</span>
+</li>
+<li class="correct">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>4. ניתן לחשב את החציון במדויק — והוא 5.</strong>
+<span class="why">נכון. החציון = האבטיח ה־250 לפי סדר. סוכמים אחוזים: 4% + 12% + 35% = 51% עד 5 ק״ג. כלומר ה־255 הראשונים שוקלים פחות מ־5, אז החציון נמצא <em>בתוך</em> אינטרבל 4-5. במקרה הזה ההנחה שהחציון הוא <strong>5</strong> מבוססת על נקודת הגבול של אינטרבל.</span>
+</span>
+</li>
+<li class="wrong">
+<span class="mc-marker"></span>
+<span class="mc-text">
+<strong>5. ניתן לחשב במדויק את הממוצע.</strong>
+<span class="why">לא נכון. אותה סיבה כמו 3 — אין לנו ערכים מדויקים, רק אינטרבלים.</span>
+</span>
+</li>
+</ul>
+</div>
+<div class="final-answer">
+<strong>תשובות סופיות:</strong><br/>
+            (א) 3 - לא ניתן  ·  (ב) 60  ·  (ג) [245, 420]  ·  (ד) 1 ו־4 נכונות
           </div>
+</div></details>
 
-          <div class="final-answer">
-            <strong>תשובות סופיות:</strong><br>
-            (א) 3 - לא ניתן &nbsp;·&nbsp; (ב) 60 &nbsp;·&nbsp; (ג) [245, 420] &nbsp;·&nbsp; (ד) 1 ו־4 נכונות
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ============== 9. SUMMARY ============== -->
-  <h2>סיכום מהיר לזיכרון</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>שבע נקודות שאתה חייב לזכור</div>
-    <div class="box-body">
-      <ol>
-        <li>
-          <strong>טיפוסי משתנים</strong> — קטגורי, מספרי בדיד, מספרי רציף. גם משתנה עם סדר (עונה, סנטימנט) נחשב קטגורי.
+</div>
+</div>
+</div>
+<!-- ============== 9. SUMMARY ============== -->
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>סיכום הפרק</span></div>
+<div class="kbox-b">
+<ol>
+<li>
+<strong>טיפוסי משתנים</strong> — קטגורי, מספרי בדיד, מספרי רציף. גם משתנה עם סדר (עונה, סנטימנט) נחשב קטגורי.
         </li>
-        <li>
-          <strong>היסטוגרמה</strong> מציגה תדירות (מוחלטת או יחסית) לפי אינטרבלים — סכום היחסיים הוא 1.
+<li>
+<strong>היסטוגרמה</strong> מציגה תדירות (מוחלטת או יחסית) לפי אינטרבלים — סכום היחסיים הוא 1.
         </li>
-        <li>
-          <strong>הטיה חיובית (זנב ימין)</strong> — ממוצע גדול מחציון &nbsp;·&nbsp; <strong>הטיה שלילית</strong> — ממוצע קטן מחציון.
+<li>
+<strong>הטיה חיובית (זנב ימין)</strong> — ממוצע גדול מחציון  ·  <strong>הטיה שלילית</strong> — ממוצע קטן מחציון.
         </li>
-        <li>
-          <strong>שונות מדגמית</strong> מחלקת ב־$n-1$ ולא ב־$n$ (תיקון <strong>Bessel</strong>).
+<li>
+<strong>שונות מדגמית</strong> מחלקת ב־$n-1$ ולא ב־$n$ (תיקון <strong>Bessel</strong>).
         </li>
-        <li>
-          <strong>סטיית תקן = שורש השונות</strong> — אם נתונה שונות 49, סטיית התקן היא 7.
+<li>
+<strong>סטיית תקן = שורש השונות</strong> — אם נתונה שונות 49, סטיית התקן היא 7.
         </li>
-        <li>
-          <strong>קובריאנס</strong> תלוי ביחידות, <strong>מתאם פירסון r</strong> לא — הוא תמיד בין $-1$ ל־$+1$.
+<li>
+<strong>קובריאנס</strong> תלוי ביחידות, <strong>מתאם פירסון r</strong> לא — הוא תמיד בין $-1$ ל־$+1$.
         </li>
-        <li>
-          <strong>קורלציה איננה סיבתיות</strong> — $r = 0$ אומר ״אין קשר לינארי״, לא ״אין קשר״.
+<li>
+<strong>קורלציה איננה סיבתיות</strong> — $r = 0$ אומר ״אין קשר לינארי״, לא ״אין קשר״.
         </li>
-      </ol>
-    </div>
-  </div>
-
-  <div style="height: 60px"></div>
-
-  <!-- Navigation footer -->
+</ol>
+</div>
+</div>
+<div style="height: 60px"></div>
+<!-- Navigation footer -->
 </main>
 
 </div>
