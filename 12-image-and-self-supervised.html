@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>פרק 12 · עיבוד תמונה</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -25,7 +22,6 @@
     document.body.classList.add('ready');
   });
 </script>
-
 <style>
   :root {
     --bg: #fbf9f3; --bg-paper: #fffefa; --ink: #1c1917; --ink-soft: #44403c; --ink-mute: #78716c;
@@ -137,63 +133,55 @@
   .figure .cap { font-size: 13px; color: var(--ink-mute); margin-top: 12px; font-style: italic; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="ml" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="ml" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">מבוא ללמידת מכונה<br>ולמדעי הנתונים</a></div>
-  <div class="brand-sub">מדריך הכנה למבחן · ד״ר אלה רבינוביץ׳</div>
-  <div class="brand-meta">MTA · קיץ 2026</div>
-
-  <div class="nav-label">פייתון ונתונים</div>
-  <ul class="nav-list">
-    <li><a href="01-numpy.html"><span class="nav-num">1</span>NumPy</a></li>
-    <li><a href="02-pandas.html"><span class="nav-num">2</span>Pandas</a></li>
-  </ul>
-
-  <div class="nav-label">סטטיסטיקה</div>
-  <ul class="nav-list">
-    <li><a href="03-descriptive-stats.html"><span class="nav-num">3</span>סטטיסטיקה תיאורית</a></li>
-    <li><a href="04-inferential-stats.html"><span class="nav-num">4</span>סטטיסטיקה מסקקת</a></li>
-  </ul>
-
-  <div class="nav-label">למידה מונחית</div>
-  <ul class="nav-list">
-    <li><a href="05-linear-regression.html"><span class="nav-num">5</span>רגרסיה לינארית</a></li>
-    <li><a href="06-multiple-regression.html"><span class="nav-num">6</span>רגרסיה מרובה</a></li>
-    <li><a href="07-classification-basics.html"><span class="nav-num">7</span>סיווג בסיסי</a></li>
-    <li><a href="08-neural-networks.html"><span class="nav-num">8</span>רשתות נוירונים</a></li>
-    <li><a href="09-evaluation.html"><span class="nav-num">9</span>הערכת סיווג</a></li>
-  </ul>
-
-  <div class="nav-label">למידה לא מונחית</div>
-  <ul class="nav-list">
-    <li><a href="10-clustering-kmeans.html"><span class="nav-num">10</span>K-Means</a></li>
-    <li><a href="11-clustering-dbscan.html"><span class="nav-num">11</span>DBSCAN</a></li>
-    <li><a href="12-image-and-self-supervised.html" class="active"><span class="nav-num">12</span>עיבוד תמונה</a></li>
-  </ul>
-
-  <div class="nav-label">נספח</div>
-  <ul class="nav-list">
-    <li><a href="13-code-patterns.html"><span class="nav-num">13</span>תבניות קוד למטלות</a></li>
-    <li><a href="14-moed-a.html"><span class="nav-num">14</span>מבחן מועד א׳ + פתרונות</a></li>
-    <li><a href="15-moed-b-prep.html"><span class="nav-num">15</span>הכנה למועד ב׳</a></li>
-    <li><a href="16-mock-exam.html"><span class="nav-num">16</span>מבחן לדוגמה</a></li>
-  </ul>
-  <div class="nav-label">אתר נלווה</div>
-  <ul class="nav-list">
-    <li><a href="https://eliorch.github.io/mlque" target="_blank" rel="noopener" style="background: rgba(124, 58, 237, 0.15); border-left: 3px solid #a78bfa;">🎯 אתר תרגול שאלות ↗</a></li>
-  </ul>
+<div class="brand"><a href="index.html">מבוא ללמידת מכונה<br/>ולמדעי הנתונים</a></div>
+<div class="brand-sub">מדריך הכנה למבחן · ד״ר אלה רבינוביץ׳</div>
+<div class="brand-meta">MTA · קיץ 2026</div>
+<div class="nav-label">פייתון ונתונים</div>
+<ul class="nav-list">
+<li><a href="01-numpy.html"><span class="nav-num">1</span>NumPy</a></li>
+<li><a href="02-pandas.html"><span class="nav-num">2</span>Pandas</a></li>
+</ul>
+<div class="nav-label">סטטיסטיקה</div>
+<ul class="nav-list">
+<li><a href="03-descriptive-stats.html"><span class="nav-num">3</span>סטטיסטיקה תיאורית</a></li>
+<li><a href="04-inferential-stats.html"><span class="nav-num">4</span>סטטיסטיקה מסקקת</a></li>
+</ul>
+<div class="nav-label">למידה מונחית</div>
+<ul class="nav-list">
+<li><a href="05-linear-regression.html"><span class="nav-num">5</span>רגרסיה לינארית</a></li>
+<li><a href="06-multiple-regression.html"><span class="nav-num">6</span>רגרסיה מרובה</a></li>
+<li><a href="07-classification-basics.html"><span class="nav-num">7</span>סיווג בסיסי</a></li>
+<li><a href="08-neural-networks.html"><span class="nav-num">8</span>רשתות נוירונים</a></li>
+<li><a href="09-evaluation.html"><span class="nav-num">9</span>הערכת סיווג</a></li>
+</ul>
+<div class="nav-label">למידה לא מונחית</div>
+<ul class="nav-list">
+<li><a href="10-clustering-kmeans.html"><span class="nav-num">10</span>K-Means</a></li>
+<li><a href="11-clustering-dbscan.html"><span class="nav-num">11</span>DBSCAN</a></li>
+<li><a class="active" href="12-image-and-self-supervised.html"><span class="nav-num">12</span>עיבוד תמונה</a></li>
+</ul>
+<div class="nav-label">נספח</div>
+<ul class="nav-list">
+<li><a href="13-code-patterns.html"><span class="nav-num">13</span>תבניות קוד למטלות</a></li>
+<li><a href="14-moed-a.html"><span class="nav-num">14</span>מבחן מועד א׳ + פתרונות</a></li>
+<li><a href="15-moed-b-prep.html"><span class="nav-num">15</span>הכנה למועד ב׳</a></li>
+<li><a href="16-mock-exam.html"><span class="nav-num">16</span>מבחן לדוגמה</a></li>
+</ul>
+<div class="nav-label">אתר נלווה</div>
+<ul class="nav-list">
+<li><a href="https://eliorch.github.io/mlque" rel="noopener" style="background: rgba(124, 58, 237, 0.15); border-left: 3px solid #a78bfa;" target="_blank">🎯 אתר תרגול שאלות ↗</a></li>
+</ul>
 </aside>
-
 <main>
 <span class="page-eyebrow">פרק 12 · עיבוד תמונה</span>
 <h1 class="page-title">תמונות כווקטורים, <bdi dir="ltr">PCA</bdi> ו-<bdi dir="ltr">Autoencoders</bdi></h1>
 <p class="hook">תמונה היא רשימה ארוכה של מספרים, ולכן כל הכלים שכבר למדנו עובדים עליה.</p><p class="klead">כל <strong>פיקסל</strong> הוא מספר, ותמונה שלמה היא <strong>וקטור</strong>. לכן אפשר לסווג תמונות ברגרסיה לוגיסטית, ולהקטין אותן ב-<strong><bdi dir="ltr">PCA</bdi></strong>. <strong><bdi dir="ltr">Autoencoder</bdi></strong> הוא רשת שלומדת לדחוס תמונה ולשחזר אותה, ובעזרתו מזהים גם <strong><bdi dir="ltr">drift</bdi></strong>: שינוי בנתונים לאורך זמן.</p>
-
 <!-- 1. IMAGE AS VECTOR -->
 <h2>הקונספט המרכזי: תמונה = וקטור</h2>
 <div class="kbox theory">
@@ -558,7 +546,7 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
 </div>
 </div>
 <!-- 8. COMMON MISTAKES -->
-<h2>טעויות נפוצות</h2>
+
 <div class="kbox warn">
 <div class="kbox-h"><span>חמש טעויות שמורידות נקודות</span></div>
 <div class="kbox-b">
@@ -647,7 +635,6 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
             נכונות: 1, 2, 3.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -687,7 +674,6 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
             PCA בתרחישים 1, 3, 4. Autoencoder בתרחיש 2.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -741,12 +727,11 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
             נכונות: 1, 2.  ·  לא נכונות: 3, 4.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
 <!-- SUMMARY -->
-<h2>סיכום הפרק</h2>
+
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -783,7 +768,6 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
 </div>
 <div style="height: 60px"></div>
 </main>
-
 </div>
 </body>
 </html>
