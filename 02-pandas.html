@@ -253,6 +253,73 @@ df.groupby('team').sum()                 # On all numeric columns
 df.groupby('team')['score'].sum()        # Only on score
 df.groupby('team').agg({'score': 'sum'}) # agg allows more flexibility
 </code></pre>
+<figure class="dg"><div dir="ltr" style="overflow-x:auto"><svg aria-label="groupby: חלוקה, חישוב ואיחוד" role="img" viewBox="0 0 660 255" width="660" style="min-width:560px"><defs><marker id="dg23" markerHeight="7" markerWidth="7" orient="auto" refX="9" refY="5" viewBox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<rect class="pap" x="20" y="40" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" font-weight="700" text-anchor="middle" x="48" y="60">team</text>
+<rect class="pap" x="76" y="40" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" font-weight="700" text-anchor="middle" x="104" y="60">score</text>
+<rect class="soft" x="20" y="70" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="48" y="90">A</text>
+<rect class="soft" x="76" y="70" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="104" y="90">10</text>
+<rect class="soft" x="20" y="100" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="48" y="120">A</text>
+<rect class="soft" x="76" y="100" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="104" y="120">20</text>
+<rect class="ff" x="20" y="130" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="48" y="150">B</text>
+<rect class="ff" x="76" y="130" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="104" y="150">30</text>
+<rect class="ff" x="20" y="160" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="48" y="180">B</text>
+<rect class="ff" x="76" y="160" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="104" y="180">40</text>
+<rect class="ff" x="20" y="190" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="48" y="210">B</text>
+<rect class="ff" x="76" y="190" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="104" y="210">50</text>
+<rect class="soft" x="262" y="24" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="290" y="44">A</text>
+<rect class="soft" x="318" y="24" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="346" y="44">10</text>
+<rect class="soft" x="262" y="54" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="290" y="74">A</text>
+<rect class="soft" x="318" y="54" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="346" y="74">20</text>
+<rect class="ff" x="262" y="124" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="290" y="144">B</text>
+<rect class="ff" x="318" y="124" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="346" y="144">30</text>
+<rect class="ff" x="262" y="154" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="290" y="174">B</text>
+<rect class="ff" x="318" y="154" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="346" y="174">40</text>
+<rect class="ff" x="262" y="184" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="290" y="204">B</text>
+<rect class="ff" x="318" y="184" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="346" y="204">50</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg23)" x1="134" y1="100" x2="258" y2="54"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg23)" x1="134" y1="160" x2="258" y2="168"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg23)" x1="376" y1="54" x2="500" y2="112"></line>
+<text class="mtxt" direction="ltr" font-size="12.5" text-anchor="middle" x="438.0" y="73.0">sum</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg23)" x1="376" y1="168" x2="500" y2="142"></line>
+<text class="mtxt" direction="ltr" font-size="12.5" text-anchor="middle" x="438.0" y="147.0">sum</text>
+<rect class="pap" x="504" y="82" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" font-weight="700" text-anchor="middle" x="532" y="102">team</text>
+<rect class="pap" x="560" y="82" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" font-weight="700" text-anchor="middle" x="588" y="102">score</text>
+<rect class="soft" x="504" y="112" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="532" y="132">A</text>
+<rect class="soft" x="560" y="112" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="588" y="132">30</text>
+<rect class="ff" x="504" y="142" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="532" y="162">B</text>
+<rect class="ff" x="560" y="142" width="56" height="30" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="588" y="162">120</text>
+<text class="txt" direction="rtl" font-size="13" text-anchor="middle" x="76" y="246">הנתונים</text>
+<text class="txt" direction="rtl" font-size="13" text-anchor="middle" x="318" y="246">קבוצה לכל ערך</text>
+<text class="txt" direction="rtl" font-size="13" text-anchor="middle" x="560" y="246">שורה לכל קבוצה</text>
+</svg></div><figcaption>הנתונים מהדוגמה הראשונה. <bdi dir="ltr">groupby</bdi> רק מחלק את השורות לקבוצות. הפונקציה שאחריו (<bdi dir="ltr">sum</bdi>, <bdi dir="ltr">mean</bdi> וכו׳) הופכת כל קבוצה למספר אחד.</figcaption></figure>
 <div class="keypoint">
 <strong>טעות נפוצה:</strong> ההבדל בין:<br/>
         ✗ <span class="term">df.groupby(['a']['b'])</span> — שגיאה!<br/>

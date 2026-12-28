@@ -237,7 +237,7 @@
 </div>
 </div>
 <div class="figure">
-<svg viewbox="0 0 780 260" xmlns="http://www.w3.org/2000/svg">
+<svg viewbox="0 0 780 285" xmlns="http://www.w3.org/2000/svg">
 <!-- LEFT: Sigmoid -->
 <g transform="translate(20, 20)">
 <text fill="#1d4ed8" font-family="Assistant" font-size="13" font-weight="700" text-anchor="middle" x="120" y="0">Sigmoid — σ(z) = 1 / (1 + e⁻ᶻ)</text>
@@ -349,6 +349,34 @@
 <li><strong>hidden layer</strong> — $\mathbf{h} = \sigma(W \cdot \mathbf{x} + \mathbf{b})$, כאשר $W$ מטריצת המשקלות של השכבה הראשונה.</li>
 <li><strong>output layer</strong> — $\mathbf{y} = \sigma(U \cdot \mathbf{h} + \mathbf{b}^{(h)})$, כאשר $U$ מטריצת המשקלות של השכבה השנייה.</li>
 </ul>
+<figure class="dg"><div dir="ltr" style="overflow-x:auto"><svg aria-label="רשת עם שכבה חבויה אחת" role="img" viewBox="0 0 600 265" width="600" style="min-width:500px"><defs><marker id="dg24" markerHeight="7" markerWidth="7" orient="auto" refX="9" refY="5" viewBox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg24)" x1="132" y1="80" x2="275" y2="45"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg24)" x1="132" y1="80" x2="275" y2="125"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg24)" x1="132" y1="80" x2="275" y2="205"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg24)" x1="132" y1="170" x2="275" y2="45"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg24)" x1="132" y1="170" x2="275" y2="125"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg24)" x1="132" y1="170" x2="275" y2="205"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg24)" x1="322" y1="45" x2="465" y2="125"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg24)" x1="322" y1="125" x2="465" y2="125"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg24)" x1="322" y1="205" x2="465" y2="125"></line>
+<circle class="soft" cx="110" cy="80" r="22"></circle>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="110" y="85">x<tspan dy="4" font-size="9.5">1</tspan></text>
+<circle class="soft" cx="110" cy="170" r="22"></circle>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="110" y="175">x<tspan dy="4" font-size="9.5">2</tspan></text>
+<circle class="ff" cx="300" cy="45" r="22"></circle>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="300" y="50">h<tspan dy="4" font-size="9.5">1</tspan></text>
+<circle class="ff" cx="300" cy="125" r="22"></circle>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="300" y="130">h<tspan dy="4" font-size="9.5">2</tspan></text>
+<circle class="ff" cx="300" cy="205" r="22"></circle>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="300" y="210">h<tspan dy="4" font-size="9.5">3</tspan></text>
+<circle class="exf" cx="490" cy="125" r="22"></circle>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="490" y="130">y</text>
+<text class="txt" direction="rtl" font-size="14" font-weight="700" text-anchor="middle" x="110" y="254">קלט</text>
+<text class="txt" direction="rtl" font-size="14" font-weight="700" text-anchor="middle" x="300" y="254">חבויה</text>
+<text class="txt" direction="rtl" font-size="14" font-weight="700" text-anchor="middle" x="490" y="254">פלט</text>
+<text class="mtxt" direction="ltr" font-size="16" font-weight="700" text-anchor="middle" x="205" y="40">W</text>
+<text class="mtxt" direction="ltr" font-size="16" font-weight="700" text-anchor="middle" x="410" y="66">U</text>
+</svg></div><figcaption>כל עיגול הוא נוירון, וכל חץ הוא משקל אחד. כאן <bdi dir="ltr">W</bdi> כולל 6 משקלים ו־<bdi dir="ltr">U</bdi> כולל 3, ועוד הטיה אחת לכל נוירון בשכבה החבויה ובפלט.</figcaption></figure>
 <div class="keypoint">
 <strong>חשוב לדעת למבחן</strong> — כשהמבחן אומר ״רשת עם 16 נוירונים בקלט, שתי שכבות חבויות, ופלט של 4 נוירונים״ — סופרים כל שכבה: קלט + 2 חבויות + פלט = <strong>רשת 4־שכבתית</strong>. שכבת הקלט לא ״מחשבת״ שום דבר, היא רק מזינה את הנתונים.
       </div>

@@ -282,11 +282,11 @@
 <!-- Legend at bottom -->
 <g transform="translate(0, 295)">
 <circle cx="60" cy="0" fill="#1d4ed8" r="6"></circle>
-<text fill="#1c1917" font-family="Assistant" font-size="12" x="72" y="4">Core: ≥ m שכנים ברדיוס ε</text>
+<text fill="#1c1917" font-family="Assistant" direction="rtl" font-size="12" text-anchor="end" x="72" y="4">Core: ≥ m שכנים ברדיוס ε</text>
 <circle cx="260" cy="0" fill="#d97706" r="6"></circle>
-<text fill="#1c1917" font-family="Assistant" font-size="12" x="272" y="4">Border: בשכונת core</text>
+<text fill="#1c1917" font-family="Assistant" direction="rtl" font-size="12" text-anchor="end" x="272" y="4">Border: בשכונת core</text>
 <circle cx="440" cy="0" fill="#be123c" r="6"></circle>
-<text fill="#1c1917" font-family="Assistant" font-size="12" x="452" y="4">Noise: לא זה ולא זה</text>
+<text fill="#1c1917" font-family="Assistant" direction="rtl" font-size="12" text-anchor="end" x="452" y="4">Noise: לא זה ולא זה</text>
 </g>
 </svg>
 <div class="cap">
@@ -505,6 +505,49 @@
 <li>כל PC הוא <strong>בלתי מתואם</strong> עם יתר ה־PCs.</li>
 <li>הסכום של ה־PCs מסביר את כל השונות (אם n PCs ל־n features).</li>
 </ul>
+<figure class="dg"><div dir="ltr" style="overflow-x:auto"><svg aria-label="הכיוונים של PC1 ו־PC2" role="img" viewBox="0 0 480 320" width="480" style="min-width:400px"><defs><marker id="dg25" markerHeight="7" markerWidth="7" orient="auto" refX="9" refY="5" viewBox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<circle class="dot" cx="247" cy="165" r="4.5"></circle>
+<circle class="dot" cx="213" cy="185" r="4.5"></circle>
+<circle class="dot" cx="304" cy="127" r="4.5"></circle>
+<circle class="dot" cx="334" cy="81" r="4.5"></circle>
+<circle class="dot" cx="238" cy="147" r="4.5"></circle>
+<circle class="dot" cx="187" cy="191" r="4.5"></circle>
+<circle class="dot" cx="258" cy="157" r="4.5"></circle>
+<circle class="dot" cx="294" cy="170" r="4.5"></circle>
+<circle class="dot" cx="282" cy="101" r="4.5"></circle>
+<circle class="dot" cx="248" cy="142" r="4.5"></circle>
+<circle class="dot" cx="218" cy="201" r="4.5"></circle>
+<circle class="dot" cx="207" cy="142" r="4.5"></circle>
+<circle class="dot" cx="258" cy="143" r="4.5"></circle>
+<circle class="dot" cx="155" cy="197" r="4.5"></circle>
+<circle class="dot" cx="199" cy="186" r="4.5"></circle>
+<circle class="dot" cx="213" cy="179" r="4.5"></circle>
+<circle class="dot" cx="353" cy="71" r="4.5"></circle>
+<circle class="dot" cx="185" cy="191" r="4.5"></circle>
+<circle class="dot" cx="305" cy="103" r="4.5"></circle>
+<circle class="dot" cx="322" cy="80" r="4.5"></circle>
+<circle class="dot" cx="172" cy="203" r="4.5"></circle>
+<circle class="dot" cx="178" cy="188" r="4.5"></circle>
+<circle class="dot" cx="276" cy="151" r="4.5"></circle>
+<circle class="dot" cx="245" cy="151" r="4.5"></circle>
+<circle class="dot" cx="332" cy="109" r="4.5"></circle>
+<circle class="dot" cx="236" cy="187" r="4.5"></circle>
+<circle class="dot" cx="183" cy="201" r="4.5"></circle>
+<circle class="dot" cx="283" cy="132" r="4.5"></circle>
+<circle class="dot" cx="206" cy="189" r="4.5"></circle>
+<circle class="dot" cx="199" cy="174" r="4.5"></circle>
+<circle class="dot" cx="185" cy="222" r="4.5"></circle>
+<circle class="dot" cx="215" cy="200" r="4.5"></circle>
+<circle class="dot" cx="262" cy="140" r="4.5"></circle>
+<circle class="dot" cx="286" cy="136" r="4.5"></circle>
+<path class="ink" fill="none" stroke-width="1.2" d="M40 20 V296 H456"></path>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="440" y="314">F1</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="22" y="32">F2</text>
+<path class="acc" fill="none" stroke-width="3" marker-end="url(#dg25)" d="M240 160 L395 59"></path>
+<path class="wl" fill="none" stroke-width="3" d="M240 160 L206 108"></path>
+<text class="mtxt" direction="ltr" font-size="15" font-weight="700" text-anchor="middle" x="418" y="48">PC1</text>
+<text class="mtxt" direction="ltr" font-size="15" font-weight="700" text-anchor="middle" x="186" y="92">PC2</text>
+</svg></div><figcaption>הנקודות פרוסות בעיקר לאורך אלכסון אחד, וזה הכיוון של <bdi dir="ltr">PC1</bdi>. <bdi dir="ltr">PC2</bdi> ניצב לו, ובכיוון שלו יש מעט מאוד שונות. לכן אפשר לוותר עליו ולאבד מעט מידע.</figcaption></figure>
 <div class="keypoint">
 <strong>שאלה אופיינית:</strong> ״מה קורה ב־PCA על שתי features עם מתאם 1?״ — PC1 מכסה 100% מהשונות, PC2 מכסה 0%. למה? כי הנקודות כולן על קו ישר — אין שונות בכיוון הניצב.
       </div>
