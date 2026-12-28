@@ -181,7 +181,7 @@
 <main>
 <span class="page-eyebrow">פרק 12 · עיבוד תמונה</span>
 <h1 class="page-title">תמונות כווקטורים, <bdi dir="ltr">PCA</bdi> ו-<bdi dir="ltr">Autoencoders</bdi></h1>
-<p class="hook">תמונה היא רשימה ארוכה של מספרים, ולכן כל הכלים שכבר למדנו עובדים עליה.</p><p class="klead">כל <strong>פיקסל</strong> הוא מספר, ותמונה שלמה היא <strong>וקטור</strong>. לכן אפשר לסווג תמונות ברגרסיה לוגיסטית, ולהקטין אותן ב-<strong><bdi dir="ltr">PCA</bdi></strong>. <strong><bdi dir="ltr">Autoencoder</bdi></strong> הוא רשת שלומדת לדחוס תמונה ולשחזר אותה, ובעזרתו מזהים גם <strong><bdi dir="ltr">drift</bdi></strong>: שינוי בנתונים לאורך זמן.</p>
+<p class="hook">תמונה היא רשימה ארוכה של מספרים, ולכן כל הכלים שכבר למדנו עובדים עליה.</p><p class="klead">כל <strong>פיקסל</strong> הוא מספר, ותמונה שלמה היא <strong>וקטור</strong>. לכן אפשר לסווג תמונות <span class="gt" data-tip="מודל סיווג: מחשב סכום משוקלל ומעביר אותו ב-sigmoid, כדי לקבל הסתברות." tabindex="0">ברגרסיה לוגיסטית</span>, ולהקטין אותן ב-<strong><bdi dir="ltr"><span class="gt" data-tip="מקטין את מספר הממדים: מחפש כיוונים שבהם השונות גדולה ביותר." tabindex="0">PCA</span></bdi></strong>. <strong><bdi dir="ltr"><span class="gt" data-tip="רשת שדוחסת את הקלט לייצוג קצר, ומנסה לשחזר ממנו את הקלט." tabindex="0">Autoencoder</span></bdi></strong> הוא רשת שלומדת לדחוס תמונה ולשחזר אותה, ובעזרתו מזהים גם <strong><bdi dir="ltr">drift</bdi></strong>: שינוי בנתונים לאורך זמן.</p>
 <!-- 1. IMAGE AS VECTOR -->
 <h2>הקונספט המרכזי: תמונה = וקטור</h2>
 <div class="kbox theory">
@@ -303,7 +303,7 @@
 <div class="cap">תמונת ספרה דיגיטלית (8×8) מומרת לוקטור של 64 מספרים. עכשיו אפשר להפעיל עליה כל מודל ML שיודע לעבוד על וקטורים.</div>
 </div>
 <div class="keypoint">
-<strong>נקודת המפתח:</strong> אחרי ה־flatten, התמונה היא וקטור 64-מימדי. עכשיו <strong>אותם כלים</strong> שלמדנו (PCA, KNN, רגרסיה לוגיסטית, רשתות נוירונים, autoencoders) עובדים עליה.
+<strong>נקודת המפתח:</strong> אחרי ה־flatten, התמונה היא וקטור 64-מימדי. עכשיו <strong>אותם כלים</strong> שלמדנו (PCA, <span class="gt" data-tip="מסווג לפי הרוב בין K הדוגמאות הקרובות ביותר." tabindex="0">KNN</span>, רגרסיה לוגיסטית, רשתות נוירונים, autoencoders) עובדים עליה.
       </div>
 </div>
 </div>
@@ -365,7 +365,7 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred):.4f}')
 <p><strong>תוצאה: 97.78% דיוק</strong>. נחמד מאוד.</p>
 <p>אבל יש שתי בעיות פוטנציאליות:</p>
 <ul>
-<li><strong>Multi-collinearity</strong> בין פיקסלים — פיקסלים שכנים בתמונה כמעט תמיד מתואמים.</li>
+<li><strong><span class="gt" data-tip="משתנים מסבירים שקשורים מאוד זה לזה, ולכן המקדמים שלהם לא יציבים." tabindex="0">Multi-collinearity</span></strong> בין פיקסלים — פיקסלים שכנים בתמונה כמעט תמיד מתואמים.</li>
 <li><strong>זמן אימון</strong> — 64 features זה לא הרבה, אבל בתמונה רגילה יש מיליוני פיקסלים.</li>
 </ul>
 </div>
@@ -395,7 +395,7 @@ print(f'Components for 90% variance: {n_90}')   # 31
 print(f'Components for 95% variance: {n_95}')   # 40
 </code></pre>
 <div class="keypoint">
-<strong>נתון מרכזי:</strong> אפשר להוריד את המימד מ־<strong>64 ל־31</strong> תוך שמירה על 90% מהשונות, או ל־<strong>40</strong> ל־95%. זה אומר שיש redundancy רבה בפיקסלים — לא כל הפיקסלים נושאים מידע בלתי תלוי.
+<strong>נתון מרכזי:</strong> אפשר להוריד את המימד מ־<strong>64 ל־31</strong> תוך שמירה על 90% <span class="gt" data-tip="ממוצע ריבועי המרחקים מהממוצע." tabindex="0">מהשונות</span>, או ל־<strong>40</strong> ל־95%. זה אומר שיש redundancy רבה בפיקסלים — לא כל הפיקסלים נושאים מידע בלתי תלוי.
       </div>
 </div>
 </div>
@@ -462,7 +462,7 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
 <text fill="#1c1917" font-family="Assistant" font-size="13" text-anchor="middle" x="250" y="278">מספר רכיבי PCA</text>
 <text fill="#1c1917" font-family="Assistant" font-size="13" text-anchor="middle" transform="rotate(-90, 20, 130)" x="20" y="130">Accuracy</text>
 </svg>
-<div class="cap">Accuracy עולה בחדות בערך 10 הרכיבים הראשונים, אז מתייצב. אחרי 30 רכיבים, ההוספה כמעט לא תורמת.</div>
+<div class="cap"><span class="gt" data-tip="אחוז התחזיות הנכונות. מטעה כשהמחלקות לא מאוזנות." tabindex="0">Accuracy</span> עולה בחדות בערך 10 הרכיבים הראשונים, אז מתייצב. אחרי 30 רכיבים, ההוספה כמעט לא תורמת.</div>
 </div>
 <!-- 6. AUTOENCODERS FOR IMAGES -->
 <h2>Autoencoders לשחזור תמונות</h2>
@@ -502,8 +502,8 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
 <div class="kbox-b">
 <ol>
 <li>אמן autoencoder על תמונות <strong>תקינות</strong> (למשל, רק ספרות 0-9 ברורות).</li>
-<li>לכל תמונה חדשה: העבר אותה דרך ה־autoencoder, חשב reconstruction loss (MSE).</li>
-<li>תמונה רגילה ← loss נמוך (האוטוקודר ראה דברים דומים).</li>
+<li>לכל תמונה חדשה: העבר אותה דרך ה־autoencoder, חשב reconstruction loss (<span class="gt" data-tip="ממוצע ריבועי הטעויות. טעות גדולה נענשת הרבה יותר." tabindex="0">MSE</span>).</li>
+<li>תמונה רגילה ← <span class="gt" data-tip="מספר שמודד כמה המודל טועה. באימון מנסים להקטין אותו." tabindex="0">loss</span> נמוך (האוטוקודר ראה דברים דומים).</li>
 <li>תמונה חריגה (אות, סמל, תמונה שונה לחלוטין) ← loss גבוה ← התראה.</li>
 </ol>
 <p><strong>יישומים בעולם האמיתי:</strong></p>
@@ -546,13 +546,12 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
 </div>
 </div>
 <!-- 8. COMMON MISTAKES -->
-
 <div class="kbox warn">
 <div class="kbox-h"><span>חמש טעויות שמורידות נקודות</span></div>
 <div class="kbox-b">
 <ol>
 <li>
-<strong>Fit PCA על ה־test set.</strong> זאת דליפת נתונים (<strong>data leakage</strong>). PCA חייב להיות fit רק על ה־train. ה־test רק transform.
+<strong>Fit PCA על ה־test set.</strong> זאת דליפת נתונים (<strong><span class="gt" data-tip="מידע מה-test שחודר לאימון, ולכן התוצאה נראית טובה מהאמת." tabindex="0">data leakage</span></strong>). PCA חייב להיות fit רק על ה־train. ה־test רק transform.
         </li>
 <li>
 <strong>שכחה של scaling לפני PCA.</strong> פיקסלים בטווח 0-255, אבל הם לא דורשים scaling בין משתנים (כולם באותו טווח). אם עוברים ל־data אחר עם משתנים שונים, scaling קריטי.
@@ -731,7 +730,6 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
 </div>
 </div>
 <!-- SUMMARY -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -769,5 +767,6 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred2):.4f}')
 <div style="height: 60px"></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

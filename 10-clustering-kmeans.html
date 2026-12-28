@@ -179,9 +179,9 @@
 </ul>
 </aside>
 <main>
-<span class="page-eyebrow">פרק 10 · קיבוץ K-Means</span>
+<span class="page-eyebrow">פרק 10 · קיבוץ <span class="gt" data-tip="מחלק נתונים ל-K אשכולות: משייך כל נקודה למרכז הקרוב, ומזיז כל מרכז לממוצע שלו." tabindex="0">K-Means</span></span>
 <h1 class="page-title">קיבוץ עם <bdi dir="ltr">K-Means</bdi> ומדדי הערכה</h1>
-<p class="hook">מוצאים קבוצות בנתונים, בלי שאף אחד סימן מראש מה הן.</p><p class="klead">ב<strong>למידה לא מונחית</strong> אין תוויות. <strong><bdi dir="ltr">K-Means</bdi></strong> בוחר <bdi dir="ltr">K</bdi> מרכזים, משייך כל נקודה למרכז הקרוב, מעדכן את המרכזים וחוזר חלילה. צריך לבחור את <bdi dir="ltr">K</bdi> מראש, ולבדוק את התוצאה במדדים כמו <strong><bdi dir="ltr">Silhouette</bdi></strong> ו-<strong><bdi dir="ltr">Rand Index</bdi></strong>.</p>
+<p class="hook">מוצאים קבוצות בנתונים, בלי שאף אחד סימן מראש מה הן.</p><p class="klead">ב<strong>למידה לא מונחית</strong> אין תוויות. <strong><bdi dir="ltr">K-Means</bdi></strong> בוחר <bdi dir="ltr">K</bdi> מרכזים, משייך כל נקודה למרכז הקרוב, מעדכן את המרכזים וחוזר חלילה. צריך לבחור את <bdi dir="ltr">K</bdi> מראש, ולבדוק את התוצאה במדדים כמו <strong><bdi dir="ltr"><span class="gt" data-tip="מדד בין מינוס 1 ל-1: כמה נקודה קרובה לאשכול שלה ורחוקה מהאחרים." tabindex="0">Silhouette</span></bdi></strong> ו-<strong><bdi dir="ltr"><span class="gt" data-tip="מודד עד כמה שתי חלוקות לאשכולות מסכימות, לפי זוגות של נקודות." tabindex="0">Rand Index</span></bdi></strong>.</p>
 <!-- 1. WHAT IS CLUSTERING -->
 <h2>מה זה Clustering?</h2>
 <div class="kbox theory">
@@ -315,7 +315,7 @@
 <text fill="#78716c" font-family="Assistant" font-size="11" text-anchor="middle" x="645" y="230">אין עוד שינוי בשיוכים</text>
 </svg>
 <div class="cap">
-      דוגמה עם K=3. כל איטרציה: שיוך נקודות ל־centroid הקרוב ביותר ← עדכון centroid לממוצע קבוצתו ← בדיקה אם השתנה משהו.
+      דוגמה עם K=3. כל איטרציה: שיוך נקודות ל־centroid הקרוב ביותר ← עדכון <span class="gt" data-tip="מרכז האשכול: הממוצע של כל הנקודות שבו." tabindex="0">centroid</span> לממוצע קבוצתו ← בדיקה אם השתנה משהו.
     </div>
 </div>
 <!-- 3. K-MEANS++ -->
@@ -488,7 +488,7 @@
         </li>
 </ul>
 <div class="keypoint">
-<strong>שאלה אופיינית:</strong> ״האם accuracy מתאים להערכת K-Means?״ ← לא! accuracy דורש מיפוי 1-ל-1 בין clusters לתוויות. ב־K-Means אנחנו לא יודעים איזה cluster התאים לאיזה label.
+<strong>שאלה אופיינית:</strong> ״האם <span class="gt" data-tip="אחוז התחזיות הנכונות. מטעה כשהמחלקות לא מאוזנות." tabindex="0">accuracy</span> מתאים להערכת K-Means?״ ← לא! accuracy דורש מיפוי 1-ל-1 בין clusters לתוויות. ב־K-Means אנחנו לא יודעים איזה cluster התאים לאיזה label.
       </div>
 </div>
 </div>
@@ -557,7 +557,6 @@
     </div>
 </div>
 <!-- 6. COMMON MISTAKES -->
-
 <div class="kbox warn">
 <div class="kbox-h"><span>חמש טעויות שמורידות נקודות</span></div>
 <div class="kbox-b">
@@ -600,7 +599,7 @@
 <li>האלגוריתם יעצור לאחר סבב בלי שינוי השמה (התכנסות).</li>
 <li>הבחירה ב־K=4 בעייתית כי 4 זוגי וייתכן ״תיקו״ בין שכנים.</li>
 <li>הבחירה הראשונית של centroids עלולה להשפיע על התוצאה.</li>
-<li>אפשר לבדוק איכות עם precision, recall, accuracy.</li>
+<li>אפשר לבדוק איכות עם <span class="gt" data-tip="מתוך מה שסומן כחיובי, כמה באמת חיובי." tabindex="0">precision</span>, <span class="gt" data-tip="מתוך כל החיוביים האמיתיים, כמה המודל מצא." tabindex="0">recall</span>, accuracy.</li>
 <li>אפשר לבדוק איכות עם Silhouette.</li>
 </ol>
 </div>
@@ -815,7 +814,6 @@ rand_score(actual, predicted)</code></pre>
 </div>
 </div>
 <!-- SUMMARY -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -850,5 +848,6 @@ rand_score(actual, predicted)</code></pre>
 <div style="height: 60px"></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

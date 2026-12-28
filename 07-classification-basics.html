@@ -181,7 +181,7 @@
 <main>
 <span class="page-eyebrow">פרק 7 · סיווג בסיסי</span>
 <h1 class="page-title">סיווג: רגרסיה לוגיסטית ו-<bdi dir="ltr">KNN</bdi></h1>
-<p class="hook">איך מודל מחליט לאיזו קטגוריה שייכת דוגמה חדשה.</p><p class="klead"><strong>סיווג</strong> מנבא קטגוריה ולא מספר. <strong>רגרסיה לוגיסטית</strong> מחשבת הסתברות ומשווה אותה לסף. <strong><bdi dir="ltr">KNN</bdi></strong> מסתכל על <bdi dir="ltr">K</bdi> הדוגמאות הקרובות ביותר ובוחר לפי הרוב. ב-<bdi dir="ltr">KNN</bdi> חשוב לבחור <strong>מדד מרחק</strong>, ולנרמל את המשתנים לאותו קנה מידה.</p>
+<p class="hook">איך מודל מחליט לאיזו קטגוריה שייכת דוגמה חדשה.</p><p class="klead"><strong>סיווג</strong> מנבא קטגוריה ולא מספר. <strong><span class="gt" data-tip="מודל סיווג: מחשב סכום משוקלל ומעביר אותו ב-sigmoid, כדי לקבל הסתברות." tabindex="0">רגרסיה לוגיסטית</span></strong> מחשבת הסתברות ומשווה אותה לסף. <strong><bdi dir="ltr"><span class="gt" data-tip="מסווג לפי הרוב בין K הדוגמאות הקרובות ביותר." tabindex="0">KNN</span></bdi></strong> מסתכל על <bdi dir="ltr">K</bdi> הדוגמאות הקרובות ביותר ובוחר לפי הרוב. ב-<bdi dir="ltr">KNN</bdi> חשוב לבחור <strong>מדד מרחק</strong>, ולנרמל את המשתנים לאותו קנה מידה.</p>
 <!-- 1. CLASSIFICATION VS REGRESSION -->
 <h2>סיווג מול רגרסיה</h2>
 <div class="kbox theory">
@@ -215,8 +215,8 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>למה לא להשתמש ברגרסיה רגילה לסיווג?</span></div>
 <div class="kbox-b">
-<p>נניח שאנחנו רוצים לחזות אם לקוח יחזיר הלוואה (0/1) על סמך הכנסה. רגרסיה לינארית תיתן ניבוי בטווח רחב (גם שלילי, גם מעל 1) — לא מתאים לאחוז הסתברות.</p>
-<p><strong>הפתרון:</strong> לוקחים את הצירוף הלינארי $b_0 + b_1 x_1 + \ldots + b_k x_k$ ומעבירים אותו בפונקציית <strong>sigmoid</strong> שמתאימה כל ערך לטווח $[0, 1]$.</p>
+<p>נניח שאנחנו רוצים לחזות אם לקוח יחזיר הלוואה (0/1) על סמך הכנסה. <span class="gt" data-tip="מודל שחוזה מספר בעזרת סכום משוקלל של המשתנים." tabindex="0">רגרסיה לינארית</span> תיתן ניבוי בטווח רחב (גם שלילי, גם מעל 1) — לא מתאים לאחוז הסתברות.</p>
+<p><strong>הפתרון:</strong> לוקחים את הצירוף הלינארי $b_0 + b_1 x_1 + \ldots + b_k x_k$ ומעבירים אותו בפונקציית <strong><span class="gt" data-tip="פונקציה שדוחסת כל מספר לטווח שבין 0 ל-1." tabindex="0">sigmoid</span></strong> שמתאימה כל ערך לטווח $[0, 1]$.</p>
 </div>
 </div>
 <div class="kbox formula">
@@ -233,7 +233,7 @@
 <li>אם $p(x) \geq 0.5$ ← סיווג כ־1.</li>
 <li>אם $p(x) &lt; 0.5$ ← סיווג כ־0.</li>
 </ul>
-<p>פונקציית האימון (loss): <strong>log loss</strong>:</p>
+<p>פונקציית האימון (<span class="gt" data-tip="מספר שמודד כמה המודל טועה. באימון מנסים להקטין אותו." tabindex="0">loss</span>): <strong>log loss</strong>:</p>
       $$\text{log loss} = -\frac{1}{n}\sum_{i=1}^{n}\left[ y_i \log(\hat{y}_i) + (1-y_i)\log(1-\hat{y}_i) \right]$$
     </div>
 </div>
@@ -290,7 +290,7 @@
 <h4>שתי דרכי נרמול נפוצות</h4>
 <ul>
 <li>
-<strong>Standardization</strong> (StandardScaler) — הופך כל משתנה לבעל ממוצע 0 וסטיית תקן 1:
+<strong><span class="gt" data-tip="מחסירים מכל ערך את הממוצע ומחלקים בסטיית התקן." tabindex="0">Standardization</span></strong> (StandardScaler) — הופך כל משתנה לבעל ממוצע 0 <span class="gt" data-tip="שורש השונות: כמה הערכים מתפזרים סביב הממוצע, ביחידות המקוריות." tabindex="0">וסטיית תקן</span> 1:
           $$x' = \frac{x - \mu}{\sigma}$$
         </li>
 <li>
@@ -308,7 +308,7 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>איך בוחרים את K?</span></div>
 <div class="kbox-b">
-<p>K הוא <strong>hyperparameter</strong> — לא נלמד מהנתונים, צריך לבחור אותו.</p>
+<p>K הוא <strong><span class="gt" data-tip="פרמטר שקובעים לפני האימון, למשל K ב-KNN. המודל לא לומד אותו." tabindex="0">hyperparameter</span></strong> — לא נלמד מהנתונים, צריך לבחור אותו.</p>
 <ul>
 <li>
 <strong>K קטן</strong> (למשל K=1) — רגיש לרעש. כל outlier יכול לשנות סיווג.
@@ -421,7 +421,6 @@ y_pred = knn.predict(X_test_scaled)
 print(f'Accuracy: {accuracy_score(y_test, y_pred):.3f}')
 </code></pre>
 <!-- 8. COMMON MISTAKES -->
-
 <div class="kbox warn">
 <div class="kbox-h"><span>חמש טעויות שמורידות נקודות</span></div>
 <div class="kbox-b">
@@ -444,7 +443,7 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred):.3f}')
         </li>
 <li>
 <strong>אופטימיזציה של K על ה־test set.</strong>
-          זה <strong>data leakage</strong>. ה־test צריך להישאר לא־נראה עד לבדיקה הסופית.
+          זה <strong><span class="gt" data-tip="מידע מה-test שחודר לאימון, ולכן התוצאה נראית טובה מהאמת." tabindex="0">data leakage</span></strong>. ה־test צריך להישאר לא־נראה עד לבדיקה הסופית.
         </li>
 </ol>
 </div>
@@ -621,7 +620,6 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred):.3f}')
 </div>
 </div>
 <!-- SUMMARY -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -645,7 +643,7 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred):.3f}')
 <strong>fit על train, transform על שניהם</strong> — אסור <span class="term">fit_transform</span> על <strong>test</strong>.
         </li>
 <li>
-<strong>בחירת K</strong> על <strong>validation set</strong>, לא על <strong>test</strong>.
+<strong>בחירת K</strong> על <strong><span class="gt" data-tip="נתונים שלא מתאמנים עליהם, ובעזרתם בוחרים פרמטרים כמו K." tabindex="0">validation set</span></strong>, לא על <strong>test</strong>.
         </li>
 <li>
 <strong>K = |train set| — בעיה!</strong> תמיד מנבא את המחלקה הנפוצה ביותר.
@@ -656,5 +654,6 @@ print(f'Accuracy: {accuracy_score(y_test, y_pred):.3f}')
 <div style="height: 60px"></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

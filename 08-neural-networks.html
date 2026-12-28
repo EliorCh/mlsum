@@ -181,7 +181,7 @@
 <main>
 <span class="page-eyebrow">פרק 8 · רשתות נוירונים</span>
 <h1 class="page-title">רשתות נוירונים: מבנה ואימון</h1>
-<p class="hook">הרבה חישובים פשוטים יחד יכולים ללמוד קשרים מסובכים.</p><p class="klead"><strong>נוירון</strong> מחשב סכום משוקלל ומפעיל עליו <strong>פונקציית אקטיבציה</strong>. בלי אקטיבציה לא לינארית, גם רשת עמוקה שווה לשכבה אחת. ב<strong>אימון</strong> מודדים את הטעות ב-<strong><bdi dir="ltr">cross entropy</bdi></strong>, ומקטינים אותה ב-<strong><bdi dir="ltr">gradient descent</bdi></strong>.</p>
+<p class="hook">הרבה חישובים פשוטים יחד יכולים ללמוד קשרים מסובכים.</p><p class="klead"><strong>נוירון</strong> מחשב סכום משוקלל ומפעיל עליו <strong>פונקציית אקטיבציה</strong>. בלי אקטיבציה לא לינארית, גם רשת עמוקה שווה לשכבה אחת. ב<strong>אימון</strong> מודדים את הטעות ב-<strong><bdi dir="ltr">cross entropy</bdi></strong>, ומקטינים אותה ב-<strong><bdi dir="ltr"><span class="gt" data-tip="מקטינים את ה-loss בצעדים קטנים נגד כיוון הנגזרת." tabindex="0">gradient descent</span></bdi></strong>.</p>
 <!-- 1. SINGLE UNIT -->
 <h2>היחידה היחידה: הנוירון</h2>
 <div class="kbox theory">
@@ -192,7 +192,7 @@
       $$z = \sum_i w_i x_i + b = \mathbf{w} \cdot \mathbf{x} + b$$
       $$y = \sigma(z)$$
 
-      <p>פונקציית האקטיבציה $\sigma$ היא ה<strong>מקור הכוח</strong> של רשתות נוירונים. בלעדיה, כל הרשת מתנהגת כמו רגרסיה לינארית פשוטה.</p>
+      <p>פונקציית האקטיבציה $\sigma$ היא ה<strong>מקור הכוח</strong> של רשתות נוירונים. בלעדיה, כל הרשת מתנהגת כמו <span class="gt" data-tip="מודל שחוזה מספר בעזרת סכום משוקלל של המשתנים." tabindex="0">רגרסיה לינארית</span> פשוטה.</p>
 </div>
 </div>
 <!-- 2. PERCEPTRON -->
@@ -310,7 +310,7 @@
 </g>
 </svg>
 <div class="cap">
-      שלוש הפונקציות המרכזיות. Sigmoid לפלט בינארי (הסתברות אחת). ReLU לשכבות פנימיות (פשוט ומהיר). Softmax לוקח וקטור שלם והופך אותו להתפלגות הסתברויות (סכום=1) — הגרסה הרב־מחלקתית של sigmoid.
+      שלוש הפונקציות המרכזיות. <span class="gt" data-tip="פונקציה שדוחסת כל מספר לטווח שבין 0 ל-1." tabindex="0">Sigmoid</span> לפלט בינארי (הסתברות אחת). <span class="gt" data-tip="פונקציית הפעלה: מאפסת מספרים שליליים ומשאירה חיוביים כמו שהם." tabindex="0">ReLU</span> לשכבות פנימיות (פשוט ומהיר). <span class="gt" data-tip="הופכת רשימת מספרים להסתברויות שסכומן 1." tabindex="0">Softmax</span> לוקח וקטור שלם והופך אותו להתפלגות הסתברויות (סכום=1) — הגרסה הרב־מחלקתית של sigmoid.
     </div>
 </div>
 <div class="kbox example">
@@ -380,7 +380,7 @@
 <p><strong>למה זה עובד?</strong> רק <em>המחלקה הנכונה</em> תורמת לסכום (כי כל ה־$y$ אחרים הם 0). אז למעשה:</p>
       $$J_i = -\log(p_{i,\text{correct}})$$
       <ul>
-<li>אם המודל הסתבך והחזיר $p=1$ למחלקה הנכונה ← $-\log(1) = 0$ (loss מינימלי).</li>
+<li>אם המודל הסתבך והחזיר $p=1$ למחלקה הנכונה ← $-\log(1) = 0$ (<span class="gt" data-tip="מספר שמודד כמה המודל טועה. באימון מנסים להקטין אותו." tabindex="0">loss</span> מינימלי).</li>
 <li>אם הוא טעה והחזיר $p=0.01$ למחלקה הנכונה ← $-\log(0.01) \approx 4.6$ (loss גבוה).</li>
 </ul>
 </div>
@@ -411,7 +411,7 @@
       <p>כאשר:</p>
 <ul>
 <li>$\nabla f(x_n)$ — הגרדיאנט (השיפוע) בנקודה.</li>
-<li>$\alpha$ — <strong>learning rate</strong>, גודל הצעד.</li>
+<li>$\alpha$ — <strong><span class="gt" data-tip="גודל הצעד בכל עדכון של המשקולות." tabindex="0">learning rate</span></strong>, גודל הצעד.</li>
 </ul>
 <div class="keypoint">
 <strong>קריטי:</strong> <strong>learning rate</strong> חייב להיות <strong>חיובי</strong>.
@@ -452,7 +452,6 @@
 </div>
 </div>
 <!-- 7. COMMON MISTAKES -->
-
 <div class="kbox warn">
 <div class="kbox-h"><span>חמש טעויות שמורידות נקודות</span></div>
 <div class="kbox-b">
@@ -651,7 +650,6 @@ print(f'optimal x is: {optimal_x}')</code></pre>
 </div>
 </div>
 <!-- SUMMARY -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -689,5 +687,6 @@ print(f'optimal x is: {optimal_x}')</code></pre>
 <div style="height: 60px"></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

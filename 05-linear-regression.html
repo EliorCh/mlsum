@@ -179,9 +179,9 @@
 </ul>
 </aside>
 <main>
-<span class="page-eyebrow">פרק 5 · רגרסיה לינארית</span>
+<span class="page-eyebrow">פרק 5 · <span class="gt" data-tip="מודל שחוזה מספר בעזרת סכום משוקלל של המשתנים." tabindex="0">רגרסיה לינארית</span></span>
 <h1 class="page-title">רגרסיה לינארית: המודל, האימון וקריאת הפלט</h1>
-<p class="hook">איך מנבאים מספר אחד מתוך מספרים אחרים, ואיך קוראים את התוצאה.</p><p class="klead"><strong>רגרסיה לינארית</strong> מתאימה קו ישר לנתונים. כל <strong>מקדם</strong> אומר בכמה משתנה התחזית כשהמשתנה שלו עולה ב-1. בוחרים את הקו עם <strong>הטעות הריבועית הממוצעת</strong> (<bdi dir="ltr">MSE</bdi>) הקטנה ביותר, ו-<strong><bdi dir="ltr">R²</bdi></strong> אומר איזה חלק מהשונות המודל מסביר.</p>
+<p class="hook">איך מנבאים מספר אחד מתוך מספרים אחרים, ואיך קוראים את התוצאה.</p><p class="klead"><strong>רגרסיה לינארית</strong> מתאימה קו ישר לנתונים. כל <strong>מקדם</strong> אומר בכמה משתנה התחזית כשהמשתנה שלו עולה ב-1. בוחרים את הקו עם <strong>הטעות הריבועית הממוצעת</strong> (<bdi dir="ltr"><span class="gt" data-tip="ממוצע ריבועי הטעויות. טעות גדולה נענשת הרבה יותר." tabindex="0">MSE</span></bdi>) הקטנה ביותר, ו-<strong><bdi dir="ltr">R²</bdi></strong> אומר איזה חלק <span class="gt" data-tip="ממוצע ריבועי המרחקים מהממוצע." tabindex="0">מהשונות</span> המודל מסביר.</p>
 <!-- 1. THE MODEL -->
 <h2>המודל הלינארי</h2>
 <div class="kbox theory">
@@ -364,9 +364,9 @@ print(model.summary())
 <div class="kbox-b">
 <ul>
 <li><strong>coef</strong> — המקדמים $b_0, b_1, \ldots$. זה הקובע את משוואת הרגרסיה.</li>
-<li><strong>std err</strong> — סטיית התקן של האומדן (כמה הוא רועד).</li>
+<li><strong>std err</strong> — <span class="gt" data-tip="שורש השונות: כמה הערכים מתפזרים סביב הממוצע, ביחידות המקוריות." tabindex="0">סטיית התקן</span> של האומדן (כמה הוא רועד).</li>
 <li><strong>P&gt;|t|</strong> — ה־p-value של בדיקת המובהקות $H_0: \beta_i = 0$. ערך נמוך (פחות מ־0.05) = משתנה מובהק.</li>
-<li><strong>[0.025, 0.975]</strong> — רווח סמך 95% למקדם האמיתי $\beta$.</li>
+<li><strong>[0.025, 0.975]</strong> — <span class="gt" data-tip="טווח שמחושב מהמדגם, ובשיטה שלו נופל הפרמטר האמיתי באחוז קבוע מהמדגמים, למשל 95%." tabindex="0">רווח סמך</span> 95% למקדם האמיתי $\beta$.</li>
 <li><strong>R-squared, Adj. R-squared</strong> — שני המדדים שתיארנו למעלה.</li>
 </ul>
 <div class="keypoint">
@@ -392,21 +392,20 @@ print(model.summary())
 <tr><td>סתיו</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
 </table>
 <div class="keypoint">
-<strong>חשוב!</strong> 4 הקטגוריות יוצרות multi-collinearity מושלם (סכום העמודות תמיד 1).
+<strong>חשוב!</strong> 4 הקטגוריות יוצרות <span class="gt" data-tip="משתנים מסבירים שקשורים מאוד זה לזה, ולכן המקדמים שלהם לא יציבים." tabindex="0">multi-collinearity</span> מושלם (סכום העמודות תמיד 1).
         לכן בפועל <strong>משאירים רק k-1 קטגוריות</strong> ומשמיטים אחת (״reference category״).
         ראה פרק 6 לפרטים על multi-collinearity.
       </div>
 </div>
 </div>
 <!-- 6. COMMON MISTAKES -->
-
 <div class="kbox warn">
 <div class="kbox-h"><span>חמש טעויות שמורידות נקודות</span></div>
 <div class="kbox-b">
 <ol>
 <li>
 <strong>״גודל המקדם = השפעה גדולה״.</strong>
-          לא נכון בלי <strong>feature scaling</strong>! מקדם של 0.0001 עבור משתנה שערכיו 10,000-100,000 חזק יותר ממקדם של 5 עבור משתנה שערכיו 0-1.
+          לא נכון בלי <strong><span class="gt" data-tip="הבאת כל המשתנים לסדר גודל דומה, כדי שאף אחד לא ישתלט על המרחק." tabindex="0">feature scaling</span></strong>! מקדם של 0.0001 עבור משתנה שערכיו 10,000-100,000 חזק יותר ממקדם של 5 עבור משתנה שערכיו 0-1.
         </li>
 <li>
 <strong>שכחה של $R^2$ עולה אוטומטית עם משתנים.</strong>
@@ -441,7 +440,7 @@ print(model.summary())
             <strong>לא בוצע feature scaling.</strong> לכל אחד מהמשפטים, סמן נכון/לא נכון/לא ניתן לדעת:
           </p>
 <ol style="margin: 8px 24px;">
-<li>הורדת $x_3$ עלולה לגרור ירידה משמעותית ב־$R^2$. <em>(נתון בפלט: $x_3$ עם p-value גבוה)</em></li>
+<li>הורדת $x_3$ עלולה לגרור ירידה משמעותית ב־$R^2$. <em>(נתון בפלט: $x_3$ עם <span class="gt" data-tip="ההסתברות לקבל תוצאה קיצונית לפחות כמו זו שהתקבלה, אם השערת האפס נכונה." tabindex="0">p-value</span> גבוה)</em></li>
 <li>הורדת $x_3$ עלולה לגרור עלייה משמעותית ב־$R^2$.</li>
 <li>הורדת $x_5$ עלולה לגרור ירידה משמעותית ב־$R^2$. <em>(נתון: $x_5$ עם p-value נמוך מאוד)</em></li>
 <li>הורדת $x_5$ עלולה לגרור ירידה משמעותית ב־$R^2_{\text{adj}}$.</li>
@@ -647,7 +646,6 @@ print(model.summary())
 </div>
 </div>
 <!-- SUMMARY -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -682,5 +680,6 @@ print(model.summary())
 <div style="height: 60px"></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

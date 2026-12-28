@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>הכנה למועד ב׳ · סטטיסטיקה מסקקת</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
-
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -25,7 +22,6 @@
     document.body.classList.add('ready');
   });
 </script>
-
 <style>
   :root {
     --bg: #fbf9f3; --bg-paper: #fffefa; --ink: #1c1917; --ink-soft: #44403c; --ink-mute: #78716c;
@@ -137,580 +133,532 @@
   .figure .cap { font-size: 13px; color: var(--ink-mute); margin-top: 12px; font-style: italic; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="ml" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="ml" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">מבוא ללמידת מכונה<br>ולמדעי הנתונים</a></div>
-  <div class="brand-sub">מדריך הכנה למבחן · ד״ר אלה רבינוביץ׳</div>
-  <div class="brand-meta">MTA · קיץ 2026</div>
-
-  <div class="nav-label">פייתון ונתונים</div>
-  <ul class="nav-list">
-    <li><a href="01-numpy.html"><span class="nav-num">1</span>NumPy</a></li>
-    <li><a href="02-pandas.html"><span class="nav-num">2</span>Pandas</a></li>
-  </ul>
-
-  <div class="nav-label">סטטיסטיקה</div>
-  <ul class="nav-list">
-    <li><a href="03-descriptive-stats.html"><span class="nav-num">3</span>סטטיסטיקה תיאורית</a></li>
-    <li><a href="04-inferential-stats.html"><span class="nav-num">4</span>סטטיסטיקה מסקקת</a></li>
-  </ul>
-
-  <div class="nav-label">למידה מונחית</div>
-  <ul class="nav-list">
-    <li><a href="05-linear-regression.html"><span class="nav-num">5</span>רגרסיה לינארית</a></li>
-    <li><a href="06-multiple-regression.html"><span class="nav-num">6</span>רגרסיה מרובה</a></li>
-    <li><a href="07-classification-basics.html"><span class="nav-num">7</span>סיווג בסיסי</a></li>
-    <li><a href="08-neural-networks.html"><span class="nav-num">8</span>רשתות נוירונים</a></li>
-    <li><a href="09-evaluation.html"><span class="nav-num">9</span>הערכת סיווג</a></li>
-  </ul>
-
-  <div class="nav-label">למידה לא מונחית</div>
-  <ul class="nav-list">
-    <li><a href="10-clustering-kmeans.html"><span class="nav-num">10</span>K-Means</a></li>
-    <li><a href="11-clustering-dbscan.html"><span class="nav-num">11</span>DBSCAN</a></li>
-    <li><a href="12-image-and-self-supervised.html"><span class="nav-num">12</span>עיבוד תמונה</a></li>
-  </ul>
-
-  <div class="nav-label">נספח</div>
-  <ul class="nav-list">
-    <li><a href="13-code-patterns.html"><span class="nav-num">13</span>תבניות קוד למטלות</a></li>
-    <li><a href="14-moed-a.html"><span class="nav-num">14</span>מבחן מועד א׳ + פתרונות</a></li>
-    <li><a href="15-moed-b-prep.html" class="active"><span class="nav-num">15</span>הכנה למועד ב׳</a></li>
-  </ul>
-  <div class="nav-label">אתר נלווה</div>
-  <ul class="nav-list">
-    <li><a href="https://eliorch.github.io/mlque" target="_blank" rel="noopener" style="background: rgba(124, 58, 237, 0.15); border-left: 3px solid #a78bfa;">🎯 אתר תרגול שאלות ↗</a></li>
-  </ul>
+<div class="brand"><a href="index.html">מבוא ללמידת מכונה<br/>ולמדעי הנתונים</a></div>
+<div class="brand-sub">מדריך הכנה למבחן · ד״ר אלה רבינוביץ׳</div>
+<div class="brand-meta">MTA · קיץ 2026</div>
+<div class="nav-label">פייתון ונתונים</div>
+<ul class="nav-list">
+<li><a href="01-numpy.html"><span class="nav-num">1</span>NumPy</a></li>
+<li><a href="02-pandas.html"><span class="nav-num">2</span>Pandas</a></li>
+</ul>
+<div class="nav-label">סטטיסטיקה</div>
+<ul class="nav-list">
+<li><a href="03-descriptive-stats.html"><span class="nav-num">3</span>סטטיסטיקה תיאורית</a></li>
+<li><a href="04-inferential-stats.html"><span class="nav-num">4</span>סטטיסטיקה מסקקת</a></li>
+</ul>
+<div class="nav-label">למידה מונחית</div>
+<ul class="nav-list">
+<li><a href="05-linear-regression.html"><span class="nav-num">5</span>רגרסיה לינארית</a></li>
+<li><a href="06-multiple-regression.html"><span class="nav-num">6</span>רגרסיה מרובה</a></li>
+<li><a href="07-classification-basics.html"><span class="nav-num">7</span>סיווג בסיסי</a></li>
+<li><a href="08-neural-networks.html"><span class="nav-num">8</span>רשתות נוירונים</a></li>
+<li><a href="09-evaluation.html"><span class="nav-num">9</span>הערכת סיווג</a></li>
+</ul>
+<div class="nav-label">למידה לא מונחית</div>
+<ul class="nav-list">
+<li><a href="10-clustering-kmeans.html"><span class="nav-num">10</span>K-Means</a></li>
+<li><a href="11-clustering-dbscan.html"><span class="nav-num">11</span>DBSCAN</a></li>
+<li><a href="12-image-and-self-supervised.html"><span class="nav-num">12</span>עיבוד תמונה</a></li>
+</ul>
+<div class="nav-label">נספח</div>
+<ul class="nav-list">
+<li><a href="13-code-patterns.html"><span class="nav-num">13</span>תבניות קוד למטלות</a></li>
+<li><a href="14-moed-a.html"><span class="nav-num">14</span>מבחן מועד א׳ + פתרונות</a></li>
+<li><a class="active" href="15-moed-b-prep.html"><span class="nav-num">15</span>הכנה למועד ב׳</a></li>
+</ul>
+<div class="nav-label">אתר נלווה</div>
+<ul class="nav-list">
+<li><a href="https://eliorch.github.io/mlque" rel="noopener" style="background: rgba(124, 58, 237, 0.15); border-left: 3px solid #a78bfa;" target="_blank">🎯 אתר תרגול שאלות ↗</a></li>
+</ul>
 </aside>
-
 <main>
-
-  <style>
+<style>
     .q-points { font-size: 13px; color: var(--indigo-7); background: #eef2ff; padding: 3px 10px; border-radius: 6px; margin-inline-start: 10px; font-weight: 600; vertical-align: middle; unicode-bidi: isolate; }
     .graph-tag { font-size: 13px; color: #b91c1c; background: #fef2f2; padding: 3px 10px; border-radius: 6px; margin-inline-start: 6px; font-weight: 600; vertical-align: middle; unicode-bidi: isolate; }
   </style>
-  <span class="page-eyebrow">נספח · פרק 15 · הכנה למועד ב׳</span>
-  <h1 class="page-title">הכנה למועד ב׳ — שאלות תרגול</h1>
-  <p class="page-subtitle">שאלות חדשות בסגנון המבחן, על אותם נושאים שהופיעו במועד א׳. שבע מהן שאלות גרפים — חישוב, שרטוט ופירוש — הנושא שקיבל פחות תרגול.</p>
-
-  <p class="lead">
-    <strong>איך להשתמש בפרק:</strong> נסה לפתור כל שאלה לפני שאתה מציץ בפתרון.
+<span class="page-eyebrow">נספח · פרק 15 · הכנה למועד ב׳</span>
+<h1 class="page-title">הכנה למועד ב׳ — שאלות תרגול</h1>
+<p class="page-subtitle">שאלות חדשות בסגנון המבחן, על אותם נושאים שהופיעו במועד א׳. שבע מהן שאלות גרפים — חישוב, שרטוט ופירוש — הנושא שקיבל פחות תרגול.</p>
+<p class="lead">
+<strong>איך להשתמש בפרק:</strong> נסה לפתור כל שאלה לפני שאתה מציץ בפתרון.
     כל שאלה עוסקת באותו <em>נושא</em> כמו שאלה מקבילה במועד א׳, אבל דורשת <em>משימה שונה</em> — לא רק מספרים אחרים באותו תרגיל. למשל, במקום ״מצא את המשתנה הסידורי״ תתבקש לסווג טיפוסי משתנים ולהחליט על dummy encoding; במקום לקרוא פלט רגרסיה עם collinearity תפרש מודל מתוקנן ותשווה מקדמים. כך אתה מתרגל את ההבנה, לא את השינון.
     <strong>כל הפתרונות אומתו חישובית לפני הכתיבה.</strong>
-  </p>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>על שאלות הגרפים</div>
-    <div class="box-body">
-      <p>שאלה 11 במועד א׳ ביקשה במפורש <strong>״צייר את הגרף שמתקבל כתוצאה מהרצת הקוד״</strong> — כלומר לחשב את כל הטבלה מהקוד ואז לסמן את הנקודות על מערכת צירים מודפסת.</p>
-      <p>שבע השאלות המסומנות בתג <span class="graph-tag">גרף</span> בפרק הזה מכסות את שני הכיוונים:</p>
-      <ul>
-        <li><strong>חישוב ושרטוט</strong> — שאלות 15.11, 15.17 ו־15.18, בדיוק בפורמט של מועד א׳: מחשבים טבלה מהנתונים ואז מסמנים את הנקודות.</li>
-        <li><strong>קריאה ופירוש</strong> — שאלות 15.5, 15.15, 15.16 ו־15.19, שבהן הגרף נתון ויש לחלץ ממנו ערכים ומסקנות.</li>
-      </ul>
-      <div class="keypoint">
-        <strong>המיומנות המשותפת לשתי הצורות</strong> — לדעת לחשב $TP$, $FP$, $FN$ ו־$TN$ בסף נתון, ומהם את <span class="term">TPR</span>, <span class="term">FPR</span>, <span class="term">Precision</span> ו־<span class="term">Recall</span>. אם הטבלה מדויקת, גם הציור וגם הפירוש נובעים ממנה מיד.
+</p>
+<div class="box theory">
+<div class="box-head"><span class="icon">📘</span>על שאלות הגרפים</div>
+<div class="box-body">
+<p>שאלה 11 במועד א׳ ביקשה במפורש <strong>״צייר את הגרף שמתקבל כתוצאה מהרצת הקוד״</strong> — כלומר לחשב את כל הטבלה מהקוד ואז לסמן את הנקודות על מערכת צירים מודפסת.</p>
+<p>שבע השאלות המסומנות בתג <span class="graph-tag">גרף</span> בפרק הזה מכסות את שני הכיוונים:</p>
+<ul>
+<li><strong>חישוב ושרטוט</strong> — שאלות 15.11, 15.17 ו־15.18, בדיוק בפורמט של מועד א׳: מחשבים טבלה מהנתונים ואז מסמנים את הנקודות.</li>
+<li><strong>קריאה ופירוש</strong> — שאלות 15.5, 15.15, 15.16 ו־15.19, שבהן הגרף נתון ויש לחלץ ממנו ערכים ומסקנות.</li>
+</ul>
+<div class="keypoint">
+<strong>המיומנות המשותפת לשתי הצורות</strong> — לדעת לחשב $TP$, $FP$, $FN$ ו־$TN$ בסף נתון, ומהם את <span class="term">TPR</span>, <span class="term">FPR</span>, <span class="term">Precision</span> ו־<span class="term">Recall</span>. אם הטבלה מדויקת, גם הציור וגם הפירוש נובעים ממנה מיד.
       </div>
-    </div>
-  </div>
-
-  <!-- Topic map -->
-  <h2>מה הופיע במועד א׳ ומה סביר לצפות במועד ב׳</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>מיפוי נושאים</div>
-    <div class="box-body">
-      <table>
-        <tr><th>נושא</th><th>מועד א׳</th><th>שאלה בפרק זה</th><th>דגש חשוב</th></tr>
-        <tr><td>Ordinal / categorical variables</td><td>שאלה 1</td><td>15.1</td><td>הבדל בין ordinal ל־nominal</td></tr>
-        <tr><td>התפלגות נורמלית — z-scores</td><td>שאלה 2</td><td>15.2</td><td>השוואת ביצוע יחסי</td></tr>
-        <tr><td>צירוף משתנים נורמליים</td><td>שאלה 3</td><td>15.3</td><td>שונות של סכום והפרש</td></tr>
-        <tr><td>רווח סמך — עבודה לאחור</td><td>שאלה 4</td><td>15.4</td><td>מ־$N$ נתון לרוחב</td></tr>
-        <tr><td>פירוש רווחי סמך</td><td>שאלה 5</td><td>15.5</td><td><strong>גרף!</strong></td></tr>
-        <tr><td>רגרסיה מתוקננת</td><td>שאלה 6</td><td>15.6</td><td>השוואת מקדמים אחרי scaling</td></tr>
-        <tr><td>KNN + חישוב מרחקים</td><td>שאלה 7</td><td>15.7</td><td>איך scaling הופך סיווג</td></tr>
-        <tr><td>משתנה מבלבל (confounder)</td><td>שאלה 8</td><td>15.8</td><td>זיהוי + ניסוי מבוקר</td></tr>
-        <tr><td>תכנון רשת + ספירת פרמטרים</td><td>שאלה 9</td><td>15.9</td><td>שכבות, משקלים, softmax</td></tr>
-        <tr><td>Purity של clustering</td><td>שאלה 10</td><td>15.10</td><td>חישוב + חולשת המדד</td></tr>
-        <tr><td>Precision-Recall / ROC curves</td><td>שאלה 11</td><td>15.11</td><td><strong>חישוב טבלה ואז שרטוט</strong></td></tr>
-        <tr><td>PCA — בחירת רכיבים</td><td>שאלה 12</td><td>15.12</td><td>מטרת שונות → רכיבים</td></tr>
-        <tr><td>Autoencoder — סיווג בפועל</td><td>שאלה 13</td><td>15.13</td><td>חישוב P/R משגיאות שחזור</td></tr>
-        <tr><td>CNN — ספירת פרמטרים</td><td>שאלה 14</td><td>15.14</td><td>קונבולוציה מול FC</td></tr>
-        <tr><td class="highlight"><strong>בונוס — גרפים נוספים</strong></td><td>—</td><td class="highlight">15.15–15.19</td><td class="highlight"><strong>Confusion matrix, ROC, PR, מרפק, היסטוגרמה</strong></td></tr>
-      </table>
-    </div>
-  </div>
-
-  <!-- Q1 - now: build a scenario, classify multiple var types not just ordinal -->
-  <h2>15.1 · סיווג טיפוסי משתנים <span class="q-points">3 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>חוקרת בונה מודל לניבוי זמן המתנה במרפאה. עבור כל משתנה, סמנו את הטיפוס: <strong>קטגורי nominal</strong>, <strong>קטגורי ordinal</strong>, <strong>מספרי בדיד</strong>, או <strong>מספרי רציף</strong>.</p>
-      <ol style="margin: 8px 24px;">
-        <li>דחיפות הפנייה: שגרתי, דחוף, מיידי</li>
-        <li>מספר המטופלים שלפניך בתור</li>
-        <li>משקל המטופל בק״ג</li>
-        <li>יום בשבוע של הביקור</li>
-        <li>טמפרטורת הגוף במעלות</li>
-      </ol>
-      <p>ולאחר מכן: אילו מהמשתנים דורשים <span class="term">dummy encoding</span> לפני הכנסה למודל רגרסיה, ואילו אפשר להשאיר כמספר?</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סיווג הטיפוסים</div>
-            <ul class="mc-list">
-              <li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>1. דחיפות</strong> <span class="why">קטגורי ordinal — יש סדר טבעי (שגרתי &lt; דחוף &lt; מיידי).</span></span></li>
-              <li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>2. מספר מטופלים בתור</strong> <span class="why">מספרי בדיד — ספירה של יחידות שלמות.</span></span></li>
-              <li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>3. משקל בק״ג</strong> <span class="why">מספרי רציף — יכול לקבל כל ערך בטווח.</span></span></li>
-              <li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>4. יום בשבוע</strong> <span class="why">קטגורי nominal — אין סדר אמיתי (יום ג׳ לא ״גדול״ מיום ב׳ במובן כמותי). זהירות: קל לחשוב שזה ordinal.</span></span></li>
-              <li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>5. טמפרטורת גוף</strong> <span class="why">מספרי רציף.</span></span></li>
-            </ul>
+</div>
+</div>
+<!-- Topic map -->
+<h2>מה הופיע במועד א׳ ומה סביר לצפות במועד ב׳</h2>
+<div class="box theory">
+<div class="box-head"><span class="icon">📘</span>מיפוי נושאים</div>
+<div class="box-body">
+<table>
+<tr><th>נושא</th><th>מועד א׳</th><th>שאלה בפרק זה</th><th>דגש חשוב</th></tr>
+<tr><td>Ordinal / categorical variables</td><td>שאלה 1</td><td>15.1</td><td>הבדל בין ordinal ל־nominal</td></tr>
+<tr><td>התפלגות נורמלית — z-scores</td><td>שאלה 2</td><td>15.2</td><td>השוואת ביצוע יחסי</td></tr>
+<tr><td>צירוף משתנים נורמליים</td><td>שאלה 3</td><td>15.3</td><td><span class="gt" data-tip="ממוצע ריבועי המרחקים מהממוצע." tabindex="0">שונות</span> של סכום והפרש</td></tr>
+<tr><td><span class="gt" data-tip="טווח שמחושב מהמדגם, ובשיטה שלו נופל הפרמטר האמיתי באחוז קבוע מהמדגמים, למשל 95%." tabindex="0">רווח סמך</span> — עבודה לאחור</td><td>שאלה 4</td><td>15.4</td><td>מ־$N$ נתון לרוחב</td></tr>
+<tr><td>פירוש רווחי סמך</td><td>שאלה 5</td><td>15.5</td><td><strong>גרף!</strong></td></tr>
+<tr><td>רגרסיה מתוקננת</td><td>שאלה 6</td><td>15.6</td><td>השוואת מקדמים אחרי scaling</td></tr>
+<tr><td><span class="gt" data-tip="מסווג לפי הרוב בין K הדוגמאות הקרובות ביותר." tabindex="0">KNN</span> + חישוב מרחקים</td><td>שאלה 7</td><td>15.7</td><td>איך scaling הופך סיווג</td></tr>
+<tr><td>משתנה מבלבל (confounder)</td><td>שאלה 8</td><td>15.8</td><td>זיהוי + ניסוי מבוקר</td></tr>
+<tr><td>תכנון רשת + ספירת פרמטרים</td><td>שאלה 9</td><td>15.9</td><td>שכבות, משקלים, <span class="gt" data-tip="הופכת רשימת מספרים להסתברויות שסכומן 1." tabindex="0">softmax</span></td></tr>
+<tr><td>Purity של clustering</td><td>שאלה 10</td><td>15.10</td><td>חישוב + חולשת המדד</td></tr>
+<tr><td>Precision-Recall / ROC curves</td><td>שאלה 11</td><td>15.11</td><td><strong>חישוב טבלה ואז שרטוט</strong></td></tr>
+<tr><td><span class="gt" data-tip="מקטין את מספר הממדים: מחפש כיוונים שבהם השונות גדולה ביותר." tabindex="0">PCA</span> — בחירת רכיבים</td><td>שאלה 12</td><td>15.12</td><td>מטרת שונות → רכיבים</td></tr>
+<tr><td><span class="gt" data-tip="רשת שדוחסת את הקלט לייצוג קצר, ומנסה לשחזר ממנו את הקלט." tabindex="0">Autoencoder</span> — סיווג בפועל</td><td>שאלה 13</td><td>15.13</td><td>חישוב P/R משגיאות שחזור</td></tr>
+<tr><td>CNN — ספירת פרמטרים</td><td>שאלה 14</td><td>15.14</td><td>קונבולוציה מול FC</td></tr>
+<tr><td class="highlight"><strong>בונוס — גרפים נוספים</strong></td><td>—</td><td class="highlight">15.15–15.19</td><td class="highlight"><strong><span class="gt" data-tip="טבלה שסופרת כמה פעמים כל מחלקה אמיתית נחזתה ככל אחת מהמחלקות." tabindex="0">Confusion matrix</span>, <span class="gt" data-tip="עקומה שמראה את היחס בין זיהויים נכונים לאזעקות שווא, עבור כל סף." tabindex="0">ROC</span>, PR, מרפק, היסטוגרמה</strong></td></tr>
+</table>
+</div>
+</div>
+<!-- Q1 - now: build a scenario, classify multiple var types not just ordinal -->
+<h2>15.1 · סיווג טיפוסי משתנים <span class="q-points">3 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>חוקרת בונה מודל לניבוי זמן המתנה במרפאה. עבור כל משתנה, סמנו את הטיפוס: <strong>קטגורי nominal</strong>, <strong>קטגורי ordinal</strong>, <strong>מספרי בדיד</strong>, או <strong>מספרי רציף</strong>.</p>
+<ol style="margin: 8px 24px;">
+<li>דחיפות הפנייה: שגרתי, דחוף, מיידי</li>
+<li>מספר המטופלים שלפניך בתור</li>
+<li>משקל המטופל בק״ג</li>
+<li>יום בשבוע של הביקור</li>
+<li>טמפרטורת הגוף במעלות</li>
+</ol>
+<p>ולאחר מכן: אילו מהמשתנים דורשים <span class="term">dummy encoding</span> לפני הכנסה למודל רגרסיה, ואילו אפשר להשאיר כמספר?</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סיווג הטיפוסים</div>
+<ul class="mc-list">
+<li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>1. דחיפות</strong> <span class="why">קטגורי ordinal — יש סדר טבעי (שגרתי &lt; דחוף &lt; מיידי).</span></span></li>
+<li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>2. מספר מטופלים בתור</strong> <span class="why">מספרי בדיד — ספירה של יחידות שלמות.</span></span></li>
+<li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>3. משקל בק״ג</strong> <span class="why">מספרי רציף — יכול לקבל כל ערך בטווח.</span></span></li>
+<li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>4. יום בשבוע</strong> <span class="why">קטגורי nominal — אין סדר אמיתי (יום ג׳ לא ״גדול״ מיום ב׳ במובן כמותי). זהירות: קל לחשוב שזה ordinal.</span></span></li>
+<li class="correct"><span class="mc-marker"></span><span class="mc-text"><strong>5. טמפרטורת גוף</strong> <span class="why">מספרי רציף.</span></span></li>
+</ul>
+</div>
+<div class="step">
+<div class="step-label">Dummy encoding</div>
+<p><strong>דורשים dummy encoding:</strong> יום בשבוע (nominal) — חובה, כי אין משמעות מספרית. דחיפות (ordinal) — לרוב ממפים למספרים סדורים (1, 2, 3), אבל dummy מותר גם.</p>
+<p><strong>נשארים כמספר:</strong> מספר מטופלים, משקל, טמפרטורה — כולם כבר מספריים.</p>
+</div>
+<div class="final-answer">
+            1 ordinal, 2 בדיד, 3 רציף, 4 nominal, 5 רציף.  ·  יום בשבוע חייב dummy encoding.
           </div>
-          <div class="step">
-            <div class="step-label">Dummy encoding</div>
-            <p><strong>דורשים dummy encoding:</strong> יום בשבוע (nominal) — חובה, כי אין משמעות מספרית. דחיפות (ordinal) — לרוב ממפים למספרים סדורים (1, 2, 3), אבל dummy מותר גם.</p>
-            <p><strong>נשארים כמספר:</strong> מספר מטופלים, משקל, טמפרטורה — כולם כבר מספריים.</p>
-          </div>
-          <div class="final-answer">
-            1 ordinal, 2 בדיד, 3 רציף, 4 nominal, 5 רציף. &nbsp;·&nbsp; יום בשבוע חייב dummy encoding.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q2 - now: given TWO students' z-scores, compare — different task -->
-  <h2>15.2 · השוואת ציונים מנורמלים <span class="q-points">6 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>שלושה סטודנטים ניגשו לשלושה מבחנים שונים, שכל אחד מהם מתפלג נורמלית עם פרמטרים אחרים:</p>
-      <table>
-        <tr><th>סטודנט</th><th>מבחן</th><th class="num">ציון</th><th class="num">תוחלת</th><th class="num">סטיית תקן</th></tr>
-        <tr><td>אבי</td><td>סטטיסטיקה</td><td class="num">85</td><td class="num">70</td><td class="num">10</td></tr>
-        <tr><td>בת אל</td><td>אלגברה</td><td class="num">81</td><td class="num">69</td><td class="num">8</td></tr>
-        <tr><td>גיל</td><td>חדו״א</td><td class="num">88</td><td class="num">75</td><td class="num">5</td></tr>
-      </table>
-      <p><strong>סעיף א׳:</strong> מי מהשלושה היה הכי טוב <em>יחסית</em> לכיתה שלו? חשבו z-scores.</p>
-      <p><strong>סעיף ב׳:</strong> אבי ובת אל קיבלו ציונים גבוהים דומים (85 ו־81). האם הביצוע היחסי שלהם דומה? הסבירו.</p>
-      <p><strong>סעיף ג׳:</strong> נכון או לא נכון — סטודנט עם ציון גולמי נמוך יותר תמיד יהיה בעל z-score נמוך יותר.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · חישוב z-scores</div>
-            <p>הנוסחה: $z = \frac{x - \mu}{\sigma}$. ה־z-score מודד כמה סטיות תקן מעל הממוצע.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q2 - now: given TWO students' z-scores, compare — different task -->
+<h2>15.2 · השוואת ציונים מנורמלים <span class="q-points">6 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>שלושה סטודנטים ניגשו לשלושה מבחנים שונים, שכל אחד מהם מתפלג נורמלית עם פרמטרים אחרים:</p>
+<table>
+<tr><th>סטודנט</th><th>מבחן</th><th class="num">ציון</th><th class="num">תוחלת</th><th class="num">סטיית תקן</th></tr>
+<tr><td>אבי</td><td>סטטיסטיקה</td><td class="num">85</td><td class="num">70</td><td class="num">10</td></tr>
+<tr><td>בת אל</td><td>אלגברה</td><td class="num">81</td><td class="num">69</td><td class="num">8</td></tr>
+<tr><td>גיל</td><td>חדו״א</td><td class="num">88</td><td class="num">75</td><td class="num">5</td></tr>
+</table>
+<p><strong>סעיף א׳:</strong> מי מהשלושה היה הכי טוב <em>יחסית</em> לכיתה שלו? חשבו z-scores.</p>
+<p><strong>סעיף ב׳:</strong> אבי ובת אל קיבלו ציונים גבוהים דומים (85 ו־81). האם הביצוע היחסי שלהם דומה? הסבירו.</p>
+<p><strong>סעיף ג׳:</strong> נכון או לא נכון — סטודנט עם ציון גולמי נמוך יותר תמיד יהיה בעל z-score נמוך יותר.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · חישוב z-scores</div>
+<p>הנוסחה: $z = \frac{x - \mu}{\sigma}$. ה־z-score מודד כמה <span class="gt" data-tip="שורש השונות: כמה הערכים מתפזרים סביב הממוצע, ביחידות המקוריות." tabindex="0">סטיות תקן</span> מעל הממוצע.</p>
             $$z_{\text{אבי}} = \frac{85 - 70}{10} = 1.5 \qquad z_{\text{בת אל}} = \frac{81 - 69}{8} = 1.5 \qquad z_{\text{גיל}} = \frac{88 - 75}{5} = 2.6$$
             <p><strong>גיל</strong> הכי טוב יחסית — 2.6 סטיות תקן מעל הממוצע, הרבה מעל השניים האחרים.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · אבי מול בת אל</div>
+<p><strong>כן, הביצוע היחסי שלהם זהה.</strong> למרות הציונים הגולמיים השונים (85 מול 81), שניהם קיבלו z-score של בדיוק 1.5. כלומר שניהם היו 1.5 סטיות תקן מעל הממוצע בכיתה שלהם — אותה עמדה יחסית בדיוק.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳</div>
+<p><strong>לא נכון.</strong> הדוגמה שלנו מפריכה: בת אל (81) קיבלה z-score גבוה מאבי? לא — שניהם 1.5. אבל אילו בת אל היתה מקבלת 81 במבחן קל עם $\mu=60, \sigma=5$, ה־z שלה היה $\frac{81-60}{5}=4.2$, גבוה בהרבה מאבי עם 85. הציון הגולמי לבדו לא קובע — הפרמטרים של ההתפלגות משנים הכל.</p>
+</div>
+<div class="final-answer">
+            א׳: גיל (z=2.6).  ·  ב׳: כן, זהה (z=1.5 לשניהם).  ·  ג׳: לא נכון.
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · אבי מול בת אל</div>
-            <p><strong>כן, הביצוע היחסי שלהם זהה.</strong> למרות הציונים הגולמיים השונים (85 מול 81), שניהם קיבלו z-score של בדיוק 1.5. כלומר שניהם היו 1.5 סטיות תקן מעל הממוצע בכיתה שלהם — אותה עמדה יחסית בדיוק.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳</div>
-            <p><strong>לא נכון.</strong> הדוגמה שלנו מפריכה: בת אל (81) קיבלה z-score גבוה מאבי? לא — שניהם 1.5. אבל אילו בת אל היתה מקבלת 81 במבחן קל עם $\mu=60, \sigma=5$, ה־z שלה היה $\frac{81-60}{5}=4.2$, גבוה בהרבה מאבי עם 85. הציון הגולמי לבדו לא קובע — הפרמטרים של ההתפלגות משנים הכל.</p>
-          </div>
-          <div class="final-answer">
-            א׳: גיל (z=2.6). &nbsp;·&nbsp; ב׳: כן, זהה (z=1.5 לשניהם). &nbsp;·&nbsp; ג׳: לא נכון.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q3 - now: combination of two normals (sum/difference), different task -->
-  <h2>15.3 · צירוף וקיזוז משתנים נורמליים <span class="q-points">6 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>מפעל מייצר קופסאות. משקל הקופסה הריקה מתפלג $C \sim N(200, 6)$ גרם, ומשקל התכולה מתפלג $T \sim N(800, 8)$ גרם, באופן בלתי־תלוי.</p>
-      <p><strong>סעיף א׳:</strong> מהי התוחלת ומהי סטיית התקן של המשקל הכולל $W = C + T$?</p>
-      <p><strong>סעיף ב׳:</strong> בקרת איכות מודדת את ההפרש $D = T - C$ בין התכולה לקופסה. מהי סטיית התקן של $D$?</p>
-      <p><strong>סעיף ג׳:</strong> נכון או לא נכון — סטיית התקן של הסכום קטנה מסכום סטיות התקן של שני הרכיבים.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">הכלל · שונות של סכום משתנים בלתי־תלויים</div>
-            <p>עבור משתנים בלתי־תלויים, <strong>השונויות מתחברות</strong> — גם בחיבור וגם בחיסור:</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q3 - now: combination of two normals (sum/difference), different task -->
+<h2>15.3 · צירוף וקיזוז משתנים נורמליים <span class="q-points">6 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>מפעל מייצר קופסאות. משקל הקופסה הריקה מתפלג $C \sim N(200, 6)$ גרם, ומשקל התכולה מתפלג $T \sim N(800, 8)$ גרם, באופן בלתי־תלוי.</p>
+<p><strong>סעיף א׳:</strong> מהי התוחלת ומהי סטיית התקן של המשקל הכולל $W = C + T$?</p>
+<p><strong>סעיף ב׳:</strong> בקרת איכות מודדת את ההפרש $D = T - C$ בין התכולה לקופסה. מהי סטיית התקן של $D$?</p>
+<p><strong>סעיף ג׳:</strong> נכון או לא נכון — סטיית התקן של הסכום קטנה מסכום סטיות התקן של שני הרכיבים.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">הכלל · שונות של סכום משתנים בלתי־תלויים</div>
+<p>עבור משתנים בלתי־תלויים, <strong>השונויות מתחברות</strong> — גם בחיבור וגם בחיסור:</p>
             $$\text{Var}(C + T) = \text{Var}(C) + \text{Var}(T) \qquad \text{Var}(T - C) = \text{Var}(T) + \text{Var}(C)$$
             <p>סטיות התקן <em>לא</em> מתחברות ישירות — צריך לעבור דרך השונות.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף א׳ · הסכום</div>
+<p>תוחלת: $\mu_W = 200 + 800 = 1000$ גרם.</p>
+<p>שונות: $\sigma_W^2 = 6^2 + 8^2 = 36 + 64 = 100$, ולכן $\sigma_W = \sqrt{100} = 10$ גרם.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · ההפרש</div>
+<p>גם בחיסור השונויות מתחברות: $\sigma_D^2 = 8^2 + 6^2 = 100$, ולכן $\sigma_D = 10$ גרם. זהה לסכום!</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳</div>
+<p><strong>נכון.</strong> סכום סטיות התקן הוא $6 + 8 = 14$, אבל סטיית התקן של הסכום היא $\sqrt{36+64}=10 &lt; 14$. זה תמיד כך — שונות מתחברת אבל שורש של סכום קטן מסכום השורשים.</p>
+</div>
+<div class="final-answer">
+            א׳: $\mu = 1000$, $\sigma = 10$.  ·  ב׳: $\sigma_D = 10$.  ·  ג׳: נכון ($10 &lt; 14$).
           </div>
-          <div class="step">
-            <div class="step-label">סעיף א׳ · הסכום</div>
-            <p>תוחלת: $\mu_W = 200 + 800 = 1000$ גרם.</p>
-            <p>שונות: $\sigma_W^2 = 6^2 + 8^2 = 36 + 64 = 100$, ולכן $\sigma_W = \sqrt{100} = 10$ גרם.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · ההפרש</div>
-            <p>גם בחיסור השונויות מתחברות: $\sigma_D^2 = 8^2 + 6^2 = 100$, ולכן $\sigma_D = 10$ גרם. זהה לסכום!</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳</div>
-            <p><strong>נכון.</strong> סכום סטיות התקן הוא $6 + 8 = 14$, אבל סטיית התקן של הסכום היא $\sqrt{36+64}=10 < 14$. זה תמיד כך — שונות מתחברת אבל שורש של סכום קטן מסכום השורשים.</p>
-          </div>
-          <div class="final-answer">
-            א׳: $\mu = 1000$, $\sigma = 10$. &nbsp;·&nbsp; ב׳: $\sigma_D = 10$. &nbsp;·&nbsp; ג׳: נכון ($10 < 14$).
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q4 - now: GIVEN a sample size, work backwards to find achievable width/confidence -->
-  <h2>15.4 · רווח סמך — עבודה לאחור <span class="q-points">7 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>חוקר כבר אסף מדגם של <strong>64</strong> תצפיות ממשתנה שסטיית התקן שלו ידועה: $\sigma = 12$.</p>
-      <p><strong>סעיף א׳:</strong> מהו רוחב רווח הסמך שהוא יכול לבנות ברמת ביטחון 95%?</p>
-      <p><strong>סעיף ב׳:</strong> החוקר רוצה לצמצם את הרוחב בחצי. בכמה עליו להגדיל את המדגם?</p>
-      <p><strong>סעיף ג׳:</strong> חברו רוצה רוחב זהה לזה של סעיף א׳, אבל ברמת ביטחון 99%. האם יספיקו לו 64 תצפיות? הסבירו בלי לחשב את המספר המדויק.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · חישוב הרוחב</div>
-            <p>רוחב $= 2 \cdot Z(0.975) \cdot \frac{\sigma}{\sqrt{N}}$. עם $Z(0.975) = 1.96$:</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q4 - now: GIVEN a sample size, work backwards to find achievable width/confidence -->
+<h2>15.4 · רווח סמך — עבודה לאחור <span class="q-points">7 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>חוקר כבר אסף מדגם של <strong>64</strong> תצפיות ממשתנה שסטיית התקן שלו ידועה: $\sigma = 12$.</p>
+<p><strong>סעיף א׳:</strong> מהו רוחב רווח הסמך שהוא יכול לבנות ברמת ביטחון 95%?</p>
+<p><strong>סעיף ב׳:</strong> החוקר רוצה לצמצם את הרוחב בחצי. בכמה עליו להגדיל את המדגם?</p>
+<p><strong>סעיף ג׳:</strong> חברו רוצה רוחב זהה לזה של סעיף א׳, אבל ברמת ביטחון 99%. האם יספיקו לו 64 תצפיות? הסבירו בלי לחשב את המספר המדויק.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · חישוב הרוחב</div>
+<p>רוחב $= 2 \cdot Z(0.975) \cdot \frac{\sigma}{\sqrt{N}}$. עם $Z(0.975) = 1.96$:</p>
             $$\text{width} = 2 \cdot 1.96 \cdot \frac{12}{\sqrt{64}} = 2 \cdot 1.96 \cdot \frac{12}{8} = 2 \cdot 1.96 \cdot 1.5 = 5.88$$
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · חצי רוחב</div>
-            <p>הרוחב פרופורציוני ל־$1/\sqrt{N}$. כדי לחצות את הרוחב צריך להכפיל את $\sqrt{N}$ פי 2, כלומר להכפיל את $N$ פי <strong>4</strong>.</p>
-            <p>מ־64 ל־<strong>256</strong> תצפיות.</p>
+<div class="step">
+<div class="step-label">סעיף ב׳ · חצי רוחב</div>
+<p>הרוחב פרופורציוני ל־$1/\sqrt{N}$. כדי לחצות את הרוחב צריך להכפיל את $\sqrt{N}$ פי 2, כלומר להכפיל את $N$ פי <strong>4</strong>.</p>
+<p>מ־64 ל־<strong>256</strong> תצפיות.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · אותו רוחב, ביטחון גבוה יותר</div>
+<p><strong>לא יספיקו 64.</strong> ביטחון 99% דורש $Z(0.995) = 2.58$, גדול מ־1.96. עם אותם $\sigma$ ו־$N$, ה־$Z$ הגדול יותר יגדיל את הרוחב. כדי לשמור על הרוחב הקטן, החבר חייב מדגם גדול יותר מ־64 שיפצה על ה־$Z$ הגדול.</p>
+</div>
+<div class="final-answer">
+            א׳: רוחב $= 5.88$.  ·  ב׳: פי 4 (מ־64 ל־256).  ·  ג׳: לא, צריך מדגם גדול יותר.
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · אותו רוחב, ביטחון גבוה יותר</div>
-            <p><strong>לא יספיקו 64.</strong> ביטחון 99% דורש $Z(0.995) = 2.58$, גדול מ־1.96. עם אותם $\sigma$ ו־$N$, ה־$Z$ הגדול יותר יגדיל את הרוחב. כדי לשמור על הרוחב הקטן, החבר חייב מדגם גדול יותר מ־64 שיפצה על ה־$Z$ הגדול.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q5 - graph, but different scenario: paired before/after CIs -->
+<h2>15.5 · פירוש רווחי סמך מגרף <span class="q-points">7 נקודות</span> <span class="graph-tag">גרף</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>מודדים את זמן הריצה (בשניות) של שתי גרסאות תוכנה. לכל גרסה נבנה רווח סמך של 95% לזמן הריצה הממוצע, מתוך מדגמים גדולים:</p>
+<div class="figure">
+<svg viewbox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+<g fill="#44403c" font-family="JetBrains Mono" font-size="10" text-anchor="middle">
+<text x="90" y="180">2.0</text>
+<text x="190" y="180">2.5</text>
+<text x="290" y="180">3.0</text>
+<text x="390" y="180">3.5</text>
+<text x="460" y="180">4.0</text>
+</g>
+<line stroke="#1c1917" stroke-width="1.5" x1="70" x2="470" y1="160" y2="160"></line>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" x="270" y="197">זמן ריצה ממוצע (שניות)</text>
+<text fill="#1d4ed8" font-family="Assistant" font-size="13" font-weight="700" x="30" y="65">גרסה A</text>
+<line stroke="#1d4ed8" stroke-width="2" x1="150" x2="330" y1="60" y2="60"></line>
+<line stroke="#1d4ed8" stroke-width="2" x1="150" x2="150" y1="53" y2="67"></line>
+<line stroke="#1d4ed8" stroke-width="2" x1="330" x2="330" y1="53" y2="67"></line>
+<circle cx="240" cy="60" fill="#1d4ed8" r="4"></circle>
+<text fill="#059669" font-family="Assistant" font-size="13" font-weight="700" x="30" y="120">גרסה B</text>
+<line stroke="#059669" stroke-width="2" x1="350" x2="430" y1="115" y2="115"></line>
+<line stroke="#059669" stroke-width="2" x1="350" x2="350" y1="108" y2="122"></line>
+<line stroke="#059669" stroke-width="2" x1="430" x2="430" y1="108" y2="122"></line>
+<circle cx="390" cy="115" fill="#059669" r="4"></circle>
+</svg>
+<div class="cap">רווחי סמך של 95% לזמן הריצה הממוצע. גרסה A: בערך [2.4, 3.3]. גרסה B: בערך [3.25, 3.65].</div>
+</div>
+<p><strong>סעיף א׳:</strong> איזו גרסה מהירה יותר בממוצע? עד כמה אפשר לסמוך על המסקנה?</p>
+<p><strong>סעיף ב׳:</strong> הרווח של גרסה A רחב יותר מזה של B. מה זה מרמז על המדגמים?</p>
+<p><strong>סעיף ג׳:</strong> הרווחים חופפים מעט (סביב 3.25-3.3). מה המשמעות לגבי ההשוואה?</p>
+<p><strong>סעיף ד׳:</strong> נכון או לא נכון — מכיוון שהרווחים חופפים, ההפרש בזמני הריצה בוודאי אינו מובהק סטטיסטית.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · מי מהיר יותר</div>
+<p><strong>גרסה A מהירה יותר</strong> — מרכזה סביב 2.85 שניות מול 3.45 של B. רוב הרווח של A נמצא משמאל (זמנים נמוכים) לרווח של B.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · הרוחב הגדול של A</div>
+<p>רוחב גדול יותר מרמז על <strong>מדגם קטן יותר</strong> עבור A (או שונות גדולה יותר בזמני הריצה שלה). הרוחב פרופורציוני ל־$\sigma/\sqrt{N}$.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · החפיפה</div>
+<p>החפיפה הקלה סביב 3.25-3.3 אומרת שיש <em>אזור ערכים</em> שבו התוחלת האמיתית של שתי הגרסאות עשויה להימצא. זה מחליש מעט את הביטחון שהן באמת שונות, אבל לא שולל אותו.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ד׳ · חפיפה ומובהקות</div>
+<p><strong>לא נכון.</strong> זו טעות נפוצה. חפיפה קלה של רווחי סמך <em>אינה</em> מוכיחה שההפרש לא מובהק. מבחן מובהקות פורמלי להפרש (למשל רווח סמך להפרש עצמו) יכול עדיין להראות מובהקות גם כשהרווחים הבודדים חופפים מעט.</p>
+</div>
+<div class="final-answer">
+            א׳: A מהירה יותר.  ·  ב׳: מדגם קטן יותר של A.  ·  ג׳: מחליש מעט את הביטחון.  ·  ד׳: לא נכון.
           </div>
-          <div class="final-answer">
-            א׳: רוחב $= 5.88$. &nbsp;·&nbsp; ב׳: פי 4 (מ־64 ל־256). &nbsp;·&nbsp; ג׳: לא, צריך מדגם גדול יותר.
+</div>
+</div>
+</div>
+</div>
+<!-- Q6 - now: interpret a SCALED regression, decide which var matters most, plus a prediction -->
+<h2>15.6 · פירוש רגרסיה מתוקננת <span class="q-points">10 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>מודל רגרסיה מנבא ציון שביעות רצון מדירה. הפעם <strong>בוצע <span class="gt" data-tip="הבאת כל המשתנים לסדר גודל דומה, כדי שאף אחד לא ישתלט על המרחק." tabindex="0">feature scaling</span></strong> (תקנון) על כל המשתנים, כך שהמקדמים ניתנים להשוואה. הפלט:</p>
+<table style="font-family:var(--mono); font-size:13px;">
+<tr><th></th><th class="num">coef (מתוקנן)</th><th class="num">P&gt;|t|</th></tr>
+<tr><td><strong>שטח</strong></td><td class="num highlight">0.71</td><td class="num">0.000</td></tr>
+<tr><td><strong>מספר חדרים</strong></td><td class="num">0.62</td><td class="num">0.002</td></tr>
+<tr><td><strong>גיל הבניין</strong></td><td class="num">-0.34</td><td class="num">0.011</td></tr>
+<tr><td><strong>מרחק מהמרכז</strong></td><td class="num">-0.28</td><td class="num">0.020</td></tr>
+</table>
+<p>$R^2 = 0.79$.</p>
+<p><strong>סעיף א׳:</strong> לאיזה משתנה ההשפעה החזקה ביותר על שביעות הרצון? הפעם אפשר לענות בוודאות — למה?</p>
+<p><strong>סעיף ב׳:</strong> מה המשמעות של הסימן השלילי במקדם ״גיל הבניין״?</p>
+<p><strong>סעיף ג׳:</strong> נכון או לא נכון — מכיוון שכל ארבעת המקדמים מובהקים (p&lt;0.05), אין <span class="gt" data-tip="משתנים מסבירים שקשורים מאוד זה לזה, ולכן המקדמים שלהם לא יציבים." tabindex="0">multi-collinearity</span> במודל.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · המשתנה החזק ביותר</div>
+<p><strong>שטח</strong>, עם מקדם מתוקנן 0.71 (הגדול ביותר בערכו המוחלט). <strong>הפעם אפשר לענות בוודאות</strong> כי בוצע feature scaling — כל המשתנים באותה סקאלה, ולכן גודל המקדם משקף ישירות את עוצמת ההשפעה. זו בדיוק ההבחנה מהשאלה במועד א׳, שם לא בוצע scaling ולכן לא ניתן היה לענות.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · הסימן השלילי</div>
+<p>ככל שגיל הבניין <em>עולה</em>, שביעות הרצון <em>יורדת</em>. קשר הפוך — בניינים ישנים יותר מקבלים ציון נמוך יותר, כשכל שאר המשתנים קבועים.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · מובהקות ו־collinearity</div>
+<p><strong>לא נכון (לא ניתן להסיק זאת).</strong> מובהקות של כל המקדמים היא <em>אינדיקציה</em> לכך שכנראה אין collinearity חמור, אבל לא הוכחה. multi-collinearity מתון יכול להתקיים גם כשכל המשתנים מובהקים. הכלי הישיר לבדיקה הוא מטריצת המתאם או VIF, לא רק ה־p-values.</p>
+</div>
+<div class="final-answer">
+            א׳: שטח (מקדם 0.71, ואפשר להשוות כי יש scaling).  ·  ב׳: קשר הפוך — בניין ישן יותר, שביעות רצון נמוכה יותר.  ·  ג׳: לא נכון.
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q5 - graph, but different scenario: paired before/after CIs -->
-  <h2>15.5 · פירוש רווחי סמך מגרף <span class="q-points">7 נקודות</span> <span class="graph-tag">גרף</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>מודדים את זמן הריצה (בשניות) של שתי גרסאות תוכנה. לכל גרסה נבנה רווח סמך של 95% לזמן הריצה הממוצע, מתוך מדגמים גדולים:</p>
-
-      <div class="figure">
-        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
-          <g font-family="JetBrains Mono" font-size="10" fill="#44403c" text-anchor="middle">
-            <text x="90" y="180">2.0</text>
-            <text x="190" y="180">2.5</text>
-            <text x="290" y="180">3.0</text>
-            <text x="390" y="180">3.5</text>
-            <text x="460" y="180">4.0</text>
-          </g>
-          <line x1="70" y1="160" x2="470" y2="160" stroke="#1c1917" stroke-width="1.5"/>
-          <text x="270" y="197" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917">זמן ריצה ממוצע (שניות)</text>
-
-          <text x="30" y="65" font-family="Assistant" font-size="13" font-weight="700" fill="#1d4ed8">גרסה A</text>
-          <line x1="150" y1="60" x2="330" y2="60" stroke="#1d4ed8" stroke-width="2"/>
-          <line x1="150" y1="53" x2="150" y2="67" stroke="#1d4ed8" stroke-width="2"/>
-          <line x1="330" y1="53" x2="330" y2="67" stroke="#1d4ed8" stroke-width="2"/>
-          <circle cx="240" cy="60" r="4" fill="#1d4ed8"/>
-
-          <text x="30" y="120" font-family="Assistant" font-size="13" font-weight="700" fill="#059669">גרסה B</text>
-          <line x1="350" y1="115" x2="430" y2="115" stroke="#059669" stroke-width="2"/>
-          <line x1="350" y1="108" x2="350" y2="122" stroke="#059669" stroke-width="2"/>
-          <line x1="430" y1="108" x2="430" y2="122" stroke="#059669" stroke-width="2"/>
-          <circle cx="390" cy="115" r="4" fill="#059669"/>
-        </svg>
-        <div class="cap">רווחי סמך של 95% לזמן הריצה הממוצע. גרסה A: בערך [2.4, 3.3]. גרסה B: בערך [3.25, 3.65].</div>
-      </div>
-
-      <p><strong>סעיף א׳:</strong> איזו גרסה מהירה יותר בממוצע? עד כמה אפשר לסמוך על המסקנה?</p>
-      <p><strong>סעיף ב׳:</strong> הרווח של גרסה A רחב יותר מזה של B. מה זה מרמז על המדגמים?</p>
-      <p><strong>סעיף ג׳:</strong> הרווחים חופפים מעט (סביב 3.25-3.3). מה המשמעות לגבי ההשוואה?</p>
-      <p><strong>סעיף ד׳:</strong> נכון או לא נכון — מכיוון שהרווחים חופפים, ההפרש בזמני הריצה בוודאי אינו מובהק סטטיסטית.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · מי מהיר יותר</div>
-            <p><strong>גרסה A מהירה יותר</strong> — מרכזה סביב 2.85 שניות מול 3.45 של B. רוב הרווח של A נמצא משמאל (זמנים נמוכים) לרווח של B.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q7 - now: KNN with a worked distance table + tie-breaking, different task -->
+<h2>15.7 · KNN — חישוב שכנים והשפעת סקאלה <span class="q-points">10 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>מסווג KNN עם $K = 3$ מנבא אישור הלוואה. שני מאפיינים: <strong>הכנסה חודשית</strong> (בש״ח) ו־<strong>ותק שנים</strong>. נתוני האימון:</p>
+<table style="font-family:var(--mono); font-size:13px;">
+<tr><th>נקודה</th><th class="num">הכנסה</th><th class="num">ותק</th><th>תווית</th></tr>
+<tr><td>P1</td><td class="num">12000</td><td class="num">8</td><td>מאושר</td></tr>
+<tr><td>P2</td><td class="num">12300</td><td class="num">1</td><td>נדחה</td></tr>
+<tr><td>P3</td><td class="num">11500</td><td class="num">9</td><td>מאושר</td></tr>
+</table>
+<p>מבקש חדש: הכנסה 12250, ותק 8.</p>
+<p><strong>סעיף א׳:</strong> חשבו את המרחק האוקלידי מהמבקש לכל נקודה <em>בלי</em> תקנון. מי השכן הקרוב ביותר?</p>
+<p><strong>סעיף ב׳:</strong> עכשיו תקננו כל מאפיין ל־[0,1] (min-max) וחשבו שוב. האם השכן הקרוב השתנה?</p>
+<p><strong>סעיף ג׳:</strong> מה המסקנה לגבי חשיבות ה־feature scaling ב־KNN?</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · מרחק ללא תקנון</div>
+<p>המרחק נשלט כמעט לגמרי על ידי ההכנסה, כי הסקאלה שלה גדולה פי אלפים מהוותק:</p>
+<table style="font-size:12px;">
+<tr><th>נקודה</th><th>חישוב</th><th class="num">מרחק</th></tr>
+<tr><td>P1</td><td>$\sqrt{250^2 + 0^2}$</td><td class="num">250</td></tr>
+<tr><td>P2</td><td>$\sqrt{50^2 + 7^2}$</td><td class="num">50.5</td></tr>
+<tr><td>P3</td><td>$\sqrt{750^2 + 1^2}$</td><td class="num">750</td></tr>
+</table>
+<p>השכן הקרוב ביותר הוא <strong>P2 (נדחה)</strong> — למרות שהוותק שלו (1) רחוק מאוד מהמבקש (8).</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · מרחק לאחר תקנון</div>
+<p>טווח הכנסה: [11500, 12300], טווח ותק: [1, 9]. המבקש המתוקנן: הכנסה $\frac{12250-11500}{800}=0.94$, ותק $\frac{8-1}{8}=0.88$.</p>
+<table style="font-size:12px;">
+<tr><th>נקודה</th><th>מתוקנן</th><th class="num">מרחק</th></tr>
+<tr><td>P1</td><td>(0.63, 0.88)</td><td class="num">0.31</td></tr>
+<tr><td>P2</td><td>(1.0, 0.0)</td><td class="num">0.88</td></tr>
+<tr><td>P3</td><td>(0.0, 1.0)</td><td class="num">0.95</td></tr>
+</table>
+<p>עכשיו השכן הקרוב ביותר הוא <strong>P1 (מאושר)</strong> — התוצאה התהפכה!</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · המסקנה</div>
+<p>בלי תקנון, ההכנסה ״בלעה״ לחלוטין את הוותק, וקיבלנו סיווג ״נדחה״ על בסיס מאפיין אחד בלבד. אחרי תקנון, שני המאפיינים תורמים באופן מאוזן, והמבקש (הכנסה גבוהה + ותק גבוה) מסווג נכון כ״מאושר״.</p>
+<p><strong>feature scaling הוא קריטי ב־KNN</strong> — הוא יכול לשנות את הסיווג לגמרי, לא רק לשפר דיוק שולית.</p>
+</div>
+<div class="final-answer">
+            א׳: P2 (נדחה).  ·  ב׳: כן, השתנה ל־P1 (מאושר).  ·  ג׳: scaling יכול להפוך את הסיווג.
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · הרוחב הגדול של A</div>
-            <p>רוחב גדול יותר מרמז על <strong>מדגם קטן יותר</strong> עבור A (או שונות גדולה יותר בזמני הריצה שלה). הרוחב פרופורציוני ל־$\sigma/\sqrt{N}$.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q8 - now: identify the confound / direction, different framing -->
+<h2>15.8 · זיהוי משתנה מבלבל <span class="q-points">3 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>עיתון מדווח: ״מחקר מצא מתאם חיובי חזק בין <strong>מספר שעות שילדים מבלים בחוגי העשרה</strong> לבין <strong>הישגיהם הלימודיים</strong>. המסקנה: חוגי העשרה משפרים הישגים.״</p>
+<p><strong>סעיף א׳:</strong> מהו הכשל הלוגי במסקנה?</p>
+<p><strong>סעיף ב׳:</strong> הציעו משתנה מבלבל (confounder) אחד שיכול להסביר את המתאם בלי קשר סיבתי ישיר.</p>
+<p><strong>סעיף ג׳:</strong> איזה סוג ניסוי היה נדרש כדי לבסס קשר סיבתי אמיתי?</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · הכשל</div>
+<p>הכשל הקלאסי: <strong>מתאם אינו סיבתיות</strong>. העובדה ששני משתנים עולים יחד לא מוכיחה שאחד גורם לשני. ייתכן גורם שלישי שמשפיע על שניהם.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · משתנה מבלבל</div>
+<p>דוגמאות טובות:</p>
+<ul>
+<li><strong>מצב סוציו־אקונומי של המשפחה</strong> — משפחות מבוססות יכולות לממן גם חוגים <em>וגם</em> ספרים, שיעורים פרטיים וסביבה לימודית תומכת. הכסף מסביר את שני המשתנים.</li>
+<li><strong>מעורבות ההורים</strong> — הורים מעורבים רושמים לחוגים וגם עוזרים בשיעורי הבית.</li>
+</ul>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · הניסוי הנדרש</div>
+<p><strong>ניסוי מבוקר אקראי</strong> (randomized controlled trial). מקצים ילדים <em>אקראית</em> לקבוצת חוגים ולקבוצת ביקורת, כך שהמשתנים המבלבלים מתפזרים באופן שווה בין הקבוצות. רק הקצאה אקראית מנתקת את הקשר בין החוגים למשתנים המבלבלים ומאפשרת מסקנה סיבתית.</p>
+</div>
+<div class="final-answer">
+            א׳: מתאם ≠ סיבתיות.  ·  ב׳: מצב סוציו־אקונומי / מעורבות הורים.  ·  ג׳: ניסוי מבוקר אקראי.
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · החפיפה</div>
-            <p>החפיפה הקלה סביב 3.25-3.3 אומרת שיש <em>אזור ערכים</em> שבו התוחלת האמיתית של שתי הגרסאות עשויה להימצא. זה מחליש מעט את הביטחון שהן באמת שונות, אבל לא שולל אותו.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ד׳ · חפיפה ומובהקות</div>
-            <p><strong>לא נכון.</strong> זו טעות נפוצה. חפיפה קלה של רווחי סמך <em>אינה</em> מוכיחה שההפרש לא מובהק. מבחן מובהקות פורמלי להפרש (למשל רווח סמך להפרש עצמו) יכול עדיין להראות מובהקות גם כשהרווחים הבודדים חופפים מעט.</p>
-          </div>
-          <div class="final-answer">
-            א׳: A מהירה יותר. &nbsp;·&nbsp; ב׳: מדגם קטן יותר של A. &nbsp;·&nbsp; ג׳: מחליש מעט את הביטחון. &nbsp;·&nbsp; ד׳: לא נכון.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q6 - now: interpret a SCALED regression, decide which var matters most, plus a prediction -->
-  <h2>15.6 · פירוש רגרסיה מתוקננת <span class="q-points">10 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>מודל רגרסיה מנבא ציון שביעות רצון מדירה. הפעם <strong>בוצע feature scaling</strong> (תקנון) על כל המשתנים, כך שהמקדמים ניתנים להשוואה. הפלט:</p>
-      <table style="font-family:var(--mono); font-size:13px;">
-        <tr><th></th><th class="num">coef (מתוקנן)</th><th class="num">P&gt;|t|</th></tr>
-        <tr><td><strong>שטח</strong></td><td class="num highlight">0.71</td><td class="num">0.000</td></tr>
-        <tr><td><strong>מספר חדרים</strong></td><td class="num">0.62</td><td class="num">0.002</td></tr>
-        <tr><td><strong>גיל הבניין</strong></td><td class="num">-0.34</td><td class="num">0.011</td></tr>
-        <tr><td><strong>מרחק מהמרכז</strong></td><td class="num">-0.28</td><td class="num">0.020</td></tr>
-      </table>
-      <p>$R^2 = 0.79$.</p>
-      <p><strong>סעיף א׳:</strong> לאיזה משתנה ההשפעה החזקה ביותר על שביעות הרצון? הפעם אפשר לענות בוודאות — למה?</p>
-      <p><strong>סעיף ב׳:</strong> מה המשמעות של הסימן השלילי במקדם ״גיל הבניין״?</p>
-      <p><strong>סעיף ג׳:</strong> נכון או לא נכון — מכיוון שכל ארבעת המקדמים מובהקים (p&lt;0.05), אין multi-collinearity במודל.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · המשתנה החזק ביותר</div>
-            <p><strong>שטח</strong>, עם מקדם מתוקנן 0.71 (הגדול ביותר בערכו המוחלט). <strong>הפעם אפשר לענות בוודאות</strong> כי בוצע feature scaling — כל המשתנים באותה סקאלה, ולכן גודל המקדם משקף ישירות את עוצמת ההשפעה. זו בדיוק ההבחנה מהשאלה במועד א׳, שם לא בוצע scaling ולכן לא ניתן היה לענות.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · הסימן השלילי</div>
-            <p>ככל שגיל הבניין <em>עולה</em>, שביעות הרצון <em>יורדת</em>. קשר הפוך — בניינים ישנים יותר מקבלים ציון נמוך יותר, כשכל שאר המשתנים קבועים.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · מובהקות ו־collinearity</div>
-            <p><strong>לא נכון (לא ניתן להסיק זאת).</strong> מובהקות של כל המקדמים היא <em>אינדיקציה</em> לכך שכנראה אין collinearity חמור, אבל לא הוכחה. multi-collinearity מתון יכול להתקיים גם כשכל המשתנים מובהקים. הכלי הישיר לבדיקה הוא מטריצת המתאם או VIF, לא רק ה־p-values.</p>
-          </div>
-          <div class="final-answer">
-            א׳: שטח (מקדם 0.71, ואפשר להשוות כי יש scaling). &nbsp;·&nbsp; ב׳: קשר הפוך — בניין ישן יותר, שביעות רצון נמוכה יותר. &nbsp;·&nbsp; ג׳: לא נכון.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q7 - now: KNN with a worked distance table + tie-breaking, different task -->
-  <h2>15.7 · KNN — חישוב שכנים והשפעת סקאלה <span class="q-points">10 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>מסווג KNN עם $K = 3$ מנבא אישור הלוואה. שני מאפיינים: <strong>הכנסה חודשית</strong> (בש״ח) ו־<strong>ותק שנים</strong>. נתוני האימון:</p>
-      <table style="font-family:var(--mono); font-size:13px;">
-        <tr><th>נקודה</th><th class="num">הכנסה</th><th class="num">ותק</th><th>תווית</th></tr>
-        <tr><td>P1</td><td class="num">12000</td><td class="num">8</td><td>מאושר</td></tr>
-        <tr><td>P2</td><td class="num">12300</td><td class="num">1</td><td>נדחה</td></tr>
-        <tr><td>P3</td><td class="num">11500</td><td class="num">9</td><td>מאושר</td></tr>
-      </table>
-      <p>מבקש חדש: הכנסה 12250, ותק 8.</p>
-      <p><strong>סעיף א׳:</strong> חשבו את המרחק האוקלידי מהמבקש לכל נקודה <em>בלי</em> תקנון. מי השכן הקרוב ביותר?</p>
-      <p><strong>סעיף ב׳:</strong> עכשיו תקננו כל מאפיין ל־[0,1] (min-max) וחשבו שוב. האם השכן הקרוב השתנה?</p>
-      <p><strong>סעיף ג׳:</strong> מה המסקנה לגבי חשיבות ה־feature scaling ב־KNN?</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · מרחק ללא תקנון</div>
-            <p>המרחק נשלט כמעט לגמרי על ידי ההכנסה, כי הסקאלה שלה גדולה פי אלפים מהוותק:</p>
-            <table style="font-size:12px;">
-              <tr><th>נקודה</th><th>חישוב</th><th class="num">מרחק</th></tr>
-              <tr><td>P1</td><td>$\sqrt{250^2 + 0^2}$</td><td class="num">250</td></tr>
-              <tr><td>P2</td><td>$\sqrt{50^2 + 7^2}$</td><td class="num">50.5</td></tr>
-              <tr><td>P3</td><td>$\sqrt{750^2 + 1^2}$</td><td class="num">750</td></tr>
-            </table>
-            <p>השכן הקרוב ביותר הוא <strong>P2 (נדחה)</strong> — למרות שהוותק שלו (1) רחוק מאוד מהמבקש (8).</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · מרחק לאחר תקנון</div>
-            <p>טווח הכנסה: [11500, 12300], טווח ותק: [1, 9]. המבקש המתוקנן: הכנסה $\frac{12250-11500}{800}=0.94$, ותק $\frac{8-1}{8}=0.88$.</p>
-            <table style="font-size:12px;">
-              <tr><th>נקודה</th><th>מתוקנן</th><th class="num">מרחק</th></tr>
-              <tr><td>P1</td><td>(0.63, 0.88)</td><td class="num">0.31</td></tr>
-              <tr><td>P2</td><td>(1.0, 0.0)</td><td class="num">0.88</td></tr>
-              <tr><td>P3</td><td>(0.0, 1.0)</td><td class="num">0.95</td></tr>
-            </table>
-            <p>עכשיו השכן הקרוב ביותר הוא <strong>P1 (מאושר)</strong> — התוצאה התהפכה!</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · המסקנה</div>
-            <p>בלי תקנון, ההכנסה ״בלעה״ לחלוטין את הוותק, וקיבלנו סיווג ״נדחה״ על בסיס מאפיין אחד בלבד. אחרי תקנון, שני המאפיינים תורמים באופן מאוזן, והמבקש (הכנסה גבוהה + ותק גבוה) מסווג נכון כ״מאושר״.</p>
-            <p><strong>feature scaling הוא קריטי ב־KNN</strong> — הוא יכול לשנות את הסיווג לגמרי, לא רק לשפר דיוק שולית.</p>
-          </div>
-          <div class="final-answer">
-            א׳: P2 (נדחה). &nbsp;·&nbsp; ב׳: כן, השתנה ל־P1 (מאושר). &nbsp;·&nbsp; ג׳: scaling יכול להפוך את הסיווג.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q8 - now: identify the confound / direction, different framing -->
-  <h2>15.8 · זיהוי משתנה מבלבל <span class="q-points">3 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>עיתון מדווח: ״מחקר מצא מתאם חיובי חזק בין <strong>מספר שעות שילדים מבלים בחוגי העשרה</strong> לבין <strong>הישגיהם הלימודיים</strong>. המסקנה: חוגי העשרה משפרים הישגים.״</p>
-      <p><strong>סעיף א׳:</strong> מהו הכשל הלוגי במסקנה?</p>
-      <p><strong>סעיף ב׳:</strong> הציעו משתנה מבלבל (confounder) אחד שיכול להסביר את המתאם בלי קשר סיבתי ישיר.</p>
-      <p><strong>סעיף ג׳:</strong> איזה סוג ניסוי היה נדרש כדי לבסס קשר סיבתי אמיתי?</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · הכשל</div>
-            <p>הכשל הקלאסי: <strong>מתאם אינו סיבתיות</strong>. העובדה ששני משתנים עולים יחד לא מוכיחה שאחד גורם לשני. ייתכן גורם שלישי שמשפיע על שניהם.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · משתנה מבלבל</div>
-            <p>דוגמאות טובות:</p>
-            <ul>
-              <li><strong>מצב סוציו־אקונומי של המשפחה</strong> — משפחות מבוססות יכולות לממן גם חוגים <em>וגם</em> ספרים, שיעורים פרטיים וסביבה לימודית תומכת. הכסף מסביר את שני המשתנים.</li>
-              <li><strong>מעורבות ההורים</strong> — הורים מעורבים רושמים לחוגים וגם עוזרים בשיעורי הבית.</li>
-            </ul>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · הניסוי הנדרש</div>
-            <p><strong>ניסוי מבוקר אקראי</strong> (randomized controlled trial). מקצים ילדים <em>אקראית</em> לקבוצת חוגים ולקבוצת ביקורת, כך שהמשתנים המבלבלים מתפזרים באופן שווה בין הקבוצות. רק הקצאה אקראית מנתקת את הקשר בין החוגים למשתנים המבלבלים ומאפשרת מסקנה סיבתית.</p>
-          </div>
-          <div class="final-answer">
-            א׳: מתאם ≠ סיבתיות. &nbsp;·&nbsp; ב׳: מצב סוציו־אקונומי / מעורבות הורים. &nbsp;·&nbsp; ג׳: ניסוי מבוקר אקראי.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q9 - now: design constraints, count params, different task -->
-  <h2>15.9 · תכנון רשת וספירת פרמטרים <span class="q-points">14 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>רשת <span class="term">feed-forward</span> לסיווג ל־5 מחלקות: קלט 10 → שכבה חבויה 6 → שכבה חבויה 4 → פלט 5.</p>
-      <p><strong>סעיף א׳:</strong> כמה שכבות יש ברשת לפי הקונבנציה של הקורס? (רמז — סופרים כל שכבה כולל קלט)</p>
-      <p><strong>סעיף ב׳:</strong> חשבו את מספר המשקלים (weights) בין שכבת הקלט לשכבה החבויה הראשונה, בלי הטיות (bias).</p>
-      <p><strong>סעיף ג׳:</strong> איזו פונקציית אקטיבציה חייבת להיות בשכבת הפלט, ולמה?</p>
-      <p><strong>סעיף ד׳:</strong> חבר מציע להשתמש ב־ReLU בכל השכבות כולל הפלט. הסבירו מה יישבר בשני שלבים: (1) האם האימון ירוץ טכנית? (2) האם התוצאה תהיה שימושית?</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · ספירת שכבות</div>
-            <p>קלט + 2 חבויות + פלט = <strong>4 שכבות</strong>. שכבת הקלט נספרת למרות שאינה מבצעת חישוב — היא רק מזינה את הנתונים.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · ספירת משקלים</div>
-            <p>כל נוירון בשכבה החבויה הראשונה (6 נוירונים) מחובר לכל 10 נוירוני הקלט:</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q9 - now: design constraints, count params, different task -->
+<h2>15.9 · תכנון רשת וספירת פרמטרים <span class="q-points">14 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>רשת <span class="term">feed-forward</span> לסיווג ל־5 מחלקות: קלט 10 → שכבה חבויה 6 → שכבה חבויה 4 → פלט 5.</p>
+<p><strong>סעיף א׳:</strong> כמה שכבות יש ברשת לפי הקונבנציה של הקורס? (רמז — סופרים כל שכבה כולל קלט)</p>
+<p><strong>סעיף ב׳:</strong> חשבו את מספר המשקלים (weights) בין שכבת הקלט לשכבה החבויה הראשונה, בלי הטיות (bias).</p>
+<p><strong>סעיף ג׳:</strong> איזו פונקציית אקטיבציה חייבת להיות בשכבת הפלט, ולמה?</p>
+<p><strong>סעיף ד׳:</strong> חבר מציע להשתמש ב־ReLU בכל השכבות כולל הפלט. הסבירו מה יישבר בשני שלבים: (1) האם האימון ירוץ טכנית? (2) האם התוצאה תהיה שימושית?</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · ספירת שכבות</div>
+<p>קלט + 2 חבויות + פלט = <strong>4 שכבות</strong>. שכבת הקלט נספרת למרות שאינה מבצעת חישוב — היא רק מזינה את הנתונים.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · ספירת משקלים</div>
+<p>כל נוירון בשכבה החבויה הראשונה (6 נוירונים) מחובר לכל 10 נוירוני הקלט:</p>
             $$10 \times 6 = 60 \text{ משקלים}$$
             <p>(אם היו סופרים גם הטיות, היו מוסיפים 6 — נוירון אחד לכל נוירון חבוי.)</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · אקטיבציית הפלט</div>
+<p><strong>Softmax.</strong> יש 5 מחלקות, ואנחנו רוצים שהפלט יהיה התפלגות הסתברויות — 5 ערכים חיוביים שסכומם 1. רק softmax מבטיח זאת.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ד׳ · <span class="gt" data-tip="פונקציית הפעלה: מאפסת מספרים שליליים ומשאירה חיוביים כמו שהם." tabindex="0">ReLU</span> בפלט</div>
+<p><strong>(1) האם ירוץ טכנית?</strong> כן. ReLU גזירה (כמעט בכל מקום), אז <span class="gt" data-tip="מקטינים את ה-loss בצעדים קטנים נגד כיוון הנגזרת." tabindex="0">gradient descent</span> יעבוד ולא יקרוס.</p>
+<p><strong>(2) האם התוצאה שימושית?</strong> לא. פלטי ReLU אינם התפלגות — הם ערכים אי־שליליים ללא אילוץ שסכומם 1. אי אפשר לפרש אותם כהסתברויות, וה־cross-entropy <span class="gt" data-tip="מספר שמודד כמה המודל טועה. באימון מנסים להקטין אותו." tabindex="0">loss</span> יעבוד רע. המודל לא ילמד לסווג היטב.</p>
+</div>
+<div class="final-answer">
+            א׳: 4 שכבות.  ·  ב׳: 60 משקלים.  ·  ג׳: softmax (התפלגות הסתברויות).  ·  ד׳: ירוץ טכנית אבל לא שימושי.
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · אקטיבציית הפלט</div>
-            <p><strong>Softmax.</strong> יש 5 מחלקות, ואנחנו רוצים שהפלט יהיה התפלגות הסתברויות — 5 ערכים חיוביים שסכומם 1. רק softmax מבטיח זאת.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ד׳ · ReLU בפלט</div>
-            <p><strong>(1) האם ירוץ טכנית?</strong> כן. ReLU גזירה (כמעט בכל מקום), אז gradient descent יעבוד ולא יקרוס.</p>
-            <p><strong>(2) האם התוצאה שימושית?</strong> לא. פלטי ReLU אינם התפלגות — הם ערכים אי־שליליים ללא אילוץ שסכומם 1. אי אפשר לפרש אותם כהסתברויות, וה־cross-entropy loss יעבוד רע. המודל לא ילמד לסווג היטב.</p>
-          </div>
-          <div class="final-answer">
-            א׳: 4 שכבות. &nbsp;·&nbsp; ב׳: 60 משקלים. &nbsp;·&nbsp; ג׳: softmax (התפלגות הסתברויות). &nbsp;·&nbsp; ד׳: ירוץ טכנית אבל לא שימושי.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q10 - now: PURITY computation (not rand score), different metric -->
-  <h2>15.10 · חישוב Purity של clustering <span class="q-points">5 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>בוצע clustering על 10 תצפיות מתויגות, והתקבלו 3 אשכולות. הטבלה מראה את התוויות האמיתיות בכל אשכול:</p>
-      <table>
-        <tr><th>אשכול</th><th>תוויות אמיתיות של החברים</th><th class="num">גודל</th></tr>
-        <tr><td>C1</td><td>A, A, A, B</td><td class="num">4</td></tr>
-        <tr><td>C2</td><td>B, B, C</td><td class="num">3</td></tr>
-        <tr><td>C3</td><td>C, C, A</td><td class="num">3</td></tr>
-      </table>
-      <p><strong>סעיף א׳:</strong> חשבו את ה־<span class="term">purity</span> של ה־clustering.</p>
-      <p><strong>סעיף ב׳:</strong> מה היה ה־purity אילו כל תצפית היתה באשכול נפרד משלה (10 אשכולות)? מה זה מלמד על המדד?</p>
-      <p><strong>סעיף ג׳:</strong> נכון או לא נכון — purity של 1.0 מעיד תמיד על clustering מצוין.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">הנוסחה</div>
-            <p>$\text{Purity} = \frac{1}{N} \sum_{k} \max_j |C_k \cap T_j|$ — לכל אשכול לוקחים את התווית השכיחה ביותר, סוכמים, ומחלקים ב־$N$.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף א׳ · החישוב</div>
-            <ul>
-              <li>C1 = {A, A, A, B}: התווית השכיחה A, מופיעה 3 פעמים.</li>
-              <li>C2 = {B, B, C}: התווית השכיחה B, מופיעה 2 פעמים.</li>
-              <li>C3 = {C, C, A}: התווית השכיחה C, מופיעה 2 פעמים.</li>
-            </ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Q10 - now: PURITY computation (not rand score), different metric -->
+<h2>15.10 · חישוב Purity של clustering <span class="q-points">5 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>בוצע clustering על 10 תצפיות מתויגות, והתקבלו 3 אשכולות. הטבלה מראה את התוויות האמיתיות בכל אשכול:</p>
+<table>
+<tr><th>אשכול</th><th>תוויות אמיתיות של החברים</th><th class="num">גודל</th></tr>
+<tr><td>C1</td><td>A, A, A, B</td><td class="num">4</td></tr>
+<tr><td>C2</td><td>B, B, C</td><td class="num">3</td></tr>
+<tr><td>C3</td><td>C, C, A</td><td class="num">3</td></tr>
+</table>
+<p><strong>סעיף א׳:</strong> חשבו את ה־<span class="term">purity</span> של ה־clustering.</p>
+<p><strong>סעיף ב׳:</strong> מה היה ה־purity אילו כל תצפית היתה באשכול נפרד משלה (10 אשכולות)? מה זה מלמד על המדד?</p>
+<p><strong>סעיף ג׳:</strong> נכון או לא נכון — purity של 1.0 מעיד תמיד על clustering מצוין.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">הנוסחה</div>
+<p>$\text{Purity} = \frac{1}{N} \sum_{k} \max_j |C_k \cap T_j|$ — לכל אשכול לוקחים את התווית השכיחה ביותר, סוכמים, ומחלקים ב־$N$.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף א׳ · החישוב</div>
+<ul>
+<li>C1 = {A, A, A, B}: התווית השכיחה A, מופיעה 3 פעמים.</li>
+<li>C2 = {B, B, C}: התווית השכיחה B, מופיעה 2 פעמים.</li>
+<li>C3 = {C, C, A}: התווית השכיחה C, מופיעה 2 פעמים.</li>
+</ul>
             $$\text{Purity} = \frac{3 + 2 + 2}{10} = \frac{7}{10} = 0.7$$
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · 10 אשכולות נפרדים</div>
-            <p>אם כל תצפית באשכול משלה, כל אשכול ״טהור״ לחלוטין (תווית אחת בלבד), ולכן:</p>
+<div class="step">
+<div class="step-label">סעיף ב׳ · 10 אשכולות נפרדים</div>
+<p>אם כל תצפית באשכול משלה, כל אשכול ״טהור״ לחלוטין (תווית אחת בלבד), ולכן:</p>
             $$\text{Purity} = \frac{1 + 1 + \ldots + 1}{10} = \frac{10}{10} = 1.0$$
             <p>זה חושף את החולשה של המדד — purity <em>עולה</em> ככל שיש יותר אשכולות, ומגיע ל־1 בקיצון חסר התועלת של אשכול לכל נקודה.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳</div>
+<p><strong>לא נכון.</strong> כמו שראינו בסעיף ב׳, purity = 1.0 מתקבל גם כשמפצלים לאשכולות קטנטנים חסרי משמעות. לכן purity לבדו לא מספיק — צריך לשקול גם את מספר האשכולות, או להשתמש במדד משלים כמו <span class="gt" data-tip="מודד עד כמה שתי חלוקות לאשכולות מסכימות, לפי זוגות של נקודות." tabindex="0">Rand Index</span>.</p>
+</div>
+<div class="final-answer">
+            א׳: 0.7.  ·  ב׳: 1.0 — המדד מוטה לטובת הרבה אשכולות.  ·  ג׳: לא נכון.
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳</div>
-            <p><strong>לא נכון.</strong> כמו שראינו בסעיף ב׳, purity = 1.0 מתקבל גם כשמפצלים לאשכולות קטנטנים חסרי משמעות. לכן purity לבדו לא מספיק — צריך לשקול גם את מספר האשכולות, או להשתמש במדד משלים כמו Rand Index.</p>
-          </div>
-          <div class="final-answer">
-            א׳: 0.7. &nbsp;·&nbsp; ב׳: 1.0 — המדד מוטה לטובת הרבה אשכולות. &nbsp;·&nbsp; ג׳: לא נכון.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q11 - ROC curve: compute then draw -->
-  <h2>15.11 · חישוב ושרטוט ROC Curve <span class="q-points">10 נקודות</span> <span class="graph-tag">גרף</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>נתון קטע קוד הבונה <span class="term">ROC curve</span> עבור מסווג בינארי:</p>
-      <div class="code-label"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span><span class="name">roc_curve.py</span></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Q11 - ROC curve: compute then draw -->
+<h2>15.11 · חישוב ושרטוט ROC Curve <span class="q-points">10 נקודות</span> <span class="graph-tag">גרף</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>נתון קטע קוד הבונה <span class="term">ROC curve</span> עבור מסווג בינארי:</p>
+<div class="code-label"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span><span class="name">roc_curve.py</span></div>
 <pre><code class="language-python">import matplotlib.pyplot as plt
 
 y_true  = [1, 0, 1, 0, 1, 0]
@@ -731,470 +679,417 @@ for t in thresholds:
 plt.plot(fpr_list, tpr_list, marker='o')
 plt.xlabel("FPR"); plt.ylabel("TPR"); plt.show()
 </code></pre>
-
-      <p><strong>סעיף א׳:</strong> ציירו את הגרף שמתקבל כתוצאה מהרצת הקוד. בנו תחילה טבלה של $TP$, $FP$, $FN$, $TN$, $TPR$ ו־$FPR$ לכל סף.</p>
-      <p><strong>סעיף ב׳:</strong> הסבירו את הצורה הכללית של <span class="term">ROC Curve</span> במילים שלכם.</p>
-      <p><strong>סעיף ג׳:</strong> מהו הערך המקורב של <span class="term">AUC</span>, ומה זה אומר על איכות המסווג?</p>
-
-      <div class="keypoint">
-        <strong>איך לגשת לזה במבחן</strong> — הטבלה היא כל העבודה. ברגע שיש לך זוגות $(\text{FPR},\ \text{TPR})$ מסודרים, הציור הוא רק סימון הנקודות וחיבורן. אל תנסה לצייר לפני שהטבלה מוכנה.
+<p><strong>סעיף א׳:</strong> ציירו את הגרף שמתקבל כתוצאה מהרצת הקוד. בנו תחילה טבלה של $TP$, $FP$, $FN$, $TN$, $TPR$ ו־$FPR$ לכל סף.</p>
+<p><strong>סעיף ב׳:</strong> הסבירו את הצורה הכללית של <span class="term">ROC Curve</span> במילים שלכם.</p>
+<p><strong>סעיף ג׳:</strong> מהו הערך המקורב של <span class="term">AUC</span>, ומה זה אומר על איכות המסווג?</p>
+<div class="keypoint">
+<strong>איך לגשת לזה במבחן</strong> — הטבלה היא כל העבודה. ברגע שיש לך זוגות $(\text{FPR},\ \text{TPR})$ מסודרים, הציור הוא רק סימון הנקודות וחיבורן. אל תנסה לצייר לפני שהטבלה מוכנה.
       </div>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">שלב 1 · בניית הטבלה</div>
-            <p>$y_{true} = [1, 0, 1, 0, 1, 0]$ — שלוש תצפיות חיוביות ושלוש שליליות. לכל סף מסווגים כחיובי כל תצפית עם ציון $\geq t$.</p>
-            <table style="font-size:12px;">
-              <tr><th class="num">t</th><th>מסווגים כחיובי</th><th class="num">TP</th><th class="num">FP</th><th class="num">FN</th><th class="num">TN</th><th class="num">TPR</th><th class="num">FPR</th></tr>
-              <tr><td class="num">0.0</td><td>כולם</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">1.00</td><td class="num">1.00</td></tr>
-              <tr><td class="num">0.2</td><td>0.3 ומעלה</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">1.00</td><td class="num">0.67</td></tr>
-              <tr><td class="num">0.4</td><td>0.5 ומעלה</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">0.67</td><td class="num">0.67</td></tr>
-              <tr><td class="num">0.55</td><td>0.6 ומעלה</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">0.67</td><td class="num">0.33</td></tr>
-              <tr><td class="num">0.65</td><td>0.7 ומעלה</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">0.33</td><td class="num">0.33</td></tr>
-              <tr><td class="num">0.8</td><td>0.9 בלבד</td><td class="num">1</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">0.33</td><td class="num">0.00</td></tr>
-              <tr><td class="num">1.0</td><td>אף אחד</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td class="num">0.00</td><td class="num">0.00</td></tr>
-            </table>
-            <p>דוגמה לחישוב שורה אחת — עבור $t = 0.55$ מסווגים כחיובי את הציונים 0.9, 0.7 ו־0.6, שהתיוג האמיתי שלהם הוא 1, 0 ו־1 בהתאמה. לכן $TP = 2$ ו־$FP = 1$, ומתוך התצפיות שנותרו $FN = 1$ ו־$TN = 2$:</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">שלב 1 · בניית הטבלה</div>
+<p>$y_{true} = [1, 0, 1, 0, 1, 0]$ — שלוש תצפיות חיוביות ושלוש שליליות. לכל סף מסווגים כחיובי כל תצפית עם ציון $\geq t$.</p>
+<table style="font-size:12px;">
+<tr><th class="num">t</th><th>מסווגים כחיובי</th><th class="num">TP</th><th class="num">FP</th><th class="num">FN</th><th class="num">TN</th><th class="num">TPR</th><th class="num">FPR</th></tr>
+<tr><td class="num">0.0</td><td>כולם</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">1.00</td><td class="num">1.00</td></tr>
+<tr><td class="num">0.2</td><td>0.3 ומעלה</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">1.00</td><td class="num">0.67</td></tr>
+<tr><td class="num">0.4</td><td>0.5 ומעלה</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">0.67</td><td class="num">0.67</td></tr>
+<tr><td class="num">0.55</td><td>0.6 ומעלה</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">0.67</td><td class="num">0.33</td></tr>
+<tr><td class="num">0.65</td><td>0.7 ומעלה</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">0.33</td><td class="num">0.33</td></tr>
+<tr><td class="num">0.8</td><td>0.9 בלבד</td><td class="num">1</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">0.33</td><td class="num">0.00</td></tr>
+<tr><td class="num">1.0</td><td>אף אחד</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+</table>
+<p>דוגמה לחישוב שורה אחת — עבור $t = 0.55$ מסווגים כחיובי את הציונים 0.9, 0.7 ו־0.6, שהתיוג האמיתי שלהם הוא 1, 0 ו־1 בהתאמה. לכן $TP = 2$ ו־$FP = 1$, ומתוך התצפיות שנותרו $FN = 1$ ו־$TN = 2$:</p>
             $$\text{TPR} = \frac{TP}{TP + FN} = \frac{2}{3} \approx 0.67 \qquad \text{FPR} = \frac{FP}{FP + TN} = \frac{1}{3} \approx 0.33$$
           </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · סימון הנקודות וחיבורן</div>
-            <p>מהטבלה מתקבלים הזוגות $(\text{FPR},\ \text{TPR})$ הבאים, מסודרים משמאל לימין על הציר האופקי:</p>
+<div class="step">
+<div class="step-label">שלב 2 · סימון הנקודות וחיבורן</div>
+<p>מהטבלה מתקבלים הזוגות $(\text{FPR},\ \text{TPR})$ הבאים, מסודרים משמאל לימין על הציר האופקי:</p>
             $$(0,\ 0) \quad (0,\ 0.33) \quad (0.33,\ 0.33) \quad (0.33,\ 0.67) \quad (0.67,\ 0.67) \quad (0.67,\ 1) \quad (1,\ 1)$$
             <div class="figure">
-              <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="#e7e5e0" stroke-width="0.5">
-                  <line x1="70" y1="55" x2="370" y2="55"/>
-                  <line x1="70" y1="115" x2="370" y2="115"/>
-                  <line x1="70" y1="175" x2="370" y2="175"/>
-                  <line x1="70" y1="235" x2="370" y2="235"/>
-                  <line x1="130" y1="55" x2="130" y2="265"/>
-                  <line x1="190" y1="55" x2="190" y2="265"/>
-                  <line x1="250" y1="55" x2="250" y2="265"/>
-                  <line x1="310" y1="55" x2="310" y2="265"/>
-                </g>
-                <line x1="70" y1="265" x2="370" y2="55" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="5,3"/>
-                <text x="245" y="175" font-family="Assistant" font-size="11" fill="#78716c" transform="rotate(-35, 245, 175)">מסווג אקראי</text>
-                <line x1="70" y1="265" x2="370" y2="265" stroke="#1c1917" stroke-width="1.5"/>
-                <line x1="70" y1="55" x2="70" y2="265" stroke="#1c1917" stroke-width="1.5"/>
-                <g font-family="JetBrains Mono" font-size="10" fill="#44403c" text-anchor="middle">
-                  <text x="70" y="282">0.0</text>
-                  <text x="150" y="282">0.25</text>
-                  <text x="220" y="282">0.5</text>
-                  <text x="290" y="282">0.75</text>
-                  <text x="370" y="282">1.0</text>
-                </g>
-                <g font-family="JetBrains Mono" font-size="10" fill="#44403c" text-anchor="end">
-                  <text x="65" y="268">0.0</text>
-                  <text x="65" y="220">0.25</text>
-                  <text x="65" y="163">0.5</text>
-                  <text x="65" y="115">0.75</text>
-                  <text x="65" y="60">1.0</text>
-                </g>
-                <text x="220" y="305" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917">FPR</text>
-                <text x="25" y="160" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917" transform="rotate(-90, 25, 160)">TPR</text>
-                <path d="M 70 265 L 70 195 L 170 195 L 170 125 L 271 125 L 271 55 L 370 55" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-                <g fill="#1d4ed8">
-                  <circle cx="70" cy="265" r="4"/>
-                  <circle cx="70" cy="195" r="4"/>
-                  <circle cx="170" cy="195" r="4"/>
-                  <circle cx="170" cy="125" r="4"/>
-                  <circle cx="271" cy="125" r="4"/>
-                  <circle cx="271" cy="55" r="4"/>
-                  <circle cx="370" cy="55" r="4"/>
-                </g>
-              </svg>
-              <div class="cap">הגרף המתקבל — עקומה עולה במדרגות מ־$(0,0)$ ל־$(1,1)$. הקו המקווקו הוא קו הייחוס של מסווג אקראי.</div>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · הצורה הכללית</div>
-            <p>עקומה עולה מ־$(0,0)$ ל־$(1,1)$ — יש <span class="term">trade-off</span> בין <span class="term">TPR</span> ל־<span class="term">FPR</span>.</p>
-            <p>בסף גבוה מסווגים כחיובי רק את התצפיות הבטוחות ביותר, ולכן גם TPR וגם FPR נמוכים (הפינה השמאלית־תחתונה). ככל שמורידים את הסף שניהם עולים, עד שבסף אפס הכול מסווג כחיובי ומגיעים לפינה הימנית־עליונה.</p>
-            <p>מסווג טוב מטפס מהר כלפי מעלה לפני שהוא זז ימינה, כלומר העקומה שלו נדחקת אל הפינה השמאלית־עליונה.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · הערכת AUC</div>
-            <p>חישוב שטח המלבנים מתחת לעקומת המדרגות:</p>
+<svg viewbox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#e7e5e0" stroke-width="0.5">
+<line x1="70" x2="370" y1="55" y2="55"></line>
+<line x1="70" x2="370" y1="115" y2="115"></line>
+<line x1="70" x2="370" y1="175" y2="175"></line>
+<line x1="70" x2="370" y1="235" y2="235"></line>
+<line x1="130" x2="130" y1="55" y2="265"></line>
+<line x1="190" x2="190" y1="55" y2="265"></line>
+<line x1="250" x2="250" y1="55" y2="265"></line>
+<line x1="310" x2="310" y1="55" y2="265"></line>
+</g>
+<line stroke="#a3a3a3" stroke-dasharray="5,3" stroke-width="1.5" x1="70" x2="370" y1="265" y2="55"></line>
+<text fill="#78716c" font-family="Assistant" font-size="11" transform="rotate(-35, 245, 175)" x="245" y="175">מסווג אקראי</text>
+<line stroke="#1c1917" stroke-width="1.5" x1="70" x2="370" y1="265" y2="265"></line>
+<line stroke="#1c1917" stroke-width="1.5" x1="70" x2="70" y1="55" y2="265"></line>
+<g fill="#44403c" font-family="JetBrains Mono" font-size="10" text-anchor="middle">
+<text x="70" y="282">0.0</text>
+<text x="150" y="282">0.25</text>
+<text x="220" y="282">0.5</text>
+<text x="290" y="282">0.75</text>
+<text x="370" y="282">1.0</text>
+</g>
+<g fill="#44403c" font-family="JetBrains Mono" font-size="10" text-anchor="end">
+<text x="65" y="268">0.0</text>
+<text x="65" y="220">0.25</text>
+<text x="65" y="163">0.5</text>
+<text x="65" y="115">0.75</text>
+<text x="65" y="60">1.0</text>
+</g>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" x="220" y="305">FPR</text>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" transform="rotate(-90, 25, 160)" x="25" y="160">TPR</text>
+<path d="M 70 265 L 70 195 L 170 195 L 170 125 L 271 125 L 271 55 L 370 55" fill="none" stroke="#1d4ed8" stroke-width="2"></path>
+<g fill="#1d4ed8">
+<circle cx="70" cy="265" r="4"></circle>
+<circle cx="70" cy="195" r="4"></circle>
+<circle cx="170" cy="195" r="4"></circle>
+<circle cx="170" cy="125" r="4"></circle>
+<circle cx="271" cy="125" r="4"></circle>
+<circle cx="271" cy="55" r="4"></circle>
+<circle cx="370" cy="55" r="4"></circle>
+</g>
+</svg>
+<div class="cap">הגרף המתקבל — עקומה עולה במדרגות מ־$(0,0)$ ל־$(1,1)$. הקו המקווקו הוא קו הייחוס של מסווג אקראי.</div>
+</div>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · הצורה הכללית</div>
+<p>עקומה עולה מ־$(0,0)$ ל־$(1,1)$ — יש <span class="term">trade-off</span> בין <span class="term">TPR</span> ל־<span class="term">FPR</span>.</p>
+<p>בסף גבוה מסווגים כחיובי רק את התצפיות הבטוחות ביותר, ולכן גם TPR וגם FPR נמוכים (הפינה השמאלית־תחתונה). ככל שמורידים את הסף שניהם עולים, עד שבסף אפס הכול מסווג כחיובי ומגיעים לפינה הימנית־עליונה.</p>
+<p>מסווג טוב מטפס מהר כלפי מעלה לפני שהוא זז ימינה, כלומר העקומה שלו נדחקת אל הפינה השמאלית־עליונה.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · הערכת <span class="gt" data-tip="השטח מתחת לעקומת ROC. ‏1 הוא מסווג מושלם, ו-0.5 הוא ניחוש." tabindex="0">AUC</span></div>
+<p>חישוב שטח המלבנים מתחת לעקומת המדרגות:</p>
             $$\text{AUC} = 0.33 \cdot 0.33 + 0.33 \cdot 0.67 + 0.33 \cdot 1 \approx 0.67$$
             <p>הערך מעל 0.5, כלומר <strong>המסווג טוב יותר מניחוש אקראי</strong>, אבל רחוק מהמושלם ($\text{AUC} = 1$). מדובר במסווג בינוני.</p>
+</div>
+<div class="final-answer">
+            א׳: עקומת מדרגות דרך שבע הנקודות שבטבלה.  ·  ב׳: עולה מ־$(0,0)$ ל־$(1,1)$, trade-off בין TPR ל־FPR.  ·  ג׳: $\text{AUC} \approx 0.67$, טוב מאקראי אך בינוני.
           </div>
-
-          <div class="final-answer">
-            א׳: עקומת מדרגות דרך שבע הנקודות שבטבלה. &nbsp;·&nbsp; ב׳: עולה מ־$(0,0)$ ל־$(1,1)$, trade-off בין TPR ל־FPR. &nbsp;·&nbsp; ג׳: $\text{AUC} \approx 0.67$, טוב מאקראי אך בינוני.
+</div>
+</div>
+</div>
+</div>
+<!-- Q12 - now: PCA reverse — given a variance target, and interpret proportion, different task -->
+<h2>15.12 · PCA — בחירת רכיבים ופירוש <span class="q-points">7 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>בוצע PCA על מערך עם 5 תכונות. במקום ערכים עצמיים, נתון ישירות אחוז השונות שכל רכיב מסביר:</p>
+<table>
+<tr><th>רכיב</th><th class="num">PC1</th><th class="num">PC2</th><th class="num">PC3</th><th class="num">PC4</th><th class="num">PC5</th></tr>
+<tr><th>שונות מוסברת</th><td class="num">43%</td><td class="num">21%</td><td class="num">18%</td><td class="num">11%</td><td class="num">7%</td></tr>
+</table>
+<p><strong>סעיף א׳:</strong> חוקר רוצה לשמור על לפחות 80% מהשונות. כמה רכיבים ייקח, וכמה שונות בדיוק הוא ישמר?</p>
+<p><strong>סעיף ב׳:</strong> חוקרת אחרת מוכנה לוותר על עד 15% מהשונות. כמה רכיבים היא יכולה להסיר?</p>
+<p><strong>סעיף ג׳:</strong> נכון או לא נכון — אם מסירים את PC5 (7%), מובטח שדיוק המסווג יירד בפחות מ־7%.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">שונות מצטברת</div>
+<table>
+<tr><th>רכיבים</th><th class="num">מצטבר</th></tr>
+<tr><td>PC1</td><td class="num">43%</td></tr>
+<tr><td>PC1-2</td><td class="num">64%</td></tr>
+<tr><td class="highlight">PC1-3</td><td class="num highlight">82%</td></tr>
+<tr><td>PC1-4</td><td class="num">93%</td></tr>
+<tr><td>PC1-5</td><td class="num">100%</td></tr>
+</table>
+</div>
+<div class="step">
+<div class="step-label">סעיף א׳ · לפחות 80%</div>
+<p>שני רכיבים נותנים 64% (פחות מ־80%). שלושה רכיבים נותנים 82% ≥ 80%. <strong>3 רכיבים, ובהם 82% מהשונות.</strong></p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · לוותר על עד 15%</div>
+<p>אם מסירים PC5 בלבד מוותרים על 7%. אם מסירים PC4+PC5 מוותרים על $11\% + 7\% = 18\%$ — יותר מדי. לכן היא יכולה להסיר <strong>רכיב אחד בלבד (PC5)</strong>, ולוותר על 7%.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · שונות מול דיוק</div>
+<p><strong>לא נכון.</strong> אין קשר מובטח בין אחוז השונות שרכיב מסביר לבין תרומתו לדיוק הסיווג. ייתכן ש־PC5, למרות שהוא מסביר רק 7% מהשונות, דווקא מכיל את המידע ההבחנתי החשוב בין המחלקות — ואז הסרתו תפגע בדיוק ביותר מ־7%. שונות ותרומה לסיווג הם שני דברים שונים.</p>
+</div>
+<div class="final-answer">
+            א׳: 3 רכיבים (82%).  ·  ב׳: רכיב אחד (PC5).  ·  ג׳: לא נכון.
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q12 - now: PCA reverse — given a variance target, and interpret proportion, different task -->
-  <h2>15.12 · PCA — בחירת רכיבים ופירוש <span class="q-points">7 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>בוצע PCA על מערך עם 5 תכונות. במקום ערכים עצמיים, נתון ישירות אחוז השונות שכל רכיב מסביר:</p>
-      <table>
-        <tr><th>רכיב</th><th class="num">PC1</th><th class="num">PC2</th><th class="num">PC3</th><th class="num">PC4</th><th class="num">PC5</th></tr>
-        <tr><th>שונות מוסברת</th><td class="num">43%</td><td class="num">21%</td><td class="num">18%</td><td class="num">11%</td><td class="num">7%</td></tr>
-      </table>
-      <p><strong>סעיף א׳:</strong> חוקר רוצה לשמור על לפחות 80% מהשונות. כמה רכיבים ייקח, וכמה שונות בדיוק הוא ישמר?</p>
-      <p><strong>סעיף ב׳:</strong> חוקרת אחרת מוכנה לוותר על עד 15% מהשונות. כמה רכיבים היא יכולה להסיר?</p>
-      <p><strong>סעיף ג׳:</strong> נכון או לא נכון — אם מסירים את PC5 (7%), מובטח שדיוק המסווג יירד בפחות מ־7%.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">שונות מצטברת</div>
-            <table>
-              <tr><th>רכיבים</th><th class="num">מצטבר</th></tr>
-              <tr><td>PC1</td><td class="num">43%</td></tr>
-              <tr><td>PC1-2</td><td class="num">64%</td></tr>
-              <tr><td class="highlight">PC1-3</td><td class="num highlight">82%</td></tr>
-              <tr><td>PC1-4</td><td class="num">93%</td></tr>
-              <tr><td>PC1-5</td><td class="num">100%</td></tr>
-            </table>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף א׳ · לפחות 80%</div>
-            <p>שני רכיבים נותנים 64% (פחות מ־80%). שלושה רכיבים נותנים 82% ≥ 80%. <strong>3 רכיבים, ובהם 82% מהשונות.</strong></p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · לוותר על עד 15%</div>
-            <p>אם מסירים PC5 בלבד מוותרים על 7%. אם מסירים PC4+PC5 מוותרים על $11\% + 7\% = 18\%$ — יותר מדי. לכן היא יכולה להסיר <strong>רכיב אחד בלבד (PC5)</strong>, ולוותר על 7%.</p>
-          </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · שונות מול דיוק</div>
-            <p><strong>לא נכון.</strong> אין קשר מובטח בין אחוז השונות שרכיב מסביר לבין תרומתו לדיוק הסיווג. ייתכן ש־PC5, למרות שהוא מסביר רק 7% מהשונות, דווקא מכיל את המידע ההבחנתי החשוב בין המחלקות — ואז הסרתו תפגע בדיוק ביותר מ־7%. שונות ותרומה לסיווג הם שני דברים שונים.</p>
-          </div>
-          <div class="final-answer">
-            א׳: 3 רכיבים (82%). &nbsp;·&nbsp; ב׳: רכיב אחד (PC5). &nbsp;·&nbsp; ג׳: לא נכון.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q13 - now: autoencoder, given actual reconstruction errors + threshold, classify -->
-  <h2>15.13 · Autoencoder — סיווג לפי שגיאת שחזור <span class="q-points">6 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>Autoencoder אומן על עסקאות תקינות. לשש עסקאות חדשות חושבה שגיאת השחזור (loss):</p>
-      <table style="font-family:var(--mono); font-size:13px;">
-        <tr><th>עסקה</th><th class="num">T1</th><th class="num">T2</th><th class="num">T3</th><th class="num">T4</th><th class="num">T5</th><th class="num">T6</th></tr>
-        <tr><th>loss</th><td class="num">0.12</td><td class="num">0.85</td><td class="num">0.20</td><td class="num">0.55</td><td class="num">0.90</td><td class="num">0.30</td></tr>
-        <tr><th>אמת</th><td>תקין</td><td>הונאה</td><td>תקין</td><td>הונאה</td><td>הונאה</td><td>תקין</td></tr>
-      </table>
-      <p><strong>סעיף א׳:</strong> עם סף 0.50 (כל loss מעליו = הונאה), בנו את החיזויים וחשבו Precision ו־Recall של מחלקת ההונאה.</p>
-      <p><strong>סעיף ב׳:</strong> מורידים את הסף ל־0.25. חשבו מחדש. איזה מדד השתפר ואיזה נפגע?</p>
-      <p><strong>סעיף ג׳:</strong> אם המטרה היא לתפוס כמה שיותר הונאות גם במחיר של אזעקות שווא, איזה סף עדיף?</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · סף 0.50</div>
-            <p>מסומנים כהונאה (loss ≥ 0.50): T2 (0.85), T4 (0.55), T5 (0.90).</p>
-            <table style="font-size:12px;">
-              <tr><th>עסקה</th><th class="num">loss</th><th>חיזוי</th><th>אמת</th><th>סוג</th></tr>
-              <tr><td>T2</td><td class="num">0.85</td><td>הונאה</td><td>הונאה</td><td>TP</td></tr>
-              <tr><td>T4</td><td class="num">0.55</td><td>הונאה</td><td>הונאה</td><td>TP</td></tr>
-              <tr><td>T5</td><td class="num">0.90</td><td>הונאה</td><td>הונאה</td><td>TP</td></tr>
-            </table>
-            <p>שלושת ההונאות האמיתיות (T2, T4, T5) נתפסו, ואף עסקה תקינה לא סומנה בטעות. $TP = 3$, $FP = 0$, $FN = 0$.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q13 - now: autoencoder, given actual reconstruction errors + threshold, classify -->
+<h2>15.13 · Autoencoder — סיווג לפי שגיאת שחזור <span class="q-points">6 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>Autoencoder אומן על עסקאות תקינות. לשש עסקאות חדשות חושבה שגיאת השחזור (loss):</p>
+<table style="font-family:var(--mono); font-size:13px;">
+<tr><th>עסקה</th><th class="num">T1</th><th class="num">T2</th><th class="num">T3</th><th class="num">T4</th><th class="num">T5</th><th class="num">T6</th></tr>
+<tr><th>loss</th><td class="num">0.12</td><td class="num">0.85</td><td class="num">0.20</td><td class="num">0.55</td><td class="num">0.90</td><td class="num">0.30</td></tr>
+<tr><th>אמת</th><td>תקין</td><td>הונאה</td><td>תקין</td><td>הונאה</td><td>הונאה</td><td>תקין</td></tr>
+</table>
+<p><strong>סעיף א׳:</strong> עם סף 0.50 (כל loss מעליו = הונאה), בנו את החיזויים וחשבו <span class="gt" data-tip="מתוך מה שסומן כחיובי, כמה באמת חיובי." tabindex="0">Precision</span> ו־Recall של מחלקת ההונאה.</p>
+<p><strong>סעיף ב׳:</strong> מורידים את הסף ל־0.25. חשבו מחדש. איזה מדד השתפר ואיזה נפגע?</p>
+<p><strong>סעיף ג׳:</strong> אם המטרה היא לתפוס כמה שיותר הונאות גם במחיר של אזעקות שווא, איזה סף עדיף?</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · סף 0.50</div>
+<p>מסומנים כהונאה (loss ≥ 0.50): T2 (0.85), T4 (0.55), T5 (0.90).</p>
+<table style="font-size:12px;">
+<tr><th>עסקה</th><th class="num">loss</th><th>חיזוי</th><th>אמת</th><th>סוג</th></tr>
+<tr><td>T2</td><td class="num">0.85</td><td>הונאה</td><td>הונאה</td><td>TP</td></tr>
+<tr><td>T4</td><td class="num">0.55</td><td>הונאה</td><td>הונאה</td><td>TP</td></tr>
+<tr><td>T5</td><td class="num">0.90</td><td>הונאה</td><td>הונאה</td><td>TP</td></tr>
+</table>
+<p>שלושת ההונאות האמיתיות (T2, T4, T5) נתפסו, ואף עסקה תקינה לא סומנה בטעות. $TP = 3$, $FP = 0$, $FN = 0$.</p>
             $$\text{Precision} = \frac{3}{3+0} = 1.0 \qquad \text{Recall} = \frac{3}{3+0} = 1.0$$
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · סף 0.25</div>
-            <p>מסומנים כהונאה (loss ≥ 0.25): T2, T4, T5, וגם T6 (0.30) שהיא תקינה.</p>
-            <p>$TP = 3$ (עדיין תפסנו את כל ההונאות), $FP = 1$ (T6 סומנה בטעות), $FN = 0$.</p>
+<div class="step">
+<div class="step-label">סעיף ב׳ · סף 0.25</div>
+<p>מסומנים כהונאה (loss ≥ 0.25): T2, T4, T5, וגם T6 (0.30) שהיא תקינה.</p>
+<p>$TP = 3$ (עדיין תפסנו את כל ההונאות), $FP = 1$ (T6 סומנה בטעות), $FN = 0$.</p>
             $$\text{Precision} = \frac{3}{3+1} = 0.75 \qquad \text{Recall} = \frac{3}{3+0} = 1.0$$
-            <p>ה־<strong>Recall נשאר 1.0</strong> (עדיין תופסים את כל ההונאות), אבל ה־<strong>Precision נפגע</strong> (ירד מ־1.0 ל־0.75) בגלל אזעקת השווא על T6.</p>
+            <p>ה־<strong><span class="gt" data-tip="מתוך כל החיוביים האמיתיים, כמה המודל מצא." tabindex="0">Recall</span> נשאר 1.0</strong> (עדיין תופסים את כל ההונאות), אבל ה־<strong>Precision נפגע</strong> (ירד מ־1.0 ל־0.75) בגלל אזעקת השווא על T6.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · לתפוס כמה שיותר הונאות</div>
+<p><strong>הסף הנמוך (0.25)</strong> — או אף נמוך ממנו. הורדת הסף מגדילה את ה־Recall (תופסים יותר הונאות) על חשבון Precision (יותר אזעקות שווא). כשהמטרה היא לא לפספס הונאות, זה ה־trade-off הרצוי.</p>
+</div>
+<div class="final-answer">
+            א׳: P=1.0, R=1.0.  ·  ב׳: R נשאר 1.0, P ירד ל־0.75.  ·  ג׳: סף נמוך (0.25).
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · לתפוס כמה שיותר הונאות</div>
-            <p><strong>הסף הנמוך (0.25)</strong> — או אף נמוך ממנו. הורדת הסף מגדילה את ה־Recall (תופסים יותר הונאות) על חשבון Precision (יותר אזעקות שווא). כשהמטרה היא לא לפספס הונאות, זה ה־trade-off הרצוי.</p>
-          </div>
-          <div class="final-answer">
-            א׳: P=1.0, R=1.0. &nbsp;·&nbsp; ב׳: R נשאר 1.0, P ירד ל־0.75. &nbsp;·&nbsp; ג׳: סף נמוך (0.25).
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q14 - now: CNN parameter counting, concrete computation, different task -->
-  <h2>15.14 · CNN — ספירת פרמטרים והשוואה <span class="q-points">5 נקודות</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>נתונה תמונת grayscale בגודל $28 \times 28$ (channel אחד). משווים שתי גישות לשכבה הראשונה:</p>
-      <ul style="margin:8px 24px;">
-        <li><strong>גישה A — קונבולוציה:</strong> 8 פילטרים בגודל $5 \times 5$.</li>
-        <li><strong>גישה B — Fully Connected:</strong> שכבה צפופה עם 100 נוירונים המחוברת לכל הפיקסלים.</li>
-      </ul>
-      <p><strong>סעיף א׳:</strong> כמה פרמטרים (משקלים + הטיה) יש בשכבת הקונבולוציה?</p>
-      <p><strong>סעיף ב׳:</strong> כמה משקלים יש בשכבת ה־Fully Connected (בלי הטיות)?</p>
-      <p><strong>סעיף ג׳:</strong> פי כמה גדולה שכבת ה־FC? מהי המסקנה העקרונית?</p>
-      <p><strong>סעיף ד׳:</strong> נכון או לא נכון — שיתוף המשקלים בקונבולוציה הוא הסיבה שאותו פילטר יכול לזהות תבנית בכל מקום בתמונה.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · פרמטרים בקונבולוציה</div>
-            <p>כל פילטר הוא $5 \times 5 = 25$ משקלים על channel אחד, ועוד הטיה אחת: $25 + 1 = 26$ פרמטרים לפילטר. עם 8 פילטרים:</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q14 - now: CNN parameter counting, concrete computation, different task -->
+<h2>15.14 · CNN — ספירת פרמטרים והשוואה <span class="q-points">5 נקודות</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>נתונה תמונת grayscale בגודל $28 \times 28$ (channel אחד). משווים שתי גישות לשכבה הראשונה:</p>
+<ul style="margin:8px 24px;">
+<li><strong>גישה A — קונבולוציה:</strong> 8 פילטרים בגודל $5 \times 5$.</li>
+<li><strong>גישה B — Fully Connected:</strong> שכבה צפופה עם 100 נוירונים המחוברת לכל הפיקסלים.</li>
+</ul>
+<p><strong>סעיף א׳:</strong> כמה פרמטרים (משקלים + הטיה) יש בשכבת הקונבולוציה?</p>
+<p><strong>סעיף ב׳:</strong> כמה משקלים יש בשכבת ה־Fully Connected (בלי הטיות)?</p>
+<p><strong>סעיף ג׳:</strong> פי כמה גדולה שכבת ה־FC? מהי המסקנה העקרונית?</p>
+<p><strong>סעיף ד׳:</strong> נכון או לא נכון — שיתוף המשקלים בקונבולוציה הוא הסיבה שאותו פילטר יכול לזהות תבנית בכל מקום בתמונה.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · פרמטרים בקונבולוציה</div>
+<p>כל פילטר הוא $5 \times 5 = 25$ משקלים על channel אחד, ועוד הטיה אחת: $25 + 1 = 26$ פרמטרים לפילטר. עם 8 פילטרים:</p>
             $$8 \times (5 \times 5 \times 1 + 1) = 8 \times 26 = 208 \text{ פרמטרים}$$
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · משקלים ב־FC</div>
-            <p>התמונה משוטחת ל־$28 \times 28 = 784$ פיקסלים, וכל אחד מחובר לכל 100 הנוירונים:</p>
+<div class="step">
+<div class="step-label">סעיף ב׳ · משקלים ב־FC</div>
+<p>התמונה משוטחת ל־$28 \times 28 = 784$ פיקסלים, וכל אחד מחובר לכל 100 הנוירונים:</p>
             $$784 \times 100 = 78{,}400 \text{ משקלים}$$
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · היחס</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · היחס</div>
             $$\frac{78{,}400}{208} \approx 377$$
             <p>שכבת ה־FC גדולה פי כ־377! <strong>המסקנה:</strong> קונבולוציה חוסכת דרמטית בפרמטרים בזכות שני עקרונות — פילטר קטן ומקומי (לא מתחבר לכל הפיקסלים) ושיתוף משקלים (אותו פילטר על כל התמונה). זה מה שהופך CNN למעשי לתמונות.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ד׳ · שיתוף משקלים</div>
+<p><strong>נכון.</strong> אותו פילטר (אותם 25 משקלים) מוחל על כל המיקומים בתמונה. לכן אם הפילטר למד לזהות קצה אנכי, הוא יזהה אותו בכל מקום שהוא מופיע — זהו ה־translation invariance של CNN.</p>
+</div>
+<div class="final-answer">
+            א׳: 208.  ·  ב׳: 78,400.  ·  ג׳: פי ~377, קונבולוציה חוסכת פרמטרים.  ·  ד׳: נכון.
           </div>
-          <div class="step">
-            <div class="step-label">סעיף ד׳ · שיתוף משקלים</div>
-            <p><strong>נכון.</strong> אותו פילטר (אותם 25 משקלים) מוחל על כל המיקומים בתמונה. לכן אם הפילטר למד לזהות קצה אנכי, הוא יזהה אותו בכל מקום שהוא מופיע — זהו ה־translation invariance של CNN.</p>
-          </div>
-          <div class="final-answer">
-            א׳: 208. &nbsp;·&nbsp; ב׳: 78,400. &nbsp;·&nbsp; ג׳: פי ~377, קונבולוציה חוסכת פרמטרים. &nbsp;·&nbsp; ד׳: נכון.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- BONUS GRAPH Q1 -->
-  <h2>15.15 · בונוס — קריאת Confusion Matrix <span class="q-points">בונוס</span> <span class="graph-tag">גרף</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>נתונה confusion matrix עבור מסווג רב־מחלקתי (A, B, C):</p>
-
-      <div class="figure">
-        <svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg">
-          <text x="230" y="25" text-anchor="middle" font-family="Assistant" font-size="14" font-weight="700" fill="#1c1917">Confusion Matrix</text>
-          <text x="230" y="290" text-anchor="middle" font-family="Assistant" font-size="12" fill="#44403c">Predicted</text>
-          <text x="30" y="170" text-anchor="middle" font-family="Assistant" font-size="12" fill="#44403c" transform="rotate(-90, 30, 170)">Actual</text>
-
-          <!-- Header row -->
-          <g font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#1c1917" text-anchor="middle">
-            <text x="150" y="65">A</text>
-            <text x="240" y="65">B</text>
-            <text x="330" y="65">C</text>
-          </g>
-
-          <!-- Header col -->
-          <g font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#1c1917" text-anchor="middle">
-            <text x="80" y="115">A</text>
-            <text x="80" y="175">B</text>
-            <text x="80" y="235">C</text>
-          </g>
-
-          <!-- Matrix cells -->
-          <rect x="105" y="80" width="90" height="60" fill="#dbeafe" stroke="#1c1917"/>
-          <text x="150" y="115" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#1c1917">85</text>
-
-          <rect x="195" y="80" width="90" height="60" fill="#fee2e2" stroke="#1c1917"/>
-          <text x="240" y="115" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1c1917">7</text>
-
-          <rect x="285" y="80" width="90" height="60" fill="#fee2e2" stroke="#1c1917"/>
-          <text x="330" y="115" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1c1917">3</text>
-
-          <rect x="105" y="140" width="90" height="60" fill="#fee2e2" stroke="#1c1917"/>
-          <text x="150" y="175" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1c1917">12</text>
-
-          <rect x="195" y="140" width="90" height="60" fill="#dbeafe" stroke="#1c1917"/>
-          <text x="240" y="175" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#1c1917">60</text>
-
-          <rect x="285" y="140" width="90" height="60" fill="#fee2e2" stroke="#1c1917"/>
-          <text x="330" y="175" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1c1917">8</text>
-
-          <rect x="105" y="200" width="90" height="60" fill="#fee2e2" stroke="#1c1917"/>
-          <text x="150" y="235" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1c1917">4</text>
-
-          <rect x="195" y="200" width="90" height="60" fill="#fee2e2" stroke="#1c1917"/>
-          <text x="240" y="235" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1c1917">6</text>
-
-          <rect x="285" y="200" width="90" height="60" fill="#dbeafe" stroke="#1c1917"/>
-          <text x="330" y="235" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#1c1917">40</text>
-        </svg>
-        <div class="cap">Confusion matrix: השורה היא הכיתוב האמיתי (actual), העמודה היא הניבוי (predicted). התאים הכחולים באלכסון הם ההצלחות, האדומים הם הטעויות.</div>
-      </div>
-
-      <p><strong>חישבו:</strong></p>
-      <ol style="margin: 8px 24px;" type="א">
-        <li>Precision של מחלקה B.</li>
-        <li>Recall של מחלקה A.</li>
-        <li>Accuracy כללית.</li>
-        <li>לאיזו מחלקה יש הכי הרבה false positives?</li>
-      </ol>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">א׳ · Precision של B</div>
-            <p>Precision(B) = TP(B) / (TP(B) + FP(B)) = TP(B) / [סכום העמודה B].</p>
-            <p>עמודה B: $7 + 60 + 6 = 73$. TP(B) = 60.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- BONUS GRAPH Q1 -->
+<h2>15.15 · בונוס — קריאת Confusion Matrix <span class="q-points">בונוס</span> <span class="graph-tag">גרף</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>נתונה confusion matrix עבור מסווג רב־מחלקתי (A, B, C):</p>
+<div class="figure">
+<svg viewbox="0 0 460 340" xmlns="http://www.w3.org/2000/svg">
+<text fill="#1c1917" font-family="Assistant" font-size="14" font-weight="700" text-anchor="middle" x="230" y="25">Confusion Matrix</text>
+<text fill="#44403c" font-family="Assistant" font-size="12" text-anchor="middle" x="230" y="290">Predicted</text>
+<text fill="#44403c" font-family="Assistant" font-size="12" text-anchor="middle" transform="rotate(-90, 30, 170)" x="30" y="170">Actual</text>
+<!-- Header row -->
+<g fill="#1c1917" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">
+<text x="150" y="65">A</text>
+<text x="240" y="65">B</text>
+<text x="330" y="65">C</text>
+</g>
+<!-- Header col -->
+<g fill="#1c1917" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">
+<text x="80" y="115">A</text>
+<text x="80" y="175">B</text>
+<text x="80" y="235">C</text>
+</g>
+<!-- Matrix cells -->
+<rect fill="#dbeafe" height="60" stroke="#1c1917" width="90" x="105" y="80"></rect>
+<text fill="#1c1917" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="150" y="115">85</text>
+<rect fill="#fee2e2" height="60" stroke="#1c1917" width="90" x="195" y="80"></rect>
+<text fill="#1c1917" font-family="JetBrains Mono" font-size="16" text-anchor="middle" x="240" y="115">7</text>
+<rect fill="#fee2e2" height="60" stroke="#1c1917" width="90" x="285" y="80"></rect>
+<text fill="#1c1917" font-family="JetBrains Mono" font-size="16" text-anchor="middle" x="330" y="115">3</text>
+<rect fill="#fee2e2" height="60" stroke="#1c1917" width="90" x="105" y="140"></rect>
+<text fill="#1c1917" font-family="JetBrains Mono" font-size="16" text-anchor="middle" x="150" y="175">12</text>
+<rect fill="#dbeafe" height="60" stroke="#1c1917" width="90" x="195" y="140"></rect>
+<text fill="#1c1917" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="240" y="175">60</text>
+<rect fill="#fee2e2" height="60" stroke="#1c1917" width="90" x="285" y="140"></rect>
+<text fill="#1c1917" font-family="JetBrains Mono" font-size="16" text-anchor="middle" x="330" y="175">8</text>
+<rect fill="#fee2e2" height="60" stroke="#1c1917" width="90" x="105" y="200"></rect>
+<text fill="#1c1917" font-family="JetBrains Mono" font-size="16" text-anchor="middle" x="150" y="235">4</text>
+<rect fill="#fee2e2" height="60" stroke="#1c1917" width="90" x="195" y="200"></rect>
+<text fill="#1c1917" font-family="JetBrains Mono" font-size="16" text-anchor="middle" x="240" y="235">6</text>
+<rect fill="#dbeafe" height="60" stroke="#1c1917" width="90" x="285" y="200"></rect>
+<text fill="#1c1917" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="330" y="235">40</text>
+</svg>
+<div class="cap">Confusion matrix: השורה היא הכיתוב האמיתי (actual), העמודה היא הניבוי (predicted). התאים הכחולים באלכסון הם ההצלחות, האדומים הם הטעויות.</div>
+</div>
+<p><strong>חישבו:</strong></p>
+<ol style="margin: 8px 24px;" type="א">
+<li>Precision של מחלקה B.</li>
+<li>Recall של מחלקה A.</li>
+<li><span class="gt" data-tip="אחוז התחזיות הנכונות. מטעה כשהמחלקות לא מאוזנות." tabindex="0">Accuracy</span> כללית.</li>
+<li>לאיזו מחלקה יש הכי הרבה false positives?</li>
+</ol>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">א׳ · Precision של B</div>
+<p>Precision(B) = TP(B) / (TP(B) + FP(B)) = TP(B) / [סכום העמודה B].</p>
+<p>עמודה B: $7 + 60 + 6 = 73$. TP(B) = 60.</p>
             $$\text{Precision}(B) = \frac{60}{73} \approx 0.822$$
           </div>
-
-          <div class="step">
-            <div class="step-label">ב׳ · Recall של A</div>
-            <p>Recall(A) = TP(A) / (TP(A) + FN(A)) = TP(A) / [סכום השורה A].</p>
-            <p>שורה A: $85 + 7 + 3 = 95$. TP(A) = 85.</p>
+<div class="step">
+<div class="step-label">ב׳ · Recall של A</div>
+<p>Recall(A) = TP(A) / (TP(A) + FN(A)) = TP(A) / [סכום השורה A].</p>
+<p>שורה A: $85 + 7 + 3 = 95$. TP(A) = 85.</p>
             $$\text{Recall}(A) = \frac{85}{95} \approx 0.895$$
           </div>
-
-          <div class="step">
-            <div class="step-label">ג׳ · Accuracy כללית</div>
-            <p>סכום האלכסון (הצלחות): $85 + 60 + 40 = 185$.</p>
-            <p>סכום הכל: $85+7+3+12+60+8+4+6+40 = 225$.</p>
+<div class="step">
+<div class="step-label">ג׳ · Accuracy כללית</div>
+<p>סכום האלכסון (הצלחות): $85 + 60 + 40 = 185$.</p>
+<p>סכום הכל: $85+7+3+12+60+8+4+6+40 = 225$.</p>
             $$\text{Accuracy} = \frac{185}{225} \approx 0.822$$
           </div>
-
-          <div class="step">
-            <div class="step-label">ד׳ · הכי הרבה FP</div>
-            <p>FP של כל מחלקה = סכום העמודה פחות התא באלכסון.</p>
-            <ul>
-              <li>FP(A) = $95 + 12 + 4 - 85 = ?$ בזהירות: FP(A) = (עמודה A) − TP(A) = $(85 + 12 + 4) - 85 = 16$.</li>
-              <li>FP(B) = $(7 + 60 + 6) - 60 = 13$.</li>
-              <li>FP(C) = $(3 + 8 + 40) - 40 = 11$.</li>
-            </ul>
-            <p><strong>מחלקה A יש הכי הרבה FP (16).</strong></p>
+<div class="step">
+<div class="step-label">ד׳ · הכי הרבה FP</div>
+<p>FP של כל מחלקה = סכום העמודה פחות התא באלכסון.</p>
+<ul>
+<li>FP(A) = $95 + 12 + 4 - 85 = ?$ בזהירות: FP(A) = (עמודה A) − TP(A) = $(85 + 12 + 4) - 85 = 16$.</li>
+<li>FP(B) = $(7 + 60 + 6) - 60 = 13$.</li>
+<li>FP(C) = $(3 + 8 + 40) - 40 = 11$.</li>
+</ul>
+<p><strong>מחלקה A יש הכי הרבה FP (16).</strong></p>
+</div>
+<div class="final-answer">
+            א׳: 0.822.  ·  ב׳: 0.895.  ·  ג׳: 0.822.  ·  ד׳: A (16 FP).
           </div>
-
-          <div class="final-answer">
-            א׳: 0.822. &nbsp;·&nbsp; ב׳: 0.895. &nbsp;·&nbsp; ג׳: 0.822. &nbsp;·&nbsp; ד׳: A (16 FP).
+</div>
+</div>
+</div>
+</div>
+<!-- BONUS GRAPH Q2 -->
+<h2>15.16 · בונוס — השוואת ROC לשני מסווגים <span class="q-points">בונוס</span> <span class="graph-tag">גרף</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>נתונים ROC curves של שני מסווגים על אותם נתונים:</p>
+<div class="figure">
+<svg viewbox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+<text fill="#1c1917" font-family="Assistant" font-size="14" font-weight="700" text-anchor="middle" x="210" y="25">ROC Comparison</text>
+<!-- Grid -->
+<g stroke="#e7e5e0" stroke-width="0.5">
+<line x1="70" x2="390" y1="65" y2="65"></line>
+<line x1="70" x2="390" y1="130" y2="130"></line>
+<line x1="70" x2="390" y1="195" y2="195"></line>
+<line x1="70" x2="390" y1="260" y2="260"></line>
+<line x1="150" x2="150" y1="65" y2="285"></line>
+<line x1="230" x2="230" y1="65" y2="285"></line>
+<line x1="310" x2="310" y1="65" y2="285"></line>
+</g>
+<!-- Diagonal (random) -->
+<line stroke="#a3a3a3" stroke-dasharray="5,3" stroke-width="1.5" x1="70" x2="390" y1="285" y2="65"></line>
+<!-- Axes -->
+<line stroke="#1c1917" stroke-width="1.5" x1="70" x2="390" y1="285" y2="285"></line>
+<line stroke="#1c1917" stroke-width="1.5" x1="70" x2="70" y1="65" y2="285"></line>
+<!-- Labels -->
+<g fill="#44403c" font-family="JetBrains Mono" font-size="10" text-anchor="middle">
+<text x="70" y="302">0</text>
+<text x="150" y="302">0.25</text>
+<text x="230" y="302">0.5</text>
+<text x="310" y="302">0.75</text>
+<text x="390" y="302">1.0</text>
+</g>
+<g fill="#44403c" font-family="JetBrains Mono" font-size="10" text-anchor="end">
+<text x="65" y="289">0</text>
+<text x="65" y="242">0.25</text>
+<text x="65" y="197">0.5</text>
+<text x="65" y="150">0.75</text>
+<text x="65" y="70">1.0</text>
+</g>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" x="230" y="322">FPR</text>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" transform="rotate(-90, 25, 175)" x="25" y="175">TPR</text>
+<!-- Classifier X (good — high AUC) -->
+<path d="M 70 285 Q 100 130, 200 90 T 390 65" fill="none" stroke="#1d4ed8" stroke-width="2.5"></path>
+<text fill="#1d4ed8" font-family="Assistant" font-size="13" font-weight="700" x="120" y="115">מסווג X</text>
+<!-- Classifier Y (worse — lower AUC, closer to diagonal) -->
+<path d="M 70 285 Q 180 210, 260 145 T 390 65" fill="none" stroke="#dc2626" stroke-width="2.5"></path>
+<text fill="#dc2626" font-family="Assistant" font-size="13" font-weight="700" x="270" y="195">מסווג Y</text>
+</svg>
+<div class="cap">שני ROC curves. מסווג X (כחול) קרוב יותר לפינה שמאלית־עליונה ← AUC גבוה יותר.</div>
+</div>
+<p><strong>שאלות:</strong></p>
+<ol style="margin: 8px 24px;" type="א">
+<li>איזה מסווג עדיף כללית? הסבירו.</li>
+<li>איזה מהם עדיף כאשר FPR = 0.5?</li>
+<li>לאיזה סף בערך יש X כאשר FPR = 0.2?</li>
+<li>נכון או לא נכון: מסווג X בהכרח עדיף גם עבור threshold ספציפי.</li>
+</ol>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">א׳ · מסווג עדיף כללית</div>
+<p><strong>מסווג X</strong>. עקומתו קרובה יותר לפינה שמאלית־עליונה (TPR גבוה עם FPR נמוך). AUC(X) &gt; AUC(Y).</p>
+</div>
+<div class="step">
+<div class="step-label">ב׳ · ב־FPR = 0.5</div>
+<p><strong>מסווג X</strong>. בקריאת הגרף: כאשר FPR = 0.5, TPR של X ≈ 0.9, ו־TPR של Y ≈ 0.65.</p>
+</div>
+<div class="step">
+<div class="step-label">ג׳ · TPR של X ב־FPR = 0.2</div>
+<p>בקריאה מהגרף: כאשר FPR = 0.2 (הקצה השמאלי), עקומת X מגיעה ל־TPR ≈ 0.7.</p>
+</div>
+<div class="step">
+<div class="step-label">ד׳ · תמיד עדיף?</div>
+<p><strong>לא נכון (בכללי)</strong>. אם עקומת X היא <em>מעל</em> Y בכל נקודה, אז כן, X עדיף בכל סף. אבל בגרפים אמיתיים העקומות יכולות להיחתך — במצב כזה עדיפות תלוית סף. כאן, אין חיתוך גלוי אז נראה שכן, אבל הכלל הכללי הוא ״לא בהכרח״.</p>
+</div>
+<div class="final-answer">
+            א׳: X.  ·  ב׳: X.  ·  ג׳: TPR ≈ 0.7 ב־FPR=0.2.  ·  ד׳: תלוי אם העקומות נחתכות.
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- BONUS GRAPH Q2 -->
-  <h2>15.16 · בונוס — השוואת ROC לשני מסווגים <span class="q-points">בונוס</span> <span class="graph-tag">גרף</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>נתונים ROC curves של שני מסווגים על אותם נתונים:</p>
-
-      <div class="figure">
-        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
-          <text x="210" y="25" text-anchor="middle" font-family="Assistant" font-size="14" font-weight="700" fill="#1c1917">ROC Comparison</text>
-
-          <!-- Grid -->
-          <g stroke="#e7e5e0" stroke-width="0.5">
-            <line x1="70" y1="65" x2="390" y2="65"/>
-            <line x1="70" y1="130" x2="390" y2="130"/>
-            <line x1="70" y1="195" x2="390" y2="195"/>
-            <line x1="70" y1="260" x2="390" y2="260"/>
-            <line x1="150" y1="65" x2="150" y2="285"/>
-            <line x1="230" y1="65" x2="230" y2="285"/>
-            <line x1="310" y1="65" x2="310" y2="285"/>
-          </g>
-
-          <!-- Diagonal (random) -->
-          <line x1="70" y1="285" x2="390" y2="65" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="5,3"/>
-
-          <!-- Axes -->
-          <line x1="70" y1="285" x2="390" y2="285" stroke="#1c1917" stroke-width="1.5"/>
-          <line x1="70" y1="65" x2="70" y2="285" stroke="#1c1917" stroke-width="1.5"/>
-
-          <!-- Labels -->
-          <g font-family="JetBrains Mono" font-size="10" fill="#44403c" text-anchor="middle">
-            <text x="70" y="302">0</text>
-            <text x="150" y="302">0.25</text>
-            <text x="230" y="302">0.5</text>
-            <text x="310" y="302">0.75</text>
-            <text x="390" y="302">1.0</text>
-          </g>
-          <g font-family="JetBrains Mono" font-size="10" fill="#44403c" text-anchor="end">
-            <text x="65" y="289">0</text>
-            <text x="65" y="242">0.25</text>
-            <text x="65" y="197">0.5</text>
-            <text x="65" y="150">0.75</text>
-            <text x="65" y="70">1.0</text>
-          </g>
-          <text x="230" y="322" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917">FPR</text>
-          <text x="25" y="175" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917" transform="rotate(-90, 25, 175)">TPR</text>
-
-          <!-- Classifier X (good — high AUC) -->
-          <path d="M 70 285 Q 100 130, 200 90 T 390 65" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
-          <text x="120" y="115" font-family="Assistant" font-size="13" font-weight="700" fill="#1d4ed8">מסווג X</text>
-
-          <!-- Classifier Y (worse — lower AUC, closer to diagonal) -->
-          <path d="M 70 285 Q 180 210, 260 145 T 390 65" fill="none" stroke="#dc2626" stroke-width="2.5"/>
-          <text x="270" y="195" font-family="Assistant" font-size="13" font-weight="700" fill="#dc2626">מסווג Y</text>
-        </svg>
-        <div class="cap">שני ROC curves. מסווג X (כחול) קרוב יותר לפינה שמאלית־עליונה ← AUC גבוה יותר.</div>
-      </div>
-
-      <p><strong>שאלות:</strong></p>
-      <ol style="margin: 8px 24px;" type="א">
-        <li>איזה מסווג עדיף כללית? הסבירו.</li>
-        <li>איזה מהם עדיף כאשר FPR = 0.5?</li>
-        <li>לאיזה סף בערך יש X כאשר FPR = 0.2?</li>
-        <li>נכון או לא נכון: מסווג X בהכרח עדיף גם עבור threshold ספציפי.</li>
-      </ol>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">א׳ · מסווג עדיף כללית</div>
-            <p><strong>מסווג X</strong>. עקומתו קרובה יותר לפינה שמאלית־עליונה (TPR גבוה עם FPR נמוך). AUC(X) &gt; AUC(Y).</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">ב׳ · ב־FPR = 0.5</div>
-            <p><strong>מסווג X</strong>. בקריאת הגרף: כאשר FPR = 0.5, TPR של X ≈ 0.9, ו־TPR של Y ≈ 0.65.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">ג׳ · TPR של X ב־FPR = 0.2</div>
-            <p>בקריאה מהגרף: כאשר FPR = 0.2 (הקצה השמאלי), עקומת X מגיעה ל־TPR ≈ 0.7.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">ד׳ · תמיד עדיף?</div>
-            <p><strong>לא נכון (בכללי)</strong>. אם עקומת X היא <em>מעל</em> Y בכל נקודה, אז כן, X עדיף בכל סף. אבל בגרפים אמיתיים העקומות יכולות להיחתך — במצב כזה עדיפות תלוית סף. כאן, אין חיתוך גלוי אז נראה שכן, אבל הכלל הכללי הוא ״לא בהכרח״.</p>
-          </div>
-
-          <div class="final-answer">
-            א׳: X. &nbsp;·&nbsp; ב׳: X. &nbsp;·&nbsp; ג׳: TPR ≈ 0.7 ב־FPR=0.2. &nbsp;·&nbsp; ד׳: תלוי אם העקומות נחתכות.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FINAL SUMMARY -->
-  <!-- Q17 - PR curve compute + draw -->
-  <h2>15.17 · חישוב ושרטוט Precision-Recall Curve <span class="q-points">10 נקודות</span> <span class="graph-tag">גרף</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>נתון קטע קוד הבונה <span class="term">precision-recall curve</span> עבור מחלקת POS בבעיית סיווג בינארי:</p>
-      <div class="code-label"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span><span class="name">pr_curve.py</span></div>
+</div>
+</div>
+</div>
+</div>
+<!-- FINAL SUMMARY -->
+<!-- Q17 - PR curve compute + draw -->
+<h2>15.17 · חישוב ושרטוט Precision-Recall Curve <span class="q-points">10 נקודות</span> <span class="graph-tag">גרף</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>נתון קטע קוד הבונה <span class="term">precision-recall curve</span> עבור מחלקת POS בבעיית סיווג בינארי:</p>
+<div class="code-label"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span><span class="name">pr_curve.py</span></div>
 <pre><code class="language-python">import matplotlib.pyplot as plt
 import numpy as np
 
@@ -1221,344 +1116,312 @@ plt.xlabel("Recall")
 plt.ylabel("Precision")
 plt.show()
 </code></pre>
-
-      <p><strong>סעיף א׳:</strong> ציירו את הגרף שמתקבל כתוצאה מהרצת הקוד.</p>
-      <p><strong>סעיף ב׳:</strong> הסבירו את הצורה הכללית של <span class="term">Precision-Recall Curve</span> במילים שלכם.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">שלב 1 · טבלת הספים</div>
-            <p>שלוש תצפיות חיוביות (ציונים 0.85, 0.70, 0.45) ושלוש שליליות (0.65, 0.30, 0.15).</p>
-            <table style="font-size:12px;">
-              <tr><th class="num">t</th><th class="num">TP</th><th class="num">FP</th><th class="num">FN</th><th class="num">Precision</th><th class="num">Recall</th></tr>
-              <tr><td class="num">0.1</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0.50</td><td class="num">1.00</td></tr>
-              <tr><td class="num">0.2</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td class="num">0.60</td><td class="num">1.00</td></tr>
-              <tr><td class="num">0.4</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td class="num">0.75</td><td class="num">1.00</td></tr>
-              <tr><td class="num">0.5</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">0.67</td><td class="num">0.67</td></tr>
-              <tr><td class="num">0.6</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">0.67</td><td class="num">0.67</td></tr>
-              <tr><td class="num">0.7</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">1.00</td><td class="num">0.67</td></tr>
-              <tr><td class="num">0.8</td><td class="num">1</td><td class="num">0</td><td class="num">2</td><td class="num">1.00</td><td class="num">0.33</td></tr>
-              <tr><td class="num">0.9</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">1.00</td><td class="num">0.00</td></tr>
-            </table>
-            <p>שימו לב לשורה האחרונה — בסף 0.9 אף תצפית לא מסווגת כחיובית, ולכן $TP + FP = 0$ והקוד מציב <span class="term">precision = 1</span> לפי התנאי שבסוגריים. זו מלכודת נפוצה.</p>
+<p><strong>סעיף א׳:</strong> ציירו את הגרף שמתקבל כתוצאה מהרצת הקוד.</p>
+<p><strong>סעיף ב׳:</strong> הסבירו את הצורה הכללית של <span class="term">Precision-Recall Curve</span> במילים שלכם.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">שלב 1 · טבלת הספים</div>
+<p>שלוש תצפיות חיוביות (ציונים 0.85, 0.70, 0.45) ושלוש שליליות (0.65, 0.30, 0.15).</p>
+<table style="font-size:12px;">
+<tr><th class="num">t</th><th class="num">TP</th><th class="num">FP</th><th class="num">FN</th><th class="num">Precision</th><th class="num">Recall</th></tr>
+<tr><td class="num">0.1</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0.50</td><td class="num">1.00</td></tr>
+<tr><td class="num">0.2</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td class="num">0.60</td><td class="num">1.00</td></tr>
+<tr><td class="num">0.4</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td class="num">0.75</td><td class="num">1.00</td></tr>
+<tr><td class="num">0.5</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">0.67</td><td class="num">0.67</td></tr>
+<tr><td class="num">0.6</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">0.67</td><td class="num">0.67</td></tr>
+<tr><td class="num">0.7</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">1.00</td><td class="num">0.67</td></tr>
+<tr><td class="num">0.8</td><td class="num">1</td><td class="num">0</td><td class="num">2</td><td class="num">1.00</td><td class="num">0.33</td></tr>
+<tr><td class="num">0.9</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">1.00</td><td class="num">0.00</td></tr>
+</table>
+<p>שימו לב לשורה האחרונה — בסף 0.9 אף תצפית לא מסווגת כחיובית, ולכן $TP + FP = 0$ והקוד מציב <span class="term">precision = 1</span> לפי התנאי שבסוגריים. זו מלכודת נפוצה.</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 2 · הגרף</div>
+<p>הצירים הם $x = \text{Recall}$ ו־$y = \text{Precision}$, והנקודות מחוברות בסדר שבו הקוד הוסיף אותן (מסף נמוך לסף גבוה):</p>
+<div class="figure">
+<svg viewbox="0 0 440 320" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#e7e5e0" stroke-width="0.5">
+<line x1="80" x2="380" y1="55" y2="55"></line>
+<line x1="80" x2="380" y1="107" y2="107"></line>
+<line x1="80" x2="380" y1="160" y2="160"></line>
+<line x1="80" x2="380" y1="212" y2="212"></line>
+<line x1="155" x2="155" y1="55" y2="265"></line>
+<line x1="230" x2="230" y1="55" y2="265"></line>
+<line x1="305" x2="305" y1="55" y2="265"></line>
+</g>
+<line stroke="#1c1917" stroke-width="1.5" x1="80" x2="380" y1="265" y2="265"></line>
+<line stroke="#1c1917" stroke-width="1.5" x1="80" x2="80" y1="55" y2="265"></line>
+<g fill="#44403c" font-family="JetBrains Mono" font-size="10" text-anchor="middle">
+<text x="80" y="282">0.0</text>
+<text x="155" y="282">0.25</text>
+<text x="230" y="282">0.5</text>
+<text x="305" y="282">0.75</text>
+<text x="380" y="282">1.0</text>
+</g>
+<g fill="#44403c" font-family="JetBrains Mono" font-size="10" text-anchor="end">
+<text x="75" y="268">0.0</text>
+<text x="75" y="216">0.25</text>
+<text x="75" y="164">0.5</text>
+<text x="75" y="111">0.75</text>
+<text x="75" y="59">1.0</text>
+</g>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" x="230" y="305">Recall</text>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" transform="rotate(-90, 30, 160)" x="30" y="160">Precision</text>
+<path d="M 380 160 L 380 139 L 380 108 L 280 125 L 280 55 L 180 55 L 80 55" fill="none" stroke="#1d4ed8" stroke-width="2"></path>
+<g fill="#1d4ed8">
+<circle cx="380" cy="160" r="4"></circle>
+<circle cx="380" cy="139" r="4"></circle>
+<circle cx="380" cy="108" r="4"></circle>
+<circle cx="280" cy="125" r="4"></circle>
+<circle cx="280" cy="55" r="4"></circle>
+<circle cx="180" cy="55" r="4"></circle>
+<circle cx="80" cy="55" r="4"></circle>
+</g>
+</svg>
+<div class="cap">הגרף המתקבל. שלוש הנקודות הימניות יושבות כולן על $\text{Recall} = 1$ עם precision עולה, ולכן נראות כקטע אנכי.</div>
+</div>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · הצורה הכללית</div>
+<p>עקומה עם מגמה כללית של ירידה — יש <span class="term">trade-off</span> בין <span class="term">precision</span> ל־<span class="term">recall</span> עבור מחלקה מסוימת.</p>
+<p>בסף גבוה מסווגים כחיובי רק את התצפיות הבטוחות ביותר, ולכן ה־precision גבוה אבל ה־recall נמוך. ככל שמורידים את הסף תופסים יותר חיוביים אמיתיים (recall עולה) אבל נכנסים גם יותר FP (precision יורד).</p>
+</div>
+<div class="final-answer">
+            א׳: עקומה דרך שבע הנקודות שבטבלה.  ·  ב׳: מגמת ירידה כללית, trade-off בין precision ל־recall.
           </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · הגרף</div>
-            <p>הצירים הם $x = \text{Recall}$ ו־$y = \text{Precision}$, והנקודות מחוברות בסדר שבו הקוד הוסיף אותן (מסף נמוך לסף גבוה):</p>
-            <div class="figure">
-              <svg viewBox="0 0 440 320" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="#e7e5e0" stroke-width="0.5">
-                  <line x1="80" y1="55" x2="380" y2="55"/>
-                  <line x1="80" y1="107" x2="380" y2="107"/>
-                  <line x1="80" y1="160" x2="380" y2="160"/>
-                  <line x1="80" y1="212" x2="380" y2="212"/>
-                  <line x1="155" y1="55" x2="155" y2="265"/>
-                  <line x1="230" y1="55" x2="230" y2="265"/>
-                  <line x1="305" y1="55" x2="305" y2="265"/>
-                </g>
-                <line x1="80" y1="265" x2="380" y2="265" stroke="#1c1917" stroke-width="1.5"/>
-                <line x1="80" y1="55" x2="80" y2="265" stroke="#1c1917" stroke-width="1.5"/>
-                <g font-family="JetBrains Mono" font-size="10" fill="#44403c" text-anchor="middle">
-                  <text x="80" y="282">0.0</text>
-                  <text x="155" y="282">0.25</text>
-                  <text x="230" y="282">0.5</text>
-                  <text x="305" y="282">0.75</text>
-                  <text x="380" y="282">1.0</text>
-                </g>
-                <g font-family="JetBrains Mono" font-size="10" fill="#44403c" text-anchor="end">
-                  <text x="75" y="268">0.0</text>
-                  <text x="75" y="216">0.25</text>
-                  <text x="75" y="164">0.5</text>
-                  <text x="75" y="111">0.75</text>
-                  <text x="75" y="59">1.0</text>
-                </g>
-                <text x="230" y="305" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917">Recall</text>
-                <text x="30" y="160" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917" transform="rotate(-90, 30, 160)">Precision</text>
-                <path d="M 380 160 L 380 139 L 380 108 L 280 125 L 280 55 L 180 55 L 80 55" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-                <g fill="#1d4ed8">
-                  <circle cx="380" cy="160" r="4"/>
-                  <circle cx="380" cy="139" r="4"/>
-                  <circle cx="380" cy="108" r="4"/>
-                  <circle cx="280" cy="125" r="4"/>
-                  <circle cx="280" cy="55" r="4"/>
-                  <circle cx="180" cy="55" r="4"/>
-                  <circle cx="80" cy="55" r="4"/>
-                </g>
-              </svg>
-              <div class="cap">הגרף המתקבל. שלוש הנקודות הימניות יושבות כולן על $\text{Recall} = 1$ עם precision עולה, ולכן נראות כקטע אנכי.</div>
-            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Q18 - Elbow method -->
+<h2>15.18 · חישוב ושרטוט שיטת המרפק <span class="q-points">8 נקודות</span> <span class="graph-tag">גרף</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>הורץ <span class="term">K-Means</span> על מערך נתונים עם ערכי $K$ שונים, ונמדד ה־<span class="term">inertia</span> (סכום ריבועי המרחקים לתוך כל אשכול) בכל הרצה:</p>
+<table>
+<tr><th class="num">K</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td></tr>
+<tr><th class="num">inertia</th><td class="num">1200</td><td class="num">500</td><td class="num">260</td><td class="num">210</td><td class="num">180</td><td class="num">160</td><td class="num">150</td></tr>
+</table>
+<p><strong>סעיף א׳:</strong> שרטטו את גרף ה־<span class="term">inertia</span> כפונקציה של $K$.</p>
+<p><strong>סעיף ב׳:</strong> קבעו לפי הגרף את ערך $K$ המתאים, והסבירו את הנימוק.</p>
+<p><strong>סעיף ג׳:</strong> נכון או לא נכון — מכיוון ש־inertia ממשיך לרדת גם אחרי $K = 5$, כדאי לבחור את $K$ הגדול ביותר האפשרי.</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">שלב 1 · חישוב הירידות</div>
+<p>הדרך המהירה לאתר את המרפק היא לחשב את גודל הירידה בין ערכי $K$ עוקבים:</p>
+<table style="font-size:12px;">
+<tr><th>מעבר</th><th class="num">1←2</th><th class="num">2←3</th><th class="num">3←4</th><th class="num">4←5</th><th class="num">5←6</th><th class="num">6←7</th></tr>
+<tr><th>ירידה</th><td class="num">700</td><td class="num">240</td><td class="num">50</td><td class="num">30</td><td class="num">20</td><td class="num">10</td></tr>
+</table>
+<p>הירידות החדות הן עד $K = 3$. מ־$K = 3$ ואילך הירידה קטנה בסדר גודל (50 ופחות מול 240 ו־700).</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 2 · הגרף</div>
+<div class="figure">
+<svg viewbox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#e7e5e0" stroke-width="0.5">
+<line x1="80" x2="420" y1="50" y2="50"></line>
+<line x1="80" x2="420" y1="100" y2="100"></line>
+<line x1="80" x2="420" y1="150" y2="150"></line>
+<line x1="80" x2="420" y1="200" y2="200"></line>
+</g>
+<line stroke="#1c1917" stroke-width="1.5" x1="80" x2="420" y1="250" y2="250"></line>
+<line stroke="#1c1917" stroke-width="1.5" x1="80" x2="80" y1="40" y2="250"></line>
+<g fill="#44403c" font-family="JetBrains Mono" font-size="10" text-anchor="middle">
+<text x="110" y="267">1</text>
+<text x="160" y="267">2</text>
+<text x="210" y="267">3</text>
+<text x="260" y="267">4</text>
+<text x="310" y="267">5</text>
+<text x="360" y="267">6</text>
+<text x="410" y="267">7</text>
+</g>
+<g fill="#44403c" font-family="JetBrains Mono" font-size="10" text-anchor="end">
+<text x="75" y="253">0</text>
+<text x="75" y="204">300</text>
+<text x="75" y="154">600</text>
+<text x="75" y="104">900</text>
+<text x="75" y="54">1200</text>
+</g>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" x="250" y="288">מספר אשכולות (K)</text>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" transform="rotate(-90, 28, 145)" x="28" y="145">Inertia</text>
+<path d="M 110 50 L 160 167 L 210 207 L 260 215 L 310 220 L 360 223 L 410 225" fill="none" stroke="#4f46e5" stroke-width="2.5"></path>
+<g fill="#4f46e5">
+<circle cx="110" cy="50" r="4"></circle>
+<circle cx="160" cy="167" r="4"></circle>
+<circle cx="210" cy="207" r="4"></circle>
+<circle cx="260" cy="215" r="4"></circle>
+<circle cx="310" cy="220" r="4"></circle>
+<circle cx="360" cy="223" r="4"></circle>
+<circle cx="410" cy="225" r="4"></circle>
+</g>
+<circle cx="210" cy="207" fill="none" r="11" stroke="#dc2626" stroke-width="2.5"></circle>
+<text fill="#dc2626" font-family="Assistant" font-size="12" font-weight="700" x="228" y="182">המרפק</text>
+</svg>
+<div class="cap">גרף שיטת המרפק. הירידה החדה נעצרת ב־$K = 3$, ומשם העקומה כמעט שטוחה.</div>
+</div>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · בחירת K</div>
+<p><strong>$K = 3$.</strong> זו הנקודה שבה העקומה ״נשברת״ — לפניה כל תוספת אשכול מורידה את ה־inertia משמעותית, ואחריה התוספת שולית. זהו האיזון בין פשטות המודל לבין איכות ההתאמה.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · האם לבחור K מקסימלי?</div>
+<p><strong>לא נכון.</strong> ה־inertia תמיד יורד כאשר $K$ גדל — בקיצון, כאשר $K$ שווה למספר התצפיות, כל נקודה היא אשכול משל עצמה וה־inertia הוא אפס. זה לא מלמד דבר על מבנה הנתונים ומהווה <span class="term">overfitting</span> מובהק.</p>
+<p>לכן בוחרים לפי המרפק ולא לפי הערך המינימלי.</p>
+</div>
+<div class="final-answer">
+            א׳: עקומה יורדת חדות ואז מתיישרת.  ·  ב׳: $K = 3$.  ·  ג׳: לא נכון.
           </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · הצורה הכללית</div>
-            <p>עקומה עם מגמה כללית של ירידה — יש <span class="term">trade-off</span> בין <span class="term">precision</span> ל־<span class="term">recall</span> עבור מחלקה מסוימת.</p>
-            <p>בסף גבוה מסווגים כחיובי רק את התצפיות הבטוחות ביותר, ולכן ה־precision גבוה אבל ה־recall נמוך. ככל שמורידים את הסף תופסים יותר חיוביים אמיתיים (recall עולה) אבל נכנסים גם יותר FP (precision יורד).</p>
-          </div>
-
-          <div class="final-answer">
-            א׳: עקומה דרך שבע הנקודות שבטבלה. &nbsp;·&nbsp; ב׳: מגמת ירידה כללית, trade-off בין precision ל־recall.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q18 - Elbow method -->
-  <h2>15.18 · חישוב ושרטוט שיטת המרפק <span class="q-points">8 נקודות</span> <span class="graph-tag">גרף</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>הורץ <span class="term">K-Means</span> על מערך נתונים עם ערכי $K$ שונים, ונמדד ה־<span class="term">inertia</span> (סכום ריבועי המרחקים לתוך כל אשכול) בכל הרצה:</p>
-
-      <table>
-        <tr><th class="num">K</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td></tr>
-        <tr><th class="num">inertia</th><td class="num">1200</td><td class="num">500</td><td class="num">260</td><td class="num">210</td><td class="num">180</td><td class="num">160</td><td class="num">150</td></tr>
-      </table>
-
-      <p><strong>סעיף א׳:</strong> שרטטו את גרף ה־<span class="term">inertia</span> כפונקציה של $K$.</p>
-      <p><strong>סעיף ב׳:</strong> קבעו לפי הגרף את ערך $K$ המתאים, והסבירו את הנימוק.</p>
-      <p><strong>סעיף ג׳:</strong> נכון או לא נכון — מכיוון ש־inertia ממשיך לרדת גם אחרי $K = 5$, כדאי לבחור את $K$ הגדול ביותר האפשרי.</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">שלב 1 · חישוב הירידות</div>
-            <p>הדרך המהירה לאתר את המרפק היא לחשב את גודל הירידה בין ערכי $K$ עוקבים:</p>
-            <table style="font-size:12px;">
-              <tr><th>מעבר</th><th class="num">1←2</th><th class="num">2←3</th><th class="num">3←4</th><th class="num">4←5</th><th class="num">5←6</th><th class="num">6←7</th></tr>
-              <tr><th>ירידה</th><td class="num">700</td><td class="num">240</td><td class="num">50</td><td class="num">30</td><td class="num">20</td><td class="num">10</td></tr>
-            </table>
-            <p>הירידות החדות הן עד $K = 3$. מ־$K = 3$ ואילך הירידה קטנה בסדר גודל (50 ופחות מול 240 ו־700).</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · הגרף</div>
-            <div class="figure">
-              <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="#e7e5e0" stroke-width="0.5">
-                  <line x1="80" y1="50" x2="420" y2="50"/>
-                  <line x1="80" y1="100" x2="420" y2="100"/>
-                  <line x1="80" y1="150" x2="420" y2="150"/>
-                  <line x1="80" y1="200" x2="420" y2="200"/>
-                </g>
-                <line x1="80" y1="250" x2="420" y2="250" stroke="#1c1917" stroke-width="1.5"/>
-                <line x1="80" y1="40" x2="80" y2="250" stroke="#1c1917" stroke-width="1.5"/>
-                <g font-family="JetBrains Mono" font-size="10" fill="#44403c" text-anchor="middle">
-                  <text x="110" y="267">1</text>
-                  <text x="160" y="267">2</text>
-                  <text x="210" y="267">3</text>
-                  <text x="260" y="267">4</text>
-                  <text x="310" y="267">5</text>
-                  <text x="360" y="267">6</text>
-                  <text x="410" y="267">7</text>
-                </g>
-                <g font-family="JetBrains Mono" font-size="10" fill="#44403c" text-anchor="end">
-                  <text x="75" y="253">0</text>
-                  <text x="75" y="204">300</text>
-                  <text x="75" y="154">600</text>
-                  <text x="75" y="104">900</text>
-                  <text x="75" y="54">1200</text>
-                </g>
-                <text x="250" y="288" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917">מספר אשכולות (K)</text>
-                <text x="28" y="145" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917" transform="rotate(-90, 28, 145)">Inertia</text>
-                <path d="M 110 50 L 160 167 L 210 207 L 260 215 L 310 220 L 360 223 L 410 225" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
-                <g fill="#4f46e5">
-                  <circle cx="110" cy="50" r="4"/>
-                  <circle cx="160" cy="167" r="4"/>
-                  <circle cx="210" cy="207" r="4"/>
-                  <circle cx="260" cy="215" r="4"/>
-                  <circle cx="310" cy="220" r="4"/>
-                  <circle cx="360" cy="223" r="4"/>
-                  <circle cx="410" cy="225" r="4"/>
-                </g>
-                <circle cx="210" cy="207" r="11" fill="none" stroke="#dc2626" stroke-width="2.5"/>
-                <text x="228" y="182" font-family="Assistant" font-size="12" font-weight="700" fill="#dc2626">המרפק</text>
-              </svg>
-              <div class="cap">גרף שיטת המרפק. הירידה החדה נעצרת ב־$K = 3$, ומשם העקומה כמעט שטוחה.</div>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · בחירת K</div>
-            <p><strong>$K = 3$.</strong> זו הנקודה שבה העקומה ״נשברת״ — לפניה כל תוספת אשכול מורידה את ה־inertia משמעותית, ואחריה התוספת שולית. זהו האיזון בין פשטות המודל לבין איכות ההתאמה.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · האם לבחור K מקסימלי?</div>
-            <p><strong>לא נכון.</strong> ה־inertia תמיד יורד כאשר $K$ גדל — בקיצון, כאשר $K$ שווה למספר התצפיות, כל נקודה היא אשכול משל עצמה וה־inertia הוא אפס. זה לא מלמד דבר על מבנה הנתונים ומהווה <span class="term">overfitting</span> מובהק.</p>
-            <p>לכן בוחרים לפי המרפק ולא לפי הערך המינימלי.</p>
-          </div>
-
-          <div class="final-answer">
-            א׳: עקומה יורדת חדות ואז מתיישרת. &nbsp;·&nbsp; ב׳: $K = 3$. &nbsp;·&nbsp; ג׳: לא נכון.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Q19 - Histogram reading -->
-  <h2>15.19 · קריאת היסטוגרמה והטיה <span class="q-points">7 נקודות</span> <span class="graph-tag">גרף</span></h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>השאלה</div>
-    <div class="box-body">
-      <p>נאספו נתוני שכר חודשי (באלפי שקלים) מ־80 עובדים. ההתפלגות מוצגת בהיסטוגרמה:</p>
-
-      <div class="figure">
-        <svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg">
-          <line x1="70" y1="250" x2="400" y2="250" stroke="#1c1917" stroke-width="1.5"/>
-          <line x1="70" y1="60" x2="70" y2="250" stroke="#1c1917" stroke-width="1.5"/>
-
-          <rect x="72" y="178" width="40" height="72" fill="#c7d2fe" stroke="#4f46e5"/>
-          <rect x="114" y="82" width="40" height="168" fill="#c7d2fe" stroke="#4f46e5"/>
-          <rect x="156" y="130" width="40" height="120" fill="#c7d2fe" stroke="#4f46e5"/>
-          <rect x="198" y="190" width="40" height="60" fill="#c7d2fe" stroke="#4f46e5"/>
-          <rect x="240" y="220" width="40" height="30" fill="#c7d2fe" stroke="#4f46e5"/>
-          <rect x="282" y="232" width="40" height="18" fill="#c7d2fe" stroke="#4f46e5"/>
-          <rect x="324" y="238" width="40" height="12" fill="#c7d2fe" stroke="#4f46e5"/>
-
-          <g font-family="JetBrains Mono" font-size="11" fill="#1c1917" text-anchor="middle" font-weight="700">
-            <text x="92" y="172">12</text>
-            <text x="134" y="76">28</text>
-            <text x="176" y="124">20</text>
-            <text x="218" y="184">10</text>
-            <text x="260" y="214">5</text>
-            <text x="302" y="226">3</text>
-            <text x="344" y="232">2</text>
-          </g>
-
-          <g font-family="JetBrains Mono" font-size="9" fill="#44403c" text-anchor="middle">
-            <text x="92" y="265">5-10</text>
-            <text x="134" y="265">10-15</text>
-            <text x="176" y="265">15-20</text>
-            <text x="218" y="265">20-25</text>
-            <text x="260" y="265">25-30</text>
-            <text x="302" y="265">30-35</text>
-            <text x="344" y="265">35-40</text>
-          </g>
-
-          <text x="230" y="288" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917">שכר חודשי (אלפי ש״ח)</text>
-          <text x="28" y="155" text-anchor="middle" font-family="Assistant" font-size="12" fill="#1c1917" transform="rotate(-90, 28, 155)">תדירות</text>
-        </svg>
-        <div class="cap">היסטוגרמת שכר של 80 עובדים, בתחומים ברוחב 5 אלף ש״ח.</div>
-      </div>
-
-      <p><strong>סעיף א׳:</strong> האם ההתפלגות מוטה? לאיזה כיוון?</p>
-      <p><strong>סעיף ב׳:</strong> מי גדול יותר — הממוצע או החציון? נמקו בלי לחשב.</p>
-      <p><strong>סעיף ג׳:</strong> חשבו את הממוצע המקורב לפי אמצעי התחומים.</p>
-      <p><strong>סעיף ד׳:</strong> באיזה תחום נמצא החציון?</p>
-      <p><strong>סעיף ה׳:</strong> איזה מדד מרכזי עדיף לדווח עליו כאן, ומדוע?</p>
-
-      <div class="exercise-card">
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-          <div class="step">
-            <div class="step-label">סעיף א׳ · כיוון ההטיה</div>
-            <p>מרבית התצפיות מרוכזות בתחומים הנמוכים, ומימין נמתח זנב ארוך ודק של שכר גבוה (10, 5, 3, 2 עובדים).</p>
-            <p>זנב ימני פירושו <strong>הטיה חיובית</strong> (right-skewed / positively skewed).</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב׳ · ממוצע מול חציון</div>
-            <p><strong>הממוצע גדול מהחציון.</strong> הזנב הימני מכיל ערכים קיצוניים גבוהים שמושכים את הממוצע כלפי מעלה, בעוד החציון מבוסס על מיקום בלבד ולכן כמעט לא מושפע מהם.</p>
-            <p>זהו הכלל הכללי — בהטיה חיובית: ממוצע $>$ חציון. בהטיה שלילית: ממוצע $<$ חציון.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ג׳ · חישוב הממוצע</div>
-            <p>מכפילים כל אמצע תחום בתדירות שלו, מסכמים, ומחלקים ב־80:</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q19 - Histogram reading -->
+<h2>15.19 · קריאת היסטוגרמה והטיה <span class="q-points">7 נקודות</span> <span class="graph-tag">גרף</span></h2>
+<div class="box exercise">
+<div class="box-head"><span class="icon">📝</span>השאלה</div>
+<div class="box-body">
+<p>נאספו נתוני שכר חודשי (באלפי שקלים) מ־80 עובדים. ההתפלגות מוצגת בהיסטוגרמה:</p>
+<div class="figure">
+<svg viewbox="0 0 440 300" xmlns="http://www.w3.org/2000/svg">
+<line stroke="#1c1917" stroke-width="1.5" x1="70" x2="400" y1="250" y2="250"></line>
+<line stroke="#1c1917" stroke-width="1.5" x1="70" x2="70" y1="60" y2="250"></line>
+<rect fill="#c7d2fe" height="72" stroke="#4f46e5" width="40" x="72" y="178"></rect>
+<rect fill="#c7d2fe" height="168" stroke="#4f46e5" width="40" x="114" y="82"></rect>
+<rect fill="#c7d2fe" height="120" stroke="#4f46e5" width="40" x="156" y="130"></rect>
+<rect fill="#c7d2fe" height="60" stroke="#4f46e5" width="40" x="198" y="190"></rect>
+<rect fill="#c7d2fe" height="30" stroke="#4f46e5" width="40" x="240" y="220"></rect>
+<rect fill="#c7d2fe" height="18" stroke="#4f46e5" width="40" x="282" y="232"></rect>
+<rect fill="#c7d2fe" height="12" stroke="#4f46e5" width="40" x="324" y="238"></rect>
+<g fill="#1c1917" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">
+<text x="92" y="172">12</text>
+<text x="134" y="76">28</text>
+<text x="176" y="124">20</text>
+<text x="218" y="184">10</text>
+<text x="260" y="214">5</text>
+<text x="302" y="226">3</text>
+<text x="344" y="232">2</text>
+</g>
+<g fill="#44403c" font-family="JetBrains Mono" font-size="9" text-anchor="middle">
+<text x="92" y="265">5-10</text>
+<text x="134" y="265">10-15</text>
+<text x="176" y="265">15-20</text>
+<text x="218" y="265">20-25</text>
+<text x="260" y="265">25-30</text>
+<text x="302" y="265">30-35</text>
+<text x="344" y="265">35-40</text>
+</g>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" x="230" y="288">שכר חודשי (אלפי ש״ח)</text>
+<text fill="#1c1917" font-family="Assistant" font-size="12" text-anchor="middle" transform="rotate(-90, 28, 155)" x="28" y="155">תדירות</text>
+</svg>
+<div class="cap">היסטוגרמת שכר של 80 עובדים, בתחומים ברוחב 5 אלף ש״ח.</div>
+</div>
+<p><strong>סעיף א׳:</strong> האם ההתפלגות מוטה? לאיזה כיוון?</p>
+<p><strong>סעיף ב׳:</strong> מי גדול יותר — הממוצע או <span class="gt" data-tip="הערך האמצעי אחרי מיון. מושפע מחריגים פחות מהממוצע." tabindex="0">החציון</span>? נמקו בלי לחשב.</p>
+<p><strong>סעיף ג׳:</strong> חשבו את הממוצע המקורב לפי אמצעי התחומים.</p>
+<p><strong>סעיף ד׳:</strong> באיזה תחום נמצא החציון?</p>
+<p><strong>סעיף ה׳:</strong> איזה מדד מרכזי עדיף לדווח עליו כאן, ומדוע?</p>
+<div class="exercise-card">
+<button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
+<div class="solution">
+<div class="step">
+<div class="step-label">סעיף א׳ · כיוון ההטיה</div>
+<p>מרבית התצפיות מרוכזות בתחומים הנמוכים, ומימין נמתח זנב ארוך ודק של שכר גבוה (10, 5, 3, 2 עובדים).</p>
+<p>זנב ימני פירושו <strong>הטיה חיובית</strong> (right-skewed / positively skewed).</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב׳ · ממוצע מול חציון</div>
+<p><strong>הממוצע גדול מהחציון.</strong> הזנב הימני מכיל ערכים קיצוניים גבוהים שמושכים את הממוצע כלפי מעלה, בעוד החציון מבוסס על מיקום בלבד ולכן כמעט לא מושפע מהם.</p>
+<p>זהו הכלל הכללי — בהטיה חיובית: ממוצע $&gt;$ חציון. בהטיה שלילית: ממוצע $&lt;$ חציון.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג׳ · חישוב הממוצע</div>
+<p>מכפילים כל אמצע תחום בתדירות שלו, מסכמים, ומחלקים ב־80:</p>
             $$\frac{7.5 \cdot 12 + 12.5 \cdot 28 + 17.5 \cdot 20 + 22.5 \cdot 10 + 27.5 \cdot 5 + 32.5 \cdot 3 + 37.5 \cdot 2}{80}$$
             $$= \frac{90 + 350 + 350 + 225 + 137.5 + 97.5 + 75}{80} = \frac{1325}{80} \approx 16.6$$
             <p>הממוצע המקורב הוא כ־16.6 אלף ש״ח.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ד׳ · מיקום החציון</div>
-            <p>עם $n = 80$, החציון נמצא בין התצפית ה־40 לתצפית ה־41. נבנה תדירות מצטברת:</p>
-            <table style="font-size:12px;">
-              <tr><th>תחום</th><th class="num">תדירות</th><th class="num">מצטבר</th></tr>
-              <tr><td>5-10</td><td class="num">12</td><td class="num">12</td></tr>
-              <tr><td class="highlight">10-15</td><td class="num highlight">28</td><td class="num highlight">40</td></tr>
-              <tr><td class="highlight">15-20</td><td class="num highlight">20</td><td class="num highlight">60</td></tr>
-              <tr><td>20-25</td><td class="num">10</td><td class="num">70</td></tr>
-              <tr><td>25-30</td><td class="num">5</td><td class="num">75</td></tr>
-              <tr><td>30-35</td><td class="num">3</td><td class="num">78</td></tr>
-              <tr><td>35-40</td><td class="num">2</td><td class="num">80</td></tr>
-            </table>
-            <p>התצפית ה־40 היא האחרונה בתחום 10-15, והתצפית ה־41 היא הראשונה בתחום 15-20. לכן <strong>החציון נמצא סביב הגבול 15</strong>.</p>
-            <p>שימו לב שאכן $16.6 > 15$, כלומר החישוב מאשש את הנימוק שבסעיף ב׳.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ה׳ · איזה מדד לדווח</div>
-            <p><strong>החציון.</strong> בהתפלגות מוטה עם זנב של ערכים קיצוניים, הממוצע מציג תמונה מטעה — הוא מושך כלפי מעלה בגלל מיעוט של משכורות גבוהות ואינו מייצג את העובד הטיפוסי.</p>
-            <p>החציון עמיד בפני ערכים קיצוניים ולכן מתאר טוב יותר את מרכז ההתפלגות. זו הסיבה שדיווחי שכר במשק מציגים בדרך כלל שכר חציוני ולא ממוצע.</p>
-          </div>
-
-          <div class="final-answer">
-            א׳: הטיה חיובית (זנב ימני). &nbsp;·&nbsp; ב׳: ממוצע $>$ חציון. &nbsp;·&nbsp; ג׳: כ־16.6. &nbsp;·&nbsp; ד׳: סביב 15 (גבול התחומים 10-15 ו־15-20). &nbsp;·&nbsp; ה׳: החציון, בגלל עמידות לערכים קיצוניים.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <h2>סיכום מהיר לרגע לפני המבחן</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>הנקודות שהכי סביר לפתור נכון בקלות</div>
-    <div class="box-body">
-      <ol>
-        <li>
-          <strong>נורמלית</strong> — תמיד: $k = \mu + Z \sigma$. אם ידוע $P(X&lt;k) = p$, מצא $Z(p)$ בטבלה.
-        </li>
-        <li>
-          <strong>שינויים לינאריים</strong> — $E(aX+b) = a\mu + b$, $\sigma_{new} = |a|\sigma$.
-        </li>
-        <li>
-          <strong>גודל מדגם</strong> — $N \propto 1/w^2$ (רוחב חצי &larr; $N$ פי 4), $N \propto \sigma^2$, $N \propto Z^2$.
-        </li>
-        <li>
-          <strong>Multi-collinearity</strong> — פוגע בפרשנות מקדמים ובמובהקות, לא ב־$R^2$ ולא בניבוי. תמיד לחשוד אם מתאם &gt; 0.7.
-        </li>
-        <li>
-          <strong>KNN</strong> — חובה feature scaling! K גדול &larr; underfitting, K=1 &larr; overfitting.
-        </li>
-        <li>
-          <strong>Softmax בפלט</strong> חובה לסיווג רב־מחלקתי. ReLU/sigmoid בפלט לא נותן התפלגות.
-        </li>
-        <li>
-          <strong>PCA — שונות מוסברת</strong> — סכם ערכים עצמיים, חלק לסכום הכולל. סף 90% ← ספירה מצטברת.
-        </li>
-        <li>
-          <strong>שונות ↔ חשיבות לסיווג</strong> — לא זהים. אל תאמר ״רכיב עם שונות נמוכה חסר חשיבות״.
-        </li>
-        <li>
-          <strong>הורדת סף באוטואנקודר</strong> — יותר positives, recall עולה, precision של negatives יורדת.
-        </li>
-        <li>
-          <strong>PR/ROC curves</strong> — $\text{AUC} = 1$ מושלם ו־$0.5$ אקראי, ועדיף המסווג שעקומתו קרובה יותר לפינה השמאלית־עליונה &nbsp;·&nbsp; בנה תמיד את טבלת הספים לפני השרטוט.
-        </li>
-        <li>
-          <strong>Confusion matrix רב־מחלקתית</strong> — סכום עמודה = TP+FP של המחלקה. סכום שורה = TP+FN של המחלקה.
-        </li>
-        <li>
-          <strong>CNN</strong> — יתרונות: פחות פרמטרים מ־FC, weight sharing, היררכיית מאפיינים. אין הבטחות של דיוק מקסימלי.
-        </li>
-      </ol>
-    </div>
-  </div>
-
-  <div style="height: 60px"></div>
-
-</main>
-
 </div>
+<div class="step">
+<div class="step-label">סעיף ד׳ · מיקום החציון</div>
+<p>עם $n = 80$, החציון נמצא בין התצפית ה־40 לתצפית ה־41. נבנה תדירות מצטברת:</p>
+<table style="font-size:12px;">
+<tr><th>תחום</th><th class="num">תדירות</th><th class="num">מצטבר</th></tr>
+<tr><td>5-10</td><td class="num">12</td><td class="num">12</td></tr>
+<tr><td class="highlight">10-15</td><td class="num highlight">28</td><td class="num highlight">40</td></tr>
+<tr><td class="highlight">15-20</td><td class="num highlight">20</td><td class="num highlight">60</td></tr>
+<tr><td>20-25</td><td class="num">10</td><td class="num">70</td></tr>
+<tr><td>25-30</td><td class="num">5</td><td class="num">75</td></tr>
+<tr><td>30-35</td><td class="num">3</td><td class="num">78</td></tr>
+<tr><td>35-40</td><td class="num">2</td><td class="num">80</td></tr>
+</table>
+<p>התצפית ה־40 היא האחרונה בתחום 10-15, והתצפית ה־41 היא הראשונה בתחום 15-20. לכן <strong>החציון נמצא סביב הגבול 15</strong>.</p>
+<p>שימו לב שאכן $16.6 &gt; 15$, כלומר החישוב מאשש את הנימוק שבסעיף ב׳.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ה׳ · איזה מדד לדווח</div>
+<p><strong>החציון.</strong> בהתפלגות מוטה עם זנב של ערכים קיצוניים, הממוצע מציג תמונה מטעה — הוא מושך כלפי מעלה בגלל מיעוט של משכורות גבוהות ואינו מייצג את העובד הטיפוסי.</p>
+<p>החציון עמיד בפני ערכים קיצוניים ולכן מתאר טוב יותר את מרכז ההתפלגות. זו הסיבה שדיווחי שכר במשק מציגים בדרך כלל שכר חציוני ולא ממוצע.</p>
+</div>
+<div class="final-answer">
+            א׳: הטיה חיובית (זנב ימני).  ·  ב׳: ממוצע $&gt;$ חציון.  ·  ג׳: כ־16.6.  ·  ד׳: סביב 15 (גבול התחומים 10-15 ו־15-20).  ·  ה׳: החציון, בגלל עמידות לערכים קיצוניים.
+          </div>
+</div>
+</div>
+</div>
+</div>
+<h2>סיכום מהיר לרגע לפני המבחן</h2>
+<div class="box summary">
+<div class="box-head"><span class="icon">📌</span>הנקודות שהכי סביר לפתור נכון בקלות</div>
+<div class="box-body">
+<ol>
+<li>
+<strong>נורמלית</strong> — תמיד: $k = \mu + Z \sigma$. אם ידוע $P(X&lt;k) = p$, מצא $Z(p)$ בטבלה.
+        </li>
+<li>
+<strong>שינויים לינאריים</strong> — $E(aX+b) = a\mu + b$, $\sigma_{new} = |a|\sigma$.
+        </li>
+<li>
+<strong>גודל מדגם</strong> — $N \propto 1/w^2$ (רוחב חצי ← $N$ פי 4), $N \propto \sigma^2$, $N \propto Z^2$.
+        </li>
+<li>
+<strong>Multi-collinearity</strong> — פוגע בפרשנות מקדמים ובמובהקות, לא ב־$R^2$ ולא בניבוי. תמיד לחשוד אם מתאם &gt; 0.7.
+        </li>
+<li>
+<strong>KNN</strong> — חובה feature scaling! K גדול ← <span class="gt" data-tip="המודל פשוט מדי, וחלש גם על נתוני האימון." tabindex="0">underfitting</span>, K=1 ← <span class="gt" data-tip="המודל למד גם את הרעש של האימון, ולכן הוא חלש על נתונים חדשים." tabindex="0">overfitting</span>.
+        </li>
+<li>
+<strong>Softmax בפלט</strong> חובה לסיווג רב־מחלקתי. ReLU/<span class="gt" data-tip="פונקציה שדוחסת כל מספר לטווח שבין 0 ל-1." tabindex="0">sigmoid</span> בפלט לא נותן התפלגות.
+        </li>
+<li>
+<strong>PCA — שונות מוסברת</strong> — סכם ערכים עצמיים, חלק לסכום הכולל. סף 90% ← ספירה מצטברת.
+        </li>
+<li>
+<strong>שונות ↔ חשיבות לסיווג</strong> — לא זהים. אל תאמר ״רכיב עם שונות נמוכה חסר חשיבות״.
+        </li>
+<li>
+<strong>הורדת סף באוטואנקודר</strong> — יותר positives, recall עולה, precision של negatives יורדת.
+        </li>
+<li>
+<strong>PR/ROC curves</strong> — $\text{AUC} = 1$ מושלם ו־$0.5$ אקראי, ועדיף המסווג שעקומתו קרובה יותר לפינה השמאלית־עליונה  ·  בנה תמיד את טבלת הספים לפני השרטוט.
+        </li>
+<li>
+<strong>Confusion matrix רב־מחלקתית</strong> — סכום עמודה = TP+FP של המחלקה. סכום שורה = TP+FN של המחלקה.
+        </li>
+<li>
+<strong>CNN</strong> — יתרונות: פחות פרמטרים מ־FC, weight sharing, היררכיית מאפיינים. אין הבטחות של דיוק מקסימלי.
+        </li>
+</ol>
+</div>
+</div>
+<div style="height: 60px"></div>
+</main>
+</div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

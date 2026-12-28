@@ -187,14 +187,14 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>חמש תכונות שצריך לזכור</span></div>
 <div class="kbox-b">
-<p>ההתפלגות הנורמלית (<strong>normal</strong>, נקראת גם <strong>Gaussian</strong> או פעמון) מאופיינת על ידי שני פרמטרים: התוחלת $\mu$ וסטיית התקן $\sigma$. מסמנים:</p>
+<p>ההתפלגות הנורמלית (<strong>normal</strong>, נקראת גם <strong>Gaussian</strong> או פעמון) מאופיינת על ידי שני פרמטרים: התוחלת $\mu$ <span class="gt" data-tip="שורש השונות: כמה הערכים מתפזרים סביב הממוצע, ביחידות המקוריות." tabindex="0">וסטיית התקן</span> $\sigma$. מסמנים:</p>
 
       $$X \sim N(\mu, \sigma)$$
 
       <p>תכונות:</p>
 <ol>
 <li><strong>סימטרית סביב הממוצע</strong> — חצי מהשטח משמאל למרכז, חצי מימין.</li>
-<li><strong>ממוצע = חציון = שכיח</strong>. מצב נדיר! בהתפלגויות אחרות זה לא מתקיים.</li>
+<li><strong>ממוצע = <span class="gt" data-tip="הערך האמצעי אחרי מיון. מושפע מחריגים פחות מהממוצע." tabindex="0">חציון</span> = שכיח</strong>. מצב נדיר! בהתפלגויות אחרות זה לא מתקיים.</li>
 <li><strong>מרוכזת במרכז, דלילה בקצוות.</strong></li>
 <li><strong>~68%</strong> מהמסה נמצא בטווח $\mu \pm \sigma$.</li>
 <li><strong>~95%</strong> נמצא בטווח $\mu \pm 1.96\sigma$.</li>
@@ -227,7 +227,7 @@
       <p>למשל:</p>
 <ul>
 <li><strong>Z(0.95) = 1.64</strong> — כי 95% מהמסה נמצא משמאל ל־1.64.</li>
-<li><strong>Z(0.975) = 1.96</strong> — שמיש מאוד לרווח סמך של 95%.</li>
+<li><strong>Z(0.975) = 1.96</strong> — שמיש מאוד <span class="gt" data-tip="טווח שמחושב מהמדגם, ובשיטה שלו נופל הפרמטר האמיתי באחוז קבוע מהמדגמים, למשל 95%." tabindex="0">לרווח סמך</span> של 95%.</li>
 <li><strong>Z(0.05) = -1.64</strong> — כי 5% נמצא משמאל ל־-1.64 (סימטריה).</li>
 </ul>
 <div class="keypoint">
@@ -310,7 +310,7 @@
 <div class="kbox-h"><span>משפט הגבול המרכזי (Central Limit Theorem)</span></div>
 <div class="kbox-b">
 <p>
-        בהינתן אוכלוסייה עם תוחלת $\mu$ ושונות $\sigma^2$,
+        בהינתן אוכלוסייה עם תוחלת $\mu$ <span class="gt" data-tip="ממוצע ריבועי המרחקים מהממוצע." tabindex="0">ושונות</span> $\sigma^2$,
         ההתפלגות של ממוצעי המדגמים מתקרבת ל<strong>התפלגות נורמלית</strong> עם תוחלת $\mu$ ושונות $\sigma^2 / n$,
         כאשר $n$ (גודל המדגם) גדל.
       </p>
@@ -453,7 +453,6 @@ print(ci_builtin)  # (22.30, 24.10)
     <span class="term">norm.cdf(z)</span> זה ההפך — מקבלת z, מחזירה הסתברות.
   </div>
 <!-- ============== 8. COMMON MISTAKES ============== -->
-
 <div class="kbox warn">
 <div class="kbox-h"><span>שש טעויות נפוצות</span></div>
 <div class="kbox-b">
@@ -787,7 +786,6 @@ print(ci_builtin)  # (22.30, 24.10)
 </div>
 </div>
 <!-- ============== 10. SUMMARY ============== -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -822,5 +820,6 @@ print(ci_builtin)  # (22.30, 24.10)
 <div style="height: 60px"></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

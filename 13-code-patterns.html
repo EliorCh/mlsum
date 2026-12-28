@@ -410,7 +410,7 @@ coeffs = pd.DataFrame({
 print(coeffs)
 </code></pre>
 <div class="keypoint">
-<strong>זכור:</strong> <span class="term">fit_transform</span> על train, רק <strong>transform</strong> על test/validation. אחרת — data leakage.
+<strong>זכור:</strong> <span class="term">fit_transform</span> על train, רק <strong>transform</strong> על test/<span class="gt" data-tip="נתונים שלא מתאמנים עליהם, ובעזרתם בוחרים פרמטרים כמו K." tabindex="0">validation</span>. אחרת — <span class="gt" data-tip="מידע מה-test שחודר לאימון, ולכן התוצאה נראית טובה מהאמת." tabindex="0">data leakage</span>.
       </div>
 </div>
 </div>
@@ -478,7 +478,7 @@ test_acc = accuracy_score(y_test, clf_final.predict(X_test_s))
 print(f'Best k={best_k}, Test accuracy: {test_acc:.4f}')
 </code></pre>
 <div class="keypoint">
-<strong>חוק זהב:</strong> טיוב hyperparameter על <em>validation</em>, הערכה סופית על <em>test</em>. בשום מקרה לא משתמשים ב-test יותר מפעם אחת.
+<strong>חוק זהב:</strong> טיוב <span class="gt" data-tip="פרמטר שקובעים לפני האימון, למשל K ב-KNN. המודל לא לומד אותו." tabindex="0">hyperparameter</span> על <em>validation</em>, הערכה סופית על <em>test</em>. בשום מקרה לא משתמשים ב-test יותר מפעם אחת.
       </div>
 </div>
 </div>
@@ -556,7 +556,6 @@ for r in candidate_radii:
 </div>
 </div>
 <!-- =================== 6. COMMON GOTCHAS =================== -->
-
 <div class="kbox warn">
 <div class="kbox-h"><span>טעויות נפוצות</span></div>
 <div class="kbox-b">
@@ -565,7 +564,7 @@ for r in candidate_radii:
 <strong>fit_transform על validation/test.</strong> <em>תמיד</em> רק transform על test, fit רק על train.
         </li>
 <li>
-<strong>שכחת drop_first ב־get_dummies.</strong> בלי <span class="term">drop_first=True</span>, יוצרים multi-collinearity מושלם. הרגרסיה תיכשל או תיתן תוצאות מוזרות.
+<strong>שכחת drop_first ב־get_dummies.</strong> בלי <span class="term">drop_first=True</span>, יוצרים <span class="gt" data-tip="משתנים מסבירים שקשורים מאוד זה לזה, ולכן המקדמים שלהם לא יציבים." tabindex="0">multi-collinearity</span> מושלם. הרגרסיה תיכשל או תיתן תוצאות מוזרות.
         </li>
 <li>
 <strong>השוואת תאריכים כמחרוזות.</strong> <span class="term">df['Date'] &gt; '2019-02-01'</span> עובד רק אחרי <span class="term">pd.to_datetime</span>. אחרת זאת השוואת מחרוזות מילולית.
@@ -630,5 +629,6 @@ for r in candidate_radii:
 <div style="height: 60px"></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

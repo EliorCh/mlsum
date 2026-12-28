@@ -745,7 +745,7 @@
 <main id="top">
 <span class="page-eyebrow">הרצאה 9 · הערכת ביצועי מסווגים</span>
 <h1 class="page-title">הערכת מסווגים: <bdi dir="ltr">Precision</bdi>, <bdi dir="ltr">Recall</bdi>, <bdi dir="ltr">ROC</bdi> ו-<bdi dir="ltr">AUC</bdi></h1>
-<p class="hook">מסווג שצודק ב-<bdi dir="ltr">75%</bdi> מהמקרים יכול להיות חסר ערך. איך בודקים באמת?</p><p class="klead"><strong>מטריצת בלבול</strong> סופרת כל סוג של טעות בנפרד. <strong><bdi dir="ltr">Precision</bdi></strong> אומר כמה מהדוגמאות שסומנו כחיוביות באמת חיוביות. <strong><bdi dir="ltr">Recall</bdi></strong> אומר כמה מהחיוביות האמיתיות נמצאו. <strong><bdi dir="ltr">ROC</bdi></strong> ו-<strong><bdi dir="ltr">AUC</bdi></strong> בודקים את המסווג בכל הספים יחד.</p>
+<p class="hook">מסווג שצודק ב-<bdi dir="ltr">75%</bdi> מהמקרים יכול להיות חסר ערך. איך בודקים באמת?</p><p class="klead"><strong>מטריצת בלבול</strong> סופרת כל סוג של טעות בנפרד. <strong><bdi dir="ltr"><span class="gt" data-tip="מתוך מה שסומן כחיובי, כמה באמת חיובי." tabindex="0">Precision</span></bdi></strong> אומר כמה מהדוגמאות שסומנו כחיוביות באמת חיוביות. <strong><bdi dir="ltr"><span class="gt" data-tip="מתוך כל החיוביים האמיתיים, כמה המודל מצא." tabindex="0">Recall</span></bdi></strong> אומר כמה מהחיוביות האמיתיות נמצאו. <strong><bdi dir="ltr"><span class="gt" data-tip="עקומה שמראה את היחס בין זיהויים נכונים לאזעקות שווא, עבור כל סף." tabindex="0">ROC</span></bdi></strong> ו-<strong><bdi dir="ltr"><span class="gt" data-tip="השטח מתחת לעקומת ROC. ‏1 הוא מסווג מושלם, ו-0.5 הוא ניחוש." tabindex="0">AUC</span></bdi></strong> בודקים את המסווג בכל הספים יחד.</p>
 <!-- ====================================================== -->
 <!-- ============ 1. למה Accuracy לא מספיק? ============= -->
 <!-- ====================================================== -->
@@ -758,7 +758,7 @@
         בונים מסווג טיפש לגמרי שעונה <em>״תפוז״</em> על כל דוגמה ללא תלות בקלט (קוראים לזה <strong>majority voice classifier</strong>).
       </p>
 <p>
-        מה תהיה ה־<strong>accuracy</strong> של המסווג הזה?
+        מה תהיה ה־<strong><span class="gt" data-tip="אחוז התחזיות הנכונות. מטעה כשהמחלקות לא מאוזנות." tabindex="0">accuracy</span></strong> של המסווג הזה?
       </p>
 <p>
         בערך <strong>75%</strong> — כי הוא צודק על כל התפוזים (ויש המון כאלה), וטועה על כל התפוחים.
@@ -865,7 +865,7 @@
 
       $$\text{Recall} = \frac{TP}{TP + FN}$$
 
-      <p><strong>F1 Score</strong> — הממוצע ההרמוני של השניים, מקבל ערך גבוה רק כששניהם גבוהים:</p>
+      <p><strong><span class="gt" data-tip="ממוצע הרמוני של Precision ו-Recall." tabindex="0">F1</span> Score</strong> — הממוצע ההרמוני של השניים, מקבל ערך גבוה רק כששניהם גבוהים:</p>
 
       $$\text{F1} = \frac{2 \cdot P \cdot R}{P + R}$$
 
@@ -1135,7 +1135,6 @@ y_pred_lower = (attrition_prob &gt;= 0.3).astype(int)
 <!-- ====================================================== -->
 <!-- ============ 8. טעויות נפוצות ========================== -->
 <!-- ====================================================== -->
-
 <div class="kbox warn">
 <div class="kbox-h"><span>חמש טעויות נפוצות</span></div>
 <div class="kbox-b">
@@ -1173,7 +1172,7 @@ y_pred_lower = (attrition_prob &gt;= 0.3).astype(int)
 <div class="kbox-b">
 <div class="exercise-card">
 <div class="exercise-q">
-<span class="exercise-tag">3-class confusion matrix</span>
+<span class="exercise-tag">3-class <span class="gt" data-tip="טבלה שסופרת כמה פעמים כל מחלקה אמיתית נחזתה ככל אחת מהמחלקות." tabindex="0">confusion matrix</span></span>
 <p>במשימת סיווג לשלוש מחלקות, התקבלה מטריצת בלבול הבאה:</p>
 <table class="confusion" style="max-width: 540px;">
 <tr>
@@ -1320,7 +1319,7 @@ y_pred_lower = (attrition_prob &gt;= 0.3).astype(int)
 <h2>Self-Supervised Learning עם Autoencoders</h2>
 <p class="lead">
     החלק השני של הרצאה 9 — שיטה אלגנטית לאמן רשתות נוירונים <strong>בלי תוויות מראש</strong>.
-    Autoencoder לומד לדחוס נתונים ולשחזר אותם. הוא שמיש מאוד לזיהוי אנומליות, דחיסה, ו־anomaly detection.
+    <span class="gt" data-tip="רשת שדוחסת את הקלט לייצוג קצר, ומנסה לשחזר ממנו את הקלט." tabindex="0">Autoencoder</span> לומד לדחוס נתונים ולשחזר אותם. הוא שמיש מאוד לזיהוי אנומליות, דחיסה, ו־anomaly detection.
   </p>
 <!-- AUTOENCODER STRUCTURE -->
 <div class="kbox theory">
@@ -1404,7 +1403,7 @@ y_pred_lower = (attrition_prob &gt;= 0.3).astype(int)
 <div class="kbox formula">
 <div class="kbox-h"><span>פונקציית ה־Loss: Reconstruction Loss</span></div>
 <div class="kbox-b">
-<p>איך מאמנים autoencoder? עם <strong>reconstruction loss</strong> — שגיאה בין הקלט לפלט. הנוסחה:</p>
+<p>איך מאמנים autoencoder? עם <strong>reconstruction <span class="gt" data-tip="מספר שמודד כמה המודל טועה. באימון מנסים להקטין אותו." tabindex="0">loss</span></strong> — שגיאה בין הקלט לפלט. הנוסחה:</p>
 
       $$\text{MSE}(X, \hat{X}) = \frac{1}{m}\sum_{i=1}^{m}(x_i - \hat{x}_i)^2$$
 
@@ -1414,7 +1413,7 @@ y_pred_lower = (attrition_prob &gt;= 0.3).astype(int)
 <li>$x_i$ — ה־feature ה־$i$ האמיתי בקלט.</li>
 <li>$\hat{x}_i$ — ה־feature ה־$i$ שהרשת ניבאה (פלט ה־decoder).</li>
 </ul>
-<p>זה בדיוק MSE — אבל במקום להשוות $y$ מול $\hat{y}$, משווים את הקלט מול עצמו (אחרי שעבר את ה־encoder+decoder).</p>
+<p>זה בדיוק <span class="gt" data-tip="ממוצע ריבועי הטעויות. טעות גדולה נענשת הרבה יותר." tabindex="0">MSE</span> — אבל במקום להשוות $y$ מול $\hat{y}$, משווים את הקלט מול עצמו (אחרי שעבר את ה־encoder+decoder).</p>
 </div>
 </div>
 <!-- ANOMALY DETECTION -->
@@ -1434,7 +1433,7 @@ y_pred_lower = (attrition_prob &gt;= 0.3).astype(int)
       </div>
 <h4>למה autoencoder עדיף על קלאסטרינג רגיל לזיהוי anomalies?</h4>
 <ul>
-<li>קלאסטרינג מבוסס מרחק (כמו K-Means) — מוצא outliers בענן נקודות.</li>
+<li>קלאסטרינג מבוסס מרחק (כמו <span class="gt" data-tip="מחלק נתונים ל-K אשכולות: משייך כל נקודה למרכז הקרוב, ומזיז כל מרכז לממוצע שלו." tabindex="0">K-Means</span>) — מוצא outliers בענן נקודות.</li>
 <li>Autoencoder לומד <strong>תבנית לא־לינארית</strong> (manifold) — יכול לזהות נקודות שמפרות את ה<em>תבנית</em>, גם אם הן לא רחוקות במרחק רגיל.</li>
 <li>טוב במיוחד עבור <strong>non-spherical layouts</strong> — צורות מורכבות.</li>
 </ul>
@@ -1531,7 +1530,6 @@ y_pred_lower = (attrition_prob &gt;= 0.3).astype(int)
 <!-- ====================================================== -->
 <!-- ============ 10. סיכום ============================== -->
 <!-- ====================================================== -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -1563,5 +1561,6 @@ y_pred_lower = (attrition_prob &gt;= 0.3).astype(int)
 <div style="height: 80px"></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

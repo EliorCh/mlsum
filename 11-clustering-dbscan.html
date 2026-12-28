@@ -179,9 +179,9 @@
 </ul>
 </aside>
 <main>
-<span class="page-eyebrow">פרק 11 · DBSCAN וקיבוץ מבוסס צפיפות</span>
+<span class="page-eyebrow">פרק 11 · <span class="gt" data-tip="מוצא אשכולות לפי אזורים צפופים, ומסמן נקודות בודדות כרעש." tabindex="0">DBSCAN</span> וקיבוץ מבוסס צפיפות</span>
 <h1 class="page-title">קיבוץ לפי צפיפות (<bdi dir="ltr">DBSCAN</bdi>) והורדת ממד (<bdi dir="ltr">PCA</bdi>)</h1>
-<p class="hook">מה עושים כשהקבוצות לא עגולות, וכשיש יותר מדי עמודות.</p><p class="klead"><strong><bdi dir="ltr">DBSCAN</bdi></strong> מוצא אשכולות לפי צפיפות, ולכן מתאים לכל צורה ומזהה גם <strong>רעש</strong>. <strong><bdi dir="ltr">PCA</bdi></strong> עושה דבר אחר: הוא מחליף הרבה משתנים בכמה <strong>רכיבים</strong> חדשים, ששומרים כמה שיותר מהשונות.</p>
+<p class="hook">מה עושים כשהקבוצות לא עגולות, וכשיש יותר מדי עמודות.</p><p class="klead"><strong><bdi dir="ltr">DBSCAN</bdi></strong> מוצא אשכולות לפי צפיפות, ולכן מתאים לכל צורה ומזהה גם <strong>רעש</strong>. <strong><bdi dir="ltr"><span class="gt" data-tip="מקטין את מספר הממדים: מחפש כיוונים שבהם השונות גדולה ביותר." tabindex="0">PCA</span></bdi></strong> עושה דבר אחר: הוא מחליף הרבה משתנים בכמה <strong>רכיבים</strong> חדשים, ששומרים כמה שיותר <span class="gt" data-tip="ממוצע ריבועי המרחקים מהממוצע." tabindex="0">מהשונות</span>.</p>
 <!-- 1. WHY DBSCAN -->
 <h2>למה DBSCAN?</h2>
 <div class="kbox theory">
@@ -376,7 +376,7 @@
 </tr>
 </table>
 <div class="keypoint">
-<strong>כלל אצבע:</strong> נתונים עגולים, רעש מועט <strong>K-Means</strong>. צורות מוזרות או הרבה outliers <strong>DBSCAN</strong>.
+<strong>כלל אצבע:</strong> נתונים עגולים, רעש מועט <strong><span class="gt" data-tip="מחלק נתונים ל-K אשכולות: משייך כל נקודה למרכז הקרוב, ומזיז כל מרכז לממוצע שלו." tabindex="0">K-Means</span></strong>. צורות מוזרות או הרבה outliers <strong>DBSCAN</strong>.
       </div>
 </div>
 </div>
@@ -699,7 +699,6 @@
 </div>
 </div>
 <!-- SUMMARY -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -737,5 +736,6 @@
 <div style="height: 60px"></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>
